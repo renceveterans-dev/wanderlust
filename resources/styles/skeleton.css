@@ -1,0 +1,119 @@
+
+section{
+
+    width: 100%;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+section .shimmer{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(100deg,
+    rgba(255,255,255,0) 20%,
+    rgba(255,255,255,0.5) 50%,
+    rgba(255,255,255,0) 80%);
+
+    animation: shimmer 2s infinite linear;
+}
+
+.line {
+    width: 100%;
+    height: 20px;
+    background: #bbb;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+@keyframes shimmer{
+    from {
+        transform: translateX(-200%);
+    }
+    to{
+        transform: translateX(200%);
+    }
+}
+
+.bg-white {
+    background-color: #ffffff;
+}
+
+
+
+.main-nav {
+    display: flex;
+    align-content: flex-end;
+}
+
+.main-nav .logo {
+   width: 10%;
+}
+
+
+.main-nav ul {
+   width: 80%;
+}
+
+.main-nav li {
+    float: right;
+    margin-left: 20px;
+   width: 10%;
+   list-style-type: none;
+
+}
+
+.top-header {
+    width: 60%;
+    display: flex;
+    flex-flow: 
+    margin-bottom: 40px;
+}
+
+.top-header div.line {
+    margin-right: 20px;
+    width: 390px;
+    height: 20px;
+    background: #bbb;
+    border-radius: 5px;
+}
+
+.logo div.line {
+
+    width: 140px;
+    height: 45px;
+    background: #bbb;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.banner .tagline .line {
+    width: 100%;
+    height: 95px;
+}
+
+.banner .banner-button .line {
+    width: 40%;
+    height: 45px;
+}
+
+.tour-grid {
+    margin-top: 60px;
+}
+
+.tour-grid .tour-items {
+    display: flex;
+    width: 100%;
+}
+
+.tour-grid .tour-items .line {
+    display: flex;
+    width: 100%;
+    height: 200px;
+    margin: 10px;
+}

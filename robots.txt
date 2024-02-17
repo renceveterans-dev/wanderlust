@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /*
+Disallow: /resources/
+Sitemap: tours.wanderlustphtravel.com/sitemap.xml
+

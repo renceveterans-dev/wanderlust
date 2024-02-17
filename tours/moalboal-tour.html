@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#151a43" />
+    <meta name="description" content="Tours | WanderlustPh">
+    <!-- Meta Tags -->
+    <meta property="og:title" content="Tours | WanderlustPh" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tours.wanderlustphtravel.com" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="https://tours.wanderlustphtravel.com/resources/images/cover.png" />
+    <meta property="og:image:url" content="https://tours.wanderlustphtravel.com/resources/images/cover.png" />
+    <meta property="twitter:image" content="https://tours.wanderlustphtravel.com/resources/images/cover.png" />
+    <meta name="viewport" content="width=device-width,/ initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="../resources/styles/bootstrap4/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../resources/plugins/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" type="text/css" href="../resources/plugins/OwlCarousel2-2.2.1/owl.carousel.css">
+    <link rel="stylesheet" type="text/css" href="../resources/plugins/OwlCarousel2-2.2.1/owl.theme.default.css">
+    <link rel="stylesheet" type="text/css" href="../resources/plugins/OwlCarousel2-2.2.1/animate.css">
+    <link rel="stylesheet" type="text/css" href="../resources/styles/tour_styles.css">
+    <link rel="stylesheet" type="text/css" href="../resources/styles/tour_responsive.css">
+    <link rel="stylesheet" type="text/css" href="../resources/styles/skeleton.css">
+    <link rel="icon" href="../resources/images/logo.png">
+    <!-- Scripts -->
+    <script src="../resources/js/lib/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.2.47/vue.global.min.js" integrity="sha512-DJ2+sosWB5FnZAIeCWAHu2gxQ7Gi438oOZLcBQSOrW8gD0s7LIXDv/5RW76B3FcljF40BXnfqNIo6Dhp7dFHJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Share This -->
+    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=6097a83af811a40018fa1e0c&product=sop' async='async'></script>
+    <script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=6097a83af811a40018fa1e0c&product=sticky-share-buttons' async='async'></script>
+    <!-- Google Ads -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9167280498902470" crossorigin="anonymous"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=UA-207380988-1"></script> -->
+    <!--  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-207380988-1');
+</script>-->
+    <!--
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NG62BSN');</script> -->
+    <!-- End Google Tag Manager -->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG62BSN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="app" class="super_container">
+        <header class="header">
+            <!-- Top Bar -->
+            <div class="top_bar">
+                <div class="container">
+                    <div class="row">
+                        <div class="col d-flex flex-row">
+                            <div class="phone">{{ mainPhonenumber }}</div>
+                            <div class="social">
+                                <ul class="social_list">
+                                    <li class="social_list_item">
+                                        <a href="https://www.instagram.com/wanderlustph_traveldeals/"><i class="fa fa-pinterest"></i></a></li>
+                                    <li class="social_list_item">
+                                        <a href="https://www.facebook.com/wanderlustphtraveldeals/"><i class="fa fa-facebook-f"></i></a></li>
+                                    <li class="social_list_item">
+                                        <a href="https://twitter.com/wanderlustPHtd"><i class="fa fa-twitter"></i></a></li>
+                                    <li class="social_list_item">
+                                        <a href="https://youtube.com/channel/UCUw0_SPIL50f0sqwZ_uMr5w"><i class="fa fa-dribbble"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="user_box ml-auto">
+                                <!-- <div class="user_box_login user_box_link"><a href="admin/public/login.php">login</a></div> -->
+                                <!-- <div class="user_box_register user_box_link"><a href="https://wanderlustphtravel.com/admin/public/register.php">register</a></div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Main Navigation -->
+            <nav class="main_nav">
+                <div class="container">
+                    <div class="row">
+                        <div class="col main_nav_col d-flex flex-row align-items-center justify-content-start">
+                            <div class="logo_container">
+                                <div class="logo"><a href="../index.html"><img src="../resources/images/logo-cropped.png" alt="wanderlust">Wanderlust<span style="font-family:'Beyond'; text-transform: lowercase;">ph</span>
+                                        <h5>Travel deals</h5>
+                                    </a></div>
+                            </div>
+                            <div class="main_nav_container ml-auto">
+                                <ul class="main_nav_list">
+                                    <li class="main_nav_item"><a href="">home</a></li>
+                                    <li class="main_nav_item"><a href="https://wanderlustphtravel.com/blogs/">Blogs</a></li>
+                                    <li class="main_nav_item"><a href="https://wanderlustphtravel.com/travelrequirements/">Travel Updates</a></li>
+                                </ul>
+                            </div>
+                            <div class="content_search ml-lg-0 ml-auto">
+                                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="17px" height="17px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                                    <g>
+                                        <g>
+                                            <g>
+                                                <path class="mag_glass" fill="#FFFFFF" d="M78.438,216.78c0,57.906,22.55,112.343,63.493,153.287c40.945,40.944,95.383,63.494,153.287,63.494
+											s112.344-22.55,153.287-63.494C489.451,329.123,512,274.686,512,216.78c0-57.904-22.549-112.342-63.494-153.286
+											C407.563,22.549,353.124,0,295.219,0c-57.904,0-112.342,22.549-153.287,63.494C100.988,104.438,78.439,158.876,78.438,216.78z
+											M119.804,216.78c0-96.725,78.69-175.416,175.415-175.416s175.418,78.691,175.418,175.416
+											c0,96.725-78.691,175.416-175.416,175.416C198.495,392.195,119.804,313.505,119.804,216.78z" />
+                                            </g>
+                                        </g>
+                                        <g>
+                                            <g>
+                                                <path class="mag_glass" fill="#FFFFFF" d="M6.057,505.942c4.038,4.039,9.332,6.058,14.625,6.058s10.587-2.019,14.625-6.058L171.268,369.98
+											c8.076-8.076,8.076-21.172,0-29.248c-8.076-8.078-21.172-8.078-29.249,0L6.057,476.693
+											C-2.019,484.77-2.019,497.865,6.057,505.942z" />
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <form id="search_form" class="search_form bez_1">
+                                <input type="search" class="search_content_input bez_1">
+                            </form>
+                            <div class="hamburger">
+                                <i class="fa fa-bars trans_200"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- Sidebar Navigation -->
+        <div class="menu trans_500">
+            <div class="menu_content d-flex flex-column align-items-center justify-content-center text-center">
+                <div class="menu_close_container">
+                    <div class="menu_close"></div>
+                </div>
+                <div class="logo menu_logo"><a href="#"><img src="../resources/images/logo.png" alt="wanderlustlogo"></a></div>
+                <ul>
+                    <li class="menu_item"><a href="">Home</a></li>
+                    <li class="menu_item"><a href="https://wanderlustphtravel.com/blogs">Blogs</a></li>
+                    <li class="menu_item"><a href="https://wanderlustphtravel.com/travelrequirements">Travel Updates</a></li>
+                    <li class="menu_item"><a href="https://wanderlustphtravel.com/about.php">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- Home -->
+        <div class="home">
+            <div class="home_background parallax-window" data-parallax="scroll" :data-image-src="getCover()"></div>
+            <div class="home_content">
+                <div class="home_title"><span>{{ currentTour.category }}</span></div>
+            </div>
+        </div>
+        <!-- Intro -->
+        <div class="intro">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="blog_post_container">
+                            <br>
+                            <br>
+                            <!-- <div class="blog_post_meta">
+							<ul>
+								<li class="blog_post_meta_item">Updated : October 16, 2022</li>
+							</ul>
+						</div>
+
+ -->
+                            <div class="blog_post_title">
+                                <a href="#">{{ getTitle() }}</a>
+                            </div>
+                            <div class="blog_post_icons">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <span class="font-weight-normal"><i class="bi bi-alarm"></i>{{ currentTour.duration }}</span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <span class="font-weight-normal"><i class="bi bi-x-square"></i> {{ currentTour.cancellation }}</span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <span class="font-weight-normal"><i class="bi bi-calendar-check"></i> Available Daily</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="blog_post_text" v-html="currentTour.description">
+                            </div>
+                            <div class="blog_post_text">
+                                <p class="blog_post_subtitle">RATES ( Entrance Fees Included )</p>
+                                <br>
+                                <table class="table blog_table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">No of Pax</th>
+                                            <th scope="col">Rate per paerson</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="(value, name, index) in currentTour.rates">
+                                            <td>{{ value.pax }}</td>
+                                            <td>{{ value.rate }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="blog_post_text">
+                                <p class="blog_post_subtitle">ITINERARY</p>
+                                <div v-html="currentTour.itinerary"></div>
+                                <div v-html="currentTour.addon"></div>
+                                <br>
+                                <p class="blog_post_subtitle">INCLUSION</p>
+                                <div v-html="currentTour.inclusion"></div>
+                                <p class="blog_post_subtitle">EXCLUSION</p>
+                                <ul>
+                                    <li>Airfare</li>
+                                    <li>Meals</li>
+                                </ul>
+                                <p class="blog_post_subtitle">PICKUP/DROP OFF</p>
+                                <div v-html="currentTour.pickup"></div>
+                                <div v-html="currentTour.notes"></div>
+                                <br>
+                            </div>
+                            <p>For more question, concerns and inquiries, Feel free to click the chat button and we will get back on your as soon as possible.</p>
+                            <div class="row">
+                                <div class="col text-center">
+                                    <a href="https://m.me/wanderlustphtraveldeals"> <button class="btn btn-primary btn-block btn-round">Proceed to Book</button></a>
+                                </div>
+                            </div>
+                            <br>
+                            <br>
+                            <br>
+                            <!-- Nav tabs -->
+                            <!-- <ul class="nav nav-tabs">
+						    <li class="nav-item">
+						      <a id="cebtab" class="tab-link nav-link active" data-toggle="tab" href="#itinerary">Itinerary</a>
+						    </li>
+						     <li class="nav-item">
+						      <a id="airtab" class="tab-link nav-link" data-toggle="tab" href="#rates">Rates</a>
+						    </li>
+						    <li class="nav-item">
+						      
+						      <a id="paltab" class="tab-link nav-link " data-toggle="tab" href="#notes">Notes</a>
+						    </li>
+						   
+						 </ul> -->
+                            <!-- Tab panes -->
+                            <!-- <div class="tab-content">
+						   
+
+					    <div id="itinerary" class="tab-pane  active"><br>
+	 						<p>✓ Turtles & Sardines Encounter</p>
+	 						<p>NCLUSIONS
+								Use of snorkeling gear & life vest
+								Habal-habal 
+								Guide Fee
+								AGE LIMIT
+								At least 4 years old.</p>
+					    </div>
+
+
+					    <div id="rates" class="tab-pane fade"><br>
+					    	
+					    </div>
+
+					    <div id="notes" class="tab-pane fade"><br>
+				    		
+					    </div>
+
+						    
+					 </div>
+ -->
+                            <br>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 sidebar_col">
+                        <div class="sidebar_latest_posts">
+                            <div class="sidebar_title">Suggested Tours</div>
+                            <div class="latest_posts_container">
+                                <ul>
+                                    <li v-for="tour in getSuggestedTourSet()" class="latest_post clearfix">
+                                        <div class="latest_post_image">
+                                            <a :href="getTourUrl(tour.filename)"><img class="border-round" width="100px" height="70px" :src="'../'+tour.cover" :alt="tour.title"></a>
+                                        </div>
+                                        <div class="latest_post_content">
+                                            <div class="latest_post title trans_200"><a :href="getTourUrl(tour.filename)">{{ tour.tourType+': '+tour.title }}</a></div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <!-- Footer Column -->
+                    <div class="col-lg-4 footer_column">
+                        <div class="footer_col">
+                            <div class="footer_content footer_about">
+                                <div class="logo_container footer_logo">
+                                    <div class="logo"><a href="https://wanderlustphtravel.com/" style="font-size: 16px;"><img src="../resources/images/logo-cropped.png" alt="">Wanderlust<span style="font-family:'Beyond'; text-transform: lowercase; ">ph</span>
+                                            <h5>Travel Deals</h5>
+                                        </a></div>
+                                </div>
+                                <ul class="footer_social_list">
+                                    <li class="footer_social_item">
+                                        <a href="https://www.instagram.com/wanderlustph_travel/"><i class="fa fa-pinterest"></i></a></li>
+                                    <li class="footer_social_item">
+                                        <a href="https://www.facebook.com/wanderlustphtraveldeals/"><i class="fa fa-facebook-f"></i></a></li>
+                                    <li class="footer_social_item">
+                                        <a href="https://twitter.com/DealsWanderlust?s=09"><i class="fa fa-twitter"></i></a></li>
+                                    <li class="footer_social_item">
+                                        <a href="https://youtube.com/channel/UCUw0_SPIL50f0sqwZ_uMr5w"><i class="fa fa-dribbble"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Footer Column -->
+                    <div class="col-lg-8 footer_column">
+                        <div class="footer_col">
+                            <div class="footer_title">contact info</div>
+                            <div class="footer_content footer_contact">
+                                <ul class="contact_info_list">
+                                    <li class="contact_info_item d-flex flex-row">
+                                        <div>
+                                            <div class="contact_info_icon"><img src="../resources/images/placeholder.svg" alt=""></div>
+                                        </div>
+                                        <div class="contact_info_text">47 Adalya Street, Ilayang Ilasan, Tayabas City, Quezon Province 4327, Philippines</div>
+                                    </li>
+                                    <li class="contact_info_item d-flex flex-row">
+                                        <div>
+                                            <div class="contact_info_icon"><img src="../resources/images/phone-call.svg" alt=""></div>
+                                        </div>
+                                        <div class="contact_info_text">+639760449723</div>
+                                    </li>
+                                    <li class="contact_info_item d-flex flex-row">
+                                        <div>
+                                            <div class="contact_info_icon"><img src="../resources/images/message.svg" alt=""></div>
+                                        </div>
+                                        <div class="contact_info_text"><a href="mailto:contactme@gmail.com?Subject=Hello" target="_top">wanderlustph.traveldeals@gmail.com</a></div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Copyright -->
+        <div class="copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 order-lg-1 order-2  ">
+                    </div>
+                    <div class="col-lg-9 order-lg-2 order-1">
+                        <div class="footer_nav_container d-flex flex-row align-items-center justify-content-lg-end">
+                            <div class="footer_nav">
+                                <ul class="footer_nav_list">
+                                    <li class="footer_nav_item"><a href="https://wanderlustphtravel.com/travelrequirements/">Travel Requirements</a></li>
+                                    <li class="footer_nav_item"><a href="https://wanderlustphtravel.com/blogs/">Blogs</a></li>
+                                    <li class="footer_nav_item"><a href="https://wanderlustphtravel.com/about.php'; ?>">About Us</a></li>
+                                    <li class="footer_nav_item"><a href="https://wanderlustphtravel.com/Privacy-policy.php">Privacy Policy</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="fab-container">
+            <div class="floating-button iconbutton">
+                <a href="https://m.me/wanderlustphtraveldeals"><i style="color: #fa9e1b;" class="bi bi-chat-dots"></i> Chat With Us</a>
+            </div>
+        </div>
+    </div>
+    <script src="../resources/js/jquery-3.2.1.min.js"></script>
+    <script src="../resources/styles/bootstrap4/popper.js"></script>
+    <script src="../resources/styles/bootstrap4/bootstrap.min.js"></script>
+    <script src="../resources/plugins/greensock/TweenMax.min.js"></script>
+    <script src="../resources/plugins/greensock/TimelineMax.min.js"></script>
+    <script src="../resources/plugins/scrollmagic/ScrollMagic.min.js"></script>
+    <script src="../resources/plugins/greensock/animation.gsap.min.js"></script>
+    <script src="../resources/plugins/greensock/ScrollToPlugin.min.js"></script>
+    <script src="../resources/plugins/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+    <script src="../resources/plugins/easing/easing.js"></script>
+    <script src="../resources/plugins/parallax-js-master/parallax.min.js"></script>
+    <script src="../resources/js/about_custom.js"></script>
+    <script src="../resources/js/custom.js"></script>
+    <script src="../resources/js/vue/constant.js"></script>
+    <script src="../resources/js/vue/tour.js"></script>
+    <script>
+    app.mount('#app');
+    </script>
+</body>
+
+</html>

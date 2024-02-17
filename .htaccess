@@ -1,0 +1,31 @@
+# Begin cache control #
+ExpiresActive on
+ExpiresDefault "now plus 60 minutes"
+ExpiresByType text/html "now plus 60 minutes"
+<FilesMatch "\.(htm|png|gcf|gif|js|ico|css|jpg|gff|bmp|jpeg|html)$">
+FileETag MTime Size
+ExpiresDefault "now plus 60 minutes"
+</FilesMatch>
+
+
+# End cache control #
+Options -Indexes
+
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+SetEnvIf Origin "http(s)?://(.+\.)?wanderlustphtravel\.com(:\d{1,5})?$" CORS=$0
+Header set Access-Control-Allow-Origin "%{CORS}e" env=CORS
+Header merge  Vary "Origin"
+
+# Begin EnforceSSL wanderlustphtravel.com
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www.)?wanderlustphtravel.com$
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L]
+</IfModule>
+# End EnforceSSL
+

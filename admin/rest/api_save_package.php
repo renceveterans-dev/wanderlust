@@ -1,0 +1,84 @@
+<?php
+    set_time_limit(0);
+    ini_set('allow_url_fopen',1);
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
+
+    header('Access-Control-Allow-Origin:*');
+    date_default_timezone_set("Asia/Manila");
+
+    include_once 'database/configuration.php';
+    include_once 'database/connection.php';
+    include_once 'utils/general_functions.php';
+    include_once 'utils/myquery.php';
+
+    //GET POST PARAMETERS
+    $post_data = file_get_contents('php://input'); 
+    $_POST = json_decode($post_data,  true);
+    $_REQUEST = json_decode($post_data,  true);
+   
+    /*Single insert rates*/
+    $title  = isset($_REQUEST['title']) ? trim($_REQUEST['title']) : "title";
+    $description = isset($_REQUEST['description']) ? trim($_REQUEST['description']) : 'description';
+    $label = isset($_REQUEST['label']) ? trim($_REQUEST['label']) : 'label';
+    $pickUpLocationList = isset($_REQUEST['pickUpLocationList']) ? $_REQUEST['pickUpLocationList'] : 1;
+    $dropOffLocationList = isset($_REQUEST['dropOffLocationList']) ? $_REQUEST['dropOffLocationList'] : 1;
+    $itineraryList = isset($_REQUEST['itineraryList']) ? $_REQUEST['itineraryList'] : 1;
+    $itineraryAdvanceRateList = isset($_REQUEST['itineraryAdvanceRateList']) ? $_REQUEST['itineraryAdvanceRateList'] : 1;
+    $tourCategoryId = isset($_REQUEST['tourCategoryId']) ? $_REQUEST['tourCategoryId'] : 0;
+    
+    
+    $messageArr = array();
+    $database = new Connection();
+    $db = $database->openConnection();
+
+    $sql = "SELECT * FROM tour_package WHERE title = '".$title ."'";
+
+    $statement = $db->query($sql); 
+    $result = $statement ->fetchAll();
+
+    if(count($result) > 0 ){
+        $messageArr['data'] = [];
+        $messageArr['error_msg'] = "Duplicate quotation. Rename '".$title."'";
+        echo safe_json_encode( $messageArr);
+        return;
+    }
+
+
+    $data = array();
+    $where = array();
+
+    $data['title'] = $title;
+    $data['label'] = $label;
+    $data['description'] = $description;
+    $data["itineraryAdvanceRateList"] = stripcslashes(json_encode($itineraryAdvanceRateList, true));
+    $data['pickUpLocationList'] = stripslashes(json_encode($pickUpLocationList, true));
+    $data['dropOffLocationList'] = stripslashes(json_encode($dropOffLocationList, true));
+    $data['itineraryList'] = stripslashes(json_encode($itineraryList, true));
+    $data['tourCategoryId'] = (int) $tourCategoryId;
+    $data['createdBy'] =  1;
+    $data['created'] = @date("Y-m-d H:i:s");
+
+    $myQuery = new MyQuery();
+    $myQuery->prepare();
+    $myQuery->executeQuery("tour_package", $data, MyQuery::INSERT);
+
+    $sql = "SELECT * FROM tour_package WHERE title = '".$title."'";
+
+    $statement = $db->query($sql); 
+    $result = $statement ->fetchAll();
+
+    if(count($result) == 0 ){
+        echo "0 No Results";
+        return;
+    }
+
+    $data = $result;
+    $messageArr['data'] = $data;
+    $messageArr['status'] = "success";
+    $messageArr['message'] = "Quotation successfully saved.";
+    echo safe_json_encode( $messageArr);
+ 
+
+?>
