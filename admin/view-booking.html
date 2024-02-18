@@ -194,7 +194,7 @@
                                                     <div class="input-group-prepend">
                                                         <div class="input-group-text w-label-md">Flight Arrival</div>
                                                     </div><!-- v-model="itineraryStartDate" -->
-                                                    <input v-model="flightArrival" class="form-control" type="datetime-local" />
+                                                    <input v-model="flightArrival" id="flightArrivalDateTime" class="form-control" type="datetime-local" />
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
@@ -202,7 +202,7 @@
                                                     <div class="input-group-prepend">
                                                         <div class="input-group-text w-label-md">Flight Depart.</div>
                                                     </div>
-                                                    <input v-model="flightDeparture" class="form-control" type="datetime-local" />
+                                                    <input v-model="flightDeparture" id="flightDepartureDateTime" class="form-control" type="datetime-local" />
                                                 </div>
                                             </div>
                                         </div>
@@ -257,23 +257,23 @@
                                                         <th>Particulars</th>
                                                         <th>Rate</th>
                                                         <th>Quantity</th>
-                                                        <th>Subtotal</th>
+                                                        <th class="text-right">Subtotal</th>
                                                         <th class="text-center">Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody id="package-items-body">
                                                     <tr v-for="(item, index) in packageItemList.particulars" class="package-item" :id="index">
                                                         <td class="w-50p">
-                                                            <input v-model="item.particular" type="text" class="form-control required" min="0" placeholder="Particular">
+                                                            <input v-model="item.particular" type="text" class="form-control required" min="0" placeholder="Particular" style="font-size: 14px;">
                                                         </td>
                                                         <td class="w-16p">
-                                                            <input v-model="item.rate" type="text" class="form-control rate required" min="0" placeholder="Rate">
+                                                            <input v-model="item.rate" type="text" class="form-control rate required" min="0" placeholder="Rate" style="font-size: 14px;">
                                                         </td>
                                                         <td class="w-16p">
-                                                            <input v-model="item.quantity" type="text" class="form-control quantity required" min="0" placeholder="Quantity">
+                                                            <input v-model="item.quantity" type="text" class="form-control quantity required" min="0" placeholder="Quantity" style="font-size: 14px;">
                                                         </td>
                                                         <td class="w-16p">
-                                                            <input v-model="item.subtotal" type="text" class="form-control subtotal required" min="0" placeholder="Subtotal">
+                                                            <input v-model="item.subtotal" type="text" class="form-control subtotal text-right required" min="0" placeholder="Subtotal" style="font-size: 14px;">
                                                         </td>
                                                         <td class="action-buttons">
                                                             <button type="button" class="btn btn-transparent btn-link" @click="removeParticular($event, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
@@ -318,8 +318,8 @@
                                                         <td>
                                                             <input v-model="item.date" autocomplete="off" type="date" class="form-control" placeholder="Enter Start date">
                                                         </td>
-                                                        <td width="25%" v-model="item.amount" style="text-align: right;">
-                                                            {{ item.amount }}
+                                                        <td width="25%" style="text-align: right;">
+                                                             <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right" placeholder="Amount">
                                                         </td>
                                                         <td class="action-buttons">
                                                             <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
@@ -343,21 +343,21 @@
                                         <div>
                                             <ul class="itinerary-list-group">
                                                 <li v-for="inclusion in itineraryInclusion">
-                                                    <span>&#8226; {{ inclusion.title }}</span>
+                                                    <span>● {{ inclusion.title }}</span>
                                                 </li>
                                             </ul>
                                         </div>
                                         <h6>Itinerary</h6>
                                         <div v-for="itinerary in itineraryList">
-                                            <p>{{ itinerary.day + ': '+ itinerary.tour }} </p>
+                                            <p>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }}  </p>
                                             <ul class="itinerary-list-group">
                                                 <li v-for="pickup in itinerary.pickUpLocationList">
                                                     <span>- Pickup from {{ pickup.title }}</span>
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
-                                                <li v-for="activity in itinerary.activityList">
-                                                    <span>&#8226; {{ activity.title }}</span>
+                                                <li v-for="(activity, index) in itinerary.activityList">
+                                                        <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
@@ -371,6 +371,7 @@
                                                 </li>
                                             </ul>
                                         </div>
+                                        <p>**END OF TOUR</p>
                                         <br>
                                     </div>
                                     <itinerary-builder v-else :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
@@ -549,8 +550,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -771,17 +772,18 @@
                                             <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
                                             <ul class="itinerary-list-group">
                                                 <li v-for="pickup in itinerary.pickUpLocationList">
-                                                    <span>- Pickup from {{ pickup.title }}</span>
+                                                    <span>{{ pickup.title }}</span>
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
-                                                <li v-for="activity in itinerary.activityList">
-                                                    <span>&#8226; {{ activity.title }}</span>
+                                                <li v-for="(activity,index) in itinerary.activityList">
+                                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                                    
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
                                                 <li v-for="dropoff in itinerary.dropOffLocationList">
-                                                    <span>- Drop off to {{ dropoff.title }}</span>
+                                                    <span>{{ dropoff.title }}</span>
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">

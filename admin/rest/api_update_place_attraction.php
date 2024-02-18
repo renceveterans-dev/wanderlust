@@ -76,6 +76,5 @@
     $messageArr['data'] = $data;
     echo safe_json_encode( $messageArr);
         
- 
 
 ?>

@@ -41,6 +41,7 @@
     $guestCount = isset($_REQUEST['guestCount']) ? $_REQUEST['guestCount'] : "";
     $backgroundColor = isset($_REQUEST['backgroundColor']) ? $_REQUEST['backgroundColor'] : "";
     $packageRate = isset($_REQUEST['packageRate']) ? $_REQUEST['packageRate'] : 1;
+    $packageItemList = isset($_REQUEST['packageItemList']) ? $_REQUEST['packageItemList'] : 1;
     $packagePerPersonRate = isset($_REQUEST['packagePerPersonRate']) ? $_REQUEST['packagePerPersonRate'] : 0;
     $termsOfPaymentList = isset($_REQUEST['termsOfPaymentList']) ? $_REQUEST['termsOfPaymentList'] : 0;
     $tourCategoryId = isset($_REQUEST['tourCategoryId']) ? $_REQUEST['tourCategoryId'] : 0;
@@ -92,6 +93,7 @@
     $data['itineraryList'] = stripslashes(json_encode($itineraryList, true));
     $data['itineraryInclusion '] = stripslashes(json_encode($itineraryInclusion, true));
     $data['itineraryAdvanceRateList'] = stripslashes(json_encode($itineraryAdvanceRateList, true));
+    $data['packageItemList'] =  stripslashes(json_encode($packageItemList, true));
     $data['packageRate'] = $packageRate;
     $data['packagePerPersonRate'] = $packagePerPersonRate;
     $data['termsOfPaymentList'] = $termsOfPaymentList;

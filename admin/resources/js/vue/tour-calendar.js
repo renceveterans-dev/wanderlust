@@ -16,19 +16,100 @@
 			}).then((response) => {
 				console.log(response);
 				this.tourEventList = response.data.data;
+				this.bookingList = response.data.data;
+	            this.selectedItinerary = this.bookingList[0];
+    			this.selectedItineraryList = this.convertStringToJson(this.bookingList[0].itineraryList);
 				setupCalendar();
 			}).catch((e) => {
 				console.log(e);
 			});
-
-			
-  		}
+  		},
+        generateTourTitle() {
+            return this.selectedItinerary.title;
+        },
+        convertStringToJson(value) {
+            return JSON.parse(value.replace("\\", ""));
+        },
+        getSelectedPackageTitle(){
+            return this.selectedItinerary.title;
+        },
+        getTourTitle(itinerary) {
+            let defaultTourTitle = "";
+            if (itinerary.tour != "") {
+                return itinerary.tour;
+            } else {
+                itinerary.locations.forEach((location) =>{
+                    if (defaultTourTitle == "") {
+                        defaultTourTitle = location;
+                    } else {
+                        defaultTourTitle = defaultTourTitle + " + " + location;
+                    }
+                });
+                return defaultTourTitle;
+            }
+        },
+        diplayHotel(itinerary, hotel, index) {
+            if (index != (itinerary.hotelList.length - 1)) {
+                return hotel.title + ", ";
+            } else {
+                return hotel.title;
+            }
+        },
+        previewItinerary(item){
+            console.log(item);
+            this.selectedItinerary = item;
+    		this.selectedItineraryList = this.convertStringToJson(item.itineraryList);
+    		 console.log(this.selectedItineraryList);
+    		//this.selectedPickUpLocationList = this.convertStringToJson(item.pickUpLocationList);
+    		//this.selectedPickUpLocationList = this.convertStringToJson(item.dropOffLocationList);
+           	this.selectedItineraryInclusion = this.convertStringToJson(item.itineraryInclusion);
+            //this.selectedItineraryAdvanceRateList = this.convertStringToJson(item.itineraryAdvanceRateList);
+        },
+        getTourDate() {
+            return moment(this.selectedItinerary.startDate).format('MMMM D, YYYY') + " - " + moment(this.selectedItinerary.endDate).format('MMMM D, YYYY');
+        },
+        diplayHotel(itinerary, hotel, index) {
+            if (index != (itinerary.hotelList.length - 1)) {
+                return hotel.title + ", ";
+            } else {
+                return hotel.title;
+            }
+        },
+        getNumberOfGuests() {
+            return Number(this.selectedItinerary.guestCount) > 1 ? this.selectedItinerary.guestCount + " guests" : this.selectedItinerary.guestCoun + " guest";
+        },
+        isItineraryNextLine(activityList, index){
+            let isNextLine = false;
+            if(index < activityList.length-1){
+                let current = activityList[index];
+                let next  = activityList[index+1];
+                if(current.label == "activity" && next.label != "activity"){
+                    isNextLine = true;  
+                }
+            }
+            return isNextLine;
+        },
+        viewBooking() {
+            let params = ['id=' + this.selectedItinerary.id, 'title=' + this.selectedItinerary.title].join('&');
+            let base = window.location.origin;
+            let pathname = window.location.pathname.replace("tour-calendar", "view-booking");
+            console.log(base + pathname + '?' + params);
+            window.open(base + pathname + '?' + params);
+        },
 	},
     data() {
       	return {
       	    page : "Tour Calendar",
       		pageTitle: "Tour Calendar",
-      		tourEventList: []
+      		tourEventList: [],
+      		bookingList : [],
+      		itineraryInclusion: [],
+            selectedItinerary: {},
+            selectedItineraryList: [],
+            selectedPickUpLocationList: [],
+            selectedDropOffLocationList: [],
+            selectedItineraryInclusion: [],
+            selectedItineraryAdvanceRateList: [],
       	}
     },
     components: {
@@ -42,7 +123,8 @@
  	//new Date(r, n, i, 12, 0),
 
  	data.forEach((item) =>{
- 		let event = [];
+ 		let event = {};
+ 		event = item;
  		event.title = item.title;
        	event.start = moment(item.startDate).format("YYYY-MM-DD HH:mm:ss");
        	event.end = moment(item.endDate).add('days', 1).format("YYYY-MM-DD HH:mm:ss");
@@ -103,25 +185,108 @@
 	            n.start = t, n.allDay = e, n.backgroundColor = $(this).css("background-color"), n.borderColor = $(this).css("border-color"), $("#calendar").fullCalendar("renderEvent", n, !0), $("#drop-remove").is(":checked") && $(this).remove()
 	        },
 	        eventClick: function(calEvent, jsEvent, view) {
+	        	var App = app._instance;
 	            var $this = this;
-	            $("#editEname").val(calEvent.title)
-	            $("#editStarts").datetimepicker("date", calEvent.start._d)
-	            $("#editEvent").modal({
-	                backdrop: 'static'
+
+	            App.ctx.previewItinerary(calEvent);
+                $("#titlePreview").html(calEvent.title);
+	            openPreviewBookingDialog();
+
+
+	            let content = '<h6>TOUR: '+ calEvent.description + ' <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h6>';
+                content += '<h6>DATE: ' + App.ctx.getTourDate() + '</h6>';
+                content += '<h6>GUESTS: '+ App.ctx.getNumberOfGuests() +' </h6>';
+                content += '<br>';
+                content += '<h6>ITINERARY</h6>';
+
+                App.data.selectedItineraryList.forEach((itinerary) =>{
+	                content += '<div>';
+	                content += '<p>'+itinerary.day + ': '+ App.ctx.getTourTitle(itinerary)+' | '+ itinerary.date + '</span></p>';
+	                content += '<ul class="itinerary-list-group">';
+
+	                itinerary.pickUpLocationList.forEach((pickup) =>{
+
+		                content += '<li>';
+		                content += '<span>' + pickup.title + '</span>';
+		                content += '</li>';
+
+		            });
+
+	                content += '</ul>';
+
+	                content += '<ul class="itinerary-list-group">';
+	                itinerary.activityList.forEach((activity, index) =>{
+
+		                content += '<li>';
+		                content += '<span>';
+		                if(activity.label == 'activity'){
+		                	 content += '<span>ᴥ </span>';
+		                }
+		               
+	               		content += '<span>'+ activity.title +'';
+
+	               		if( App.ctx.isItineraryNextLine(itinerary.activityList,index)){
+		                	 content += '<p></p>';
+		                }
+
+		                content += '</span></span>';
+		                content += '</li>';
+
+		            });
+		            content += '</ul>';
+
+	                content += '<ul class="itinerary-list-group">';
+	                itinerary.dropOffLocationList.forEach((dropoff) =>{
+
+		                content += '<li>';
+		                content += '<span>'+  dropoff.title +'</span>';
+		                content += '</li>';
+
+		            });
+		            content += '</ul>';
+
+	                content += '<ul class="itinerary-list-group">';
+	                itinerary.noteItemList.forEach((notes) =>{
+
+		                content += '<li>';
+		                content += '<i>Note: <span> ' +  notes + '</span></i>';
+		                content += '</li>';
+
+		            });
+		            content += '</ul>';
+
+		            if(itinerary.hotelList.length > 0){
+		                content += '<ul class="itinerary-list-group">';
+		                content += '<li> Hotel: ';
+		               	itinerary.hotelList.forEach((hotel, index) =>{
+
+			                content += '<span><i>' + App.ctx.diplayHotel(itinerary, hotel, index) + '</i></span>';
+
+			            });
+    	                content += '</li>';
+		            }
+
+	                content += '</ul>';
+	                content += '</div>';
+
+            	});
+
+                content += '<br>';
+                content += '<h6>INCLUSION</h6>';
+                content += '<div>';
+                content += ' <ul class="itinerary-list-group">';
+
+                App.data.selectedItineraryInclusion.forEach((inclusion) =>{
+
+	                content += '<li>';
+	                content += '<span>✅ '+  inclusion.title + '</span>';
+	                content += ' </li>';
 	            });
-	            $("#editEvent").find('.delete-event').show().end().find('.delete-event').unbind('click').click(function() {
-	                $("#calendar").fullCalendar('removeEvents', function(ev) {
-	                    return (ev._id == calEvent._id);
-	                });
-	                $("#editEvent").modal('hide');
-	            });
-	            $("#editEvent").find('form').on('submit', function() {
-	                calEvent.title = $("#editEname").val();
-	                calEvent.start = new Date($("#editStarts").data("datetimepicker").date())
-	                $("#calendar").fullCalendar('updateEvent', calEvent);
-	                $("#editEvent").modal('hide');
-	                return false;
-	            });
+
+                content += ' </ul>';
+                content += '</div>';
+
+	           	$('#itineraryPreview').html(content);
 	        },
 
 	        select: function(start, end, allDay) {
@@ -178,6 +343,12 @@
 	        }
 	    });
 
+
+	    $("#viewBooking").click(function(){
+		  var App = app._instance;
+		  App.ctx.viewBooking();
+		});
+
 	})
 
  }
@@ -186,3 +357,10 @@ function convertTZ(date, tzString) {
     return new Date((typeof date === "string" ? new Date(date) : date).toLocaleString("en-US", {timeZone: tzString}));   
 }
 
+function closePreviewBookingDialog(){
+    $('#previewBookingDialog').modal('hide');
+}
+
+function openPreviewBookingDialog(){
+    $('#previewBookingDialog').modal('show');
+}

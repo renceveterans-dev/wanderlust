@@ -201,3 +201,9 @@ body {
 .paid-status {
 	background-color: #ade1b685;
 }
+
+.section-divider {
+	margin-top: 30px;
+	margin-bottom: 40px;
+	border-top: solid 1px #0e61ba !important;
+}

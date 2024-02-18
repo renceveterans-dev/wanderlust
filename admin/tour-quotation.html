@@ -89,7 +89,6 @@
                                                         <th>End Date</th>
                                                         <th>Rate/pax</th>
                                                         <th>Created</th>
-                                                        <th class="text-center">Status</th>
                                                         <th class="text-center">Action</th>
                                                     </tr>
                                                 </thead>
@@ -104,15 +103,11 @@
                                                         <td>&#8369;{{  displaySignedFormat(item.packagePerPersonRate) }}</td>
 
                                                         <td> {{ displayShortDate(item.created) }}<br>{{ displayShortDate(item.modified) }} </td>
-                                                            
-                                                             
-                                                        <td>
-                                                            <div class="p-status bg-green"></div>
-                                                        </td>
+                                    
                                                         <td class="action-buttons">
                                                             <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-eye f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="openUpdateAttractionDialog(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="deletePlaceAttraction(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="deleteQuotation(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                             
                                                         </td>
                                                     </tr>
@@ -263,8 +258,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -486,16 +481,11 @@
     <script src="resources/plugins/screenfull/dist/screenfull.js"></script>
     <script src="resources/plugins/summernote/dist/summernote-bs4.min.js"></script>
     <script src="resources/plugins/select2/dist/js/select2.min.js"></script>
-    <script src="resources/plugins/summernote/dist/summernote-bs4.min.js"></script>
-    <script src="resources/plugins/bootstrap-tagsinput/dist/bootstrap-tagsinput.min.js"></script>
-    <script src="resources/plugins/jquery.repeater/jquery.repeater.min.js"></script>
-    <script src="resources/plugins/mohithg-switchery/dist/switchery.min.js"></script>
     <script src="resources/plugins/moment/moment.js"></script>
     <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
     <script src="resources/dist/js/theme.min.js"></script>
 
     <script src="resources/js/alerts.js"></script>
-    <script src="resources/js/form-advanced.js"></script>
     <script src="resources/js/layouts.js"></script>
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>

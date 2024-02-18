@@ -41,7 +41,7 @@
     $database = new Connection();
     $db = $database->openConnection();
 
-    $sql = "SELECT * FROM tour_quotation WHERE title = '".$title ."'";
+    $sql = "SELECT * FROM tour_quotation WHERE title = '".$title ."' AND deleted = 0";
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();
@@ -49,8 +49,9 @@
     if(count($result) > 0 ){
         $messageArr['data'] = [];
         $messageArr['error_msg'] = "Duplicate quotation. Rename '".$title."'";
-        echo safe_json_encode( $messageArr);
-        return;
+        $title = $title." (".(count($result)+1).")";
+/*        echo safe_json_encode( $messageArr);
+        return;*/
     }
 
 
@@ -82,7 +83,7 @@
     $myQuery->prepare();
     $myQuery->executeQuery("tour_quotation", $data, MyQuery::INSERT);
 
-    $sql = "SELECT * FROM tour_quotation WHERE title = '".$title."'";
+    $sql = "SELECT * FROM tour_quotation WHERE title = '".$title."' AND deleted = 0";
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();

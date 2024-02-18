@@ -16,7 +16,7 @@
     $db = $database->openConnection();
 
 
-    $sql = "SELECT * FROM tour_package WHERE id > 0 AND deleted = 0";
+    $sql = "SELECT tp.*, tt.title as 'tourType', tc.title as 'tourCategory' FROM tour_package as tp LEFT JOIN tour_type as tt ON tt.id = tp.tourTypeId LEFT JOIN tour_category as tc ON tc.id = tp.tourCategoryId WHERE tp.id > 0 AND tp.deleted = 0";
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();
