@@ -681,7 +681,7 @@
                                     <div class="activity-list-area">
                                         <p>Activities</p>
                                         <ul class="itinerary-list-group">
-                                            <li v-for="item in itineraryActivityList">
+                                            <li v-for="item in getFilteredActivityList()">
                                                 <div v-if="item.label == 'header'" class="form-check">
                                                     <br>
                                                     <input class="form-check-input" type="checkbox" :value="item.title" v-model="item.isCheck" @input="onSelectLocationGroup($event)" checked>

@@ -28,8 +28,21 @@ var app = createApp({
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
         },
+        getFilteredActivityList() {
+            let filteredActivityList = this.itineraryActivityList;
+            filteredActivityList = this.filteredByTourCategory(filteredActivityList);
+
+            return filteredActivityList;
+        },
         getFilteredTransportationServiceList() {
-            let filteredTransportationServiceList = this.transportationServiceList
+            let filteredTransportationServiceList = this.transportationServiceList;
+            filteredTransportationServiceList = this.filteredByGuestsCountList(filteredTransportationServiceList);
+            filteredTransportationServiceList = this.filteredByTourCategory(filteredTransportationServiceList);
+
+            return filteredTransportationServiceList;
+        },
+        filteredByGuestsCountList(transportationList){
+            let filteredByGuestsCountList = transportationList
                 .filter(transpo => {
                     if (this.getGuestCount() <= 3) {
                         return transpo.vehicle_type == "Car";
@@ -41,17 +54,26 @@ var app = createApp({
                         return transpo.vehicle_type == "Van";
                     } else
                     if (this.getGuestCount() >= 13 && this.getGuestCount() <= 14) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "Car";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Car");
                     } else
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
                     if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
-
                 });
-            return filteredTransportationServiceList;
+            return filteredByGuestsCountList;
+        },
+        filteredByTourCategory(transportationList){
+            let filteredByTourCategoryList = transportationList.filter(item => {
+                    if (this.itineraryCategoryId == 3) {
+                        return item.tourCategoryId == "1" || item.tourCategoryId == "2";
+                    } else {
+                        return item.tourCategoryId == this.itineraryCategoryId+"";
+                    }
+                });
+            return filteredByTourCategoryList;
         },
         onChangeItineraryList(data) {
             this.itineraryList = data;
@@ -259,8 +281,9 @@ var app = createApp({
                     });
                 }
             });
-
-            this.itineraryActivityList = Object.assign({}, this.itineraryElementList);
+            
+            //this.itineraryActivityList = Object.assign({}, this.itineraryElementList);
+            this.itineraryActivityList = this.convertStringToJson(JSON.stringify(this.itineraryElementList));
         },
         convertStringToJson(value) {
             return JSON.parse(value.replace("\\", ""));
