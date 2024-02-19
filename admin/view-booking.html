@@ -48,7 +48,7 @@
                                     <div class="page-header-title">
                                         <i class="ik ik-layers bg-blue"></i>
                                         <div class="d-inline">
-                                            <h5>Reservation#: {{ displayBookingReference(id+'') }} </h5>
+                                            <h5>Booking No: {{ displayBookingReference(id+'') }} </h5>
                                             <span>Booked: {{ displayDate(itineraryData.created) }}, Last Modified: {{ displayDate(itineraryData.modified) }}</span>
                                         </div>
                                     </div>
@@ -976,6 +976,7 @@
     <script src="resources/js/vue/component/app-header.js"></script>
     <script src="resources/js/vue/component/side-navigation.js"></script>
     <script src="resources/js/vue/component/itinerary-builder.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/md5-js-tools@1.0.2/lib/md5.min.js"></script>
     <script>
     app.use(sortablejs);
     app.mount('#app');

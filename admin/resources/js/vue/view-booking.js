@@ -873,7 +873,9 @@ var app = createApp({
             while(number.length < 4) {
                 number = "0" + number;
             }
-             return number;
+
+            let str = (MD5.generate(number)+"").substring(0,7).toUpperCase();
+             return str;
         },
         copyItineraryToClipboard() {
             copyItineraryToClipboard();
