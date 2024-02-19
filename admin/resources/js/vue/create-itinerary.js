@@ -292,7 +292,7 @@ var app = createApp({
             let location = event.target.value;
             let checked = event.target.checked;
 
-            this.itineraryElementList.forEach((activity) => {
+            this.itineraryActivityList.forEach((activity) => {
 
                 if (location == activity.location && activity.label == "activity") {
                     if (checked) {

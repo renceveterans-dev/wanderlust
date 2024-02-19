@@ -252,6 +252,7 @@ var app = createApp({
                     subtitle.description = header.location;
                     subtitle.label = "header";
                     subtitle.isCheck = false;
+                    subtitle.tourCategoryId = header.categoryId;
 
                     var temp = Object.assign({}, subtitle);
                     this.itineraryElementList.push(temp);
@@ -273,6 +274,7 @@ var app = createApp({
                             activity.notes = attraction.notes;
                             activity.label = "activity";
                             activity.isCheck = false;
+                            activity.tourCategoryId = header.categoryId;
 
                             var temp = Object.assign({}, activity);
 
@@ -292,7 +294,7 @@ var app = createApp({
             let location = event.target.value;
             let checked = event.target.checked;
 
-            this.itineraryElementList.forEach((activity) => {
+            this.itineraryActivityList.forEach((activity) => {
 
                 if (location == activity.location && activity.label == "activity") {
                     if (checked) {
