@@ -188,7 +188,7 @@ var app = createApp({
                         itinerary.activityList.splice(0, 0, item);
                     });
 
-                    this.itineraryElementList.forEach((activity) => {
+                    this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
                         item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
@@ -230,7 +230,7 @@ var app = createApp({
             this.selectedHotelClass = null;
             this.itineraryHotelBudget = 0;
             this.selectedDropOffLocations = [];
-            this.itineraryElementList.forEach((item) => {
+            this.itineraryActivityList.forEach((item) => {
                 item.isCheck = false;
             });
 
