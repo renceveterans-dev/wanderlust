@@ -85,6 +85,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
+                                                    <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
                                                     <tr v-for="item in tourPackageList">
                                                         <td>{{ item.title }}</td>
                                                         <td>{{ item.tourType }}</td>
