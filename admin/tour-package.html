@@ -15,10 +15,7 @@
     <link rel="stylesheet" href="resources/plugins/ionicons/dist/css/ionicons.min.css">
     <link rel="stylesheet" href="resources/plugins/icon-kit/dist/css/iconkit.min.css">
     <link rel="stylesheet" href="resources/plugins/perfect-scrollbar/css/perfect-scrollbar.css">
-    <link rel="stylesheet" href="resources/plugins/select2/dist/css/select2.min.css">
-    <link rel="stylesheet" href="resources/plugins/summernote/dist/summernote-bs4.css">
-    <link rel="stylesheet" href="resources/plugins/bootstrap-tagsinput/dist/bootstrap-tagsinput.css">
-    <link rel="stylesheet" href="resources/plugins/mohithg-switchery/dist/switchery.min.css">
+    <link rel="stylesheet" href="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.css">
     <link rel="stylesheet" href="resources/dist/css/theme.min.css">
     <!-- Scripts -->
     <script src="resources/src/js/vendor/modernizr-2.8.3.min.js"></script>
@@ -88,19 +85,21 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
+                                                    <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
                                                     <tr v-for="item in tourPackageList">
                                                         <td>{{ item.title }}</td>
-                                                        <td>{{ item.title }}</td>
-                                                        <td>{{ item.title }}</td>
-                                                        <!-- <td>{{ getTourTypeById(item.tourTypeId) }}</td>
+                                                        <td>{{ item.tourType }}</td>
+                                                        <td>{{ item.tourCategory }}</td>
+                                                        <!-- <td></td>
                                                         <td>{{ getTourCategoryById(item.categoryId) }}</td> -->
                                                         <td>
                                                             <div class="p-status bg-green"></div>
                                                         </td>
                                                         <td class="action-buttons">
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="viewTourPackage(item)"><i class="ik ik-eye f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" data-toggle="modal" data-target="#previewPackageDialog" @click="previewItinerary(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="deletePlaceAttraction(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                           
+                                                            <button type="button" class="btn btn-transparent btn-link" data-toggle="modal" data-target="#previewPackageDialog" @click="previewItinerary(item)"><i class="ik ik-eye f-16 mr-15 text-green"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="viewTourPackage(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="deletePackage(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                         </td>
                                                     </tr>
                                                 </tbody>
@@ -250,8 +249,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -403,30 +402,32 @@
                 </div>
             </div>
         </div>
+
         <div class="modal fade edit-layout-modal" id="previewPackageDialog" tabindex="-1" role="dialog" aria-labelledby="editLayoutItemLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="editLayoutItemLabel">Create Package</h5>
+                        <h5 class="modal-title" id="editLayoutItemLabel">{{ getSelectedPackageTitle() }}</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="modal-body">
                         <h5>ITINERARY</h5>
                         <div v-for="itinerary in selectedItineraryList">
-                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
+                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }}</p>
                             <ul class="itinerary-list-group">
                                 <li v-for="pickup in selectedPickUpLocationList">
-                                    <span>- Pickup from {{ pickup.title }}</span>
+                                    <span>{{ pickup.title }}</span>
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
-                                <li v-for="activity in itinerary.activityList">
-                                    <span>&#8226; {{ activity.title }}</span>
+                                <li v-for="(activity,index) in itinerary.activityList">
+                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                    
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
                                 <li v-for="dropoff in itinerary.dropOffLocationList">
-                                    <span>- Drop off to {{ dropoff.title }}</span>
+                                    <span>{{ dropoff.title }}</span>
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
@@ -444,21 +445,108 @@
                         <h5>INCLUSION</h5>
                         <div>
                             <ul class="itinerary-list-group">
-                                <li v-for="inclusion in itineraryInclusion">
+                                <li v-for="inclusion in selectedItineraryInclusion">
                                     <span>✅ {{ inclusion.title }}</span>
                                 </li>
                             </ul>
                         </div>
                         <h5>RATES</h5>
+                        <div v-if="selectedItineraryAdvanceRateList.length > 0">
+                            <h5>Rate per Person</h5>
+                            <ul>
+                                <li v-for="item in selectedItineraryAdvanceRateList">
+                                    <div class="rate-wrapper">
+                                        <div class="guest-count"> {{ item.guestCount }}</div>
+                                        <div> - &#8369; {{ item.packagePerPersonRate }} /pax</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                         
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary" @click="createTourPackage()">Create</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button class="btn btn-primary mr-2 mt-2" @click="openDuplicateQuotatationDialog()"><i class="ik ik-copy"></i>Create Quotation</button>
                     </div>
                 </div>
             </div>
         </div>
+
+        <div class="modal fade" id="duplicateQuotatationDialog" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalCenterLabel">Create Quotation<br>
+        <small>{{ getSelectedPackageTitle() }}</small></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        
+                        <div class="itinerary-header container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Title</div>
+                                        </div>
+                                        <input v-model="duplicateTitle" type="text" class="form-control" placeholder="Enter new itinerary title">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Start Date:</div>
+                                        </div>
+                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="duplicateStartDate" data-toggle="datetimepicker" data-target="#tourStartDate" placeholder="Enter Start date">
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">End Date: </div>
+                                        </div>
+                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="duplicateEndDate" data-toggle="datetimepicker" data-target="#tourEndDate" placeholder="Enter end date">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Adult</div>
+                                        </div>
+                                        <input id="adult" v-model="duplicateGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Child/Senior</div>
+                                        </div>
+                                        <input id="child" v-model="duplicateGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Infant</div>
+                                        </div>
+                                        <input id="infant" v-model="duplicateGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="copyQuotation()">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
     <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
     <script>
@@ -468,15 +556,9 @@
     <script src="resources/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
     <script src="resources/plugins/perfect-scrollbar/dist/perfect-scrollbar.min.js"></script>
     <script src="resources/plugins/screenfull/dist/screenfull.js"></script>
-    <script src="resources/plugins/summernote/dist/summernote-bs4.min.js"></script>
-    <script src="resources/plugins/select2/dist/js/select2.min.js"></script>
-    <script src="resources/plugins/summernote/dist/summernote-bs4.min.js"></script>
-    <script src="resources/plugins/bootstrap-tagsinput/dist/bootstrap-tagsinput.min.js"></script>
-    <script src="resources/plugins/jquery.repeater/jquery.repeater.min.js"></script>
-    <script src="resources/plugins/mohithg-switchery/dist/switchery.min.js"></script>
+    <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
     <script src="resources/dist/js/theme.min.js"></script>
-    <script src="resources/js/form-advanced.js"></script>
-    <script src="resources/js/layouts.js"></script>
+    <script src="resources/js/alerts.js"></script>
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>
     <script src="resources/js/vue/tour-package.js"></script>

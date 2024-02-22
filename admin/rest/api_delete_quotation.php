@@ -12,6 +12,9 @@
     include_once 'utils/myquery.php';
 
     //GET POST PARAMETERS
+    $post_data = file_get_contents('php://input'); 
+    $_POST = json_decode($post_data,  true);
+    $_REQUEST = json_decode($post_data,  true);
 
     $id  = isset($_REQUEST["id"]) ? trim($_REQUEST["id"]) : 1;
 
@@ -27,17 +30,15 @@
 
 	 try{
 
-	 	$sql = "DELETE FROM tour_package WHERE id = ".$id."";
+        $update['deleted'] = 1;
+        $where['id'] = $id;
 
-        $statement =  $obj -> prepare($sql);
-    
-        $result = $statement -> execute();
-        
-        if(!$result){
-             echo $sql;
-        }
+        $myQuery = new MyQuery();
+        $myQuery->prepare();
 
-        $sql2 = "SELECT * FROM tour_package WHERE id > 0";
+        $myQuery->executeQuery("tour_quotation", $update, MyQuery::UPDATE, $where);
+
+        $sql2 = "SELECT * FROM tour_quotation WHERE id > 0";
 
 	    $statement2 = $db->query($sql2); 
 	    $result2 = $statement2 ->fetchAll();

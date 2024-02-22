@@ -9,9 +9,10 @@ app.component('itinerary-builder', {
             <div v-else v-for="(itinerary, index) in itineraryList" id="itinerary-card" style="width: 400px;margin-left: 10px;">\
                 <div class="card task-board">\
                     <div class="card-header">\
-                        <div class="card-header-right">\
+                        <div class="card-header-right" style=" padding-right:10px;">\
                             <button type="button" class="btn btn-transparent btn-link" @click="addActivity(itinerary)"><i class="ik ik-plus"></i>Add Activity</button> <button type="button" class="btn btn-transparent btn-link" @click="addItinerary()"><i class="ik ik-plus"></i>Add Day</button>\
-                            <button type="button" class="btn btn-transparent btn-link" @click="removeItinerary(index)"><i class="ik ik-plus"></i>Remove</button>\
+                            <button type="button" class="btn btn-transparent btn-link" style="padding:0;" @click="removeItinerary(index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                            <button type="button" class="btn btn-transparent btn-link" style="padding:0;" @click="openSwitchItineraryDialog(index)"><i class="ik ik-repeat"></i></button>\
                         </div>\
                         <h3 class="display-block itinerary-subtitle "><br><br>\
                             <span class="itinerary-subtitle-left"> {{ itinerary.day }}: </span>\
@@ -48,7 +49,7 @@ app.component('itinerary-builder', {
                                     <li  class="dd-item" data-id="1" v-for="(activity, index) in itinerary.pickUpLocationList">\
                                         <div class="display-flex" :class="getActivityElement(activity)">\
                                             <div class="dd-handle">\
-                                                <p v-if="!isEditingActivity(itinerary, activity)">Pickup from {{ activity.title }}</p>\
+                                                <p v-if="!isEditingActivity(itinerary, activity)">{{ activity.title }}</p>\
                                                 <input v-else v-model="activity.title" type="text" class="form-control" placeholder="Enter itinerary title">\
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
@@ -72,7 +73,7 @@ app.component('itinerary-builder', {
                                     <li class="dd-item" data-id="1" v-for="(activity, index) in itinerary.dropOffLocationList">\
                                         <div class="display-flex" :class="getActivityElement(activity)">\
                                             <div class="dd-handle">\
-                                                <p v-if="!isEditingActivity(itinerary, activity)">Drop off to {{ activity.title }}</p>\
+                                                <p v-if="!isEditingActivity(itinerary, activity)">{{ activity.title }}</p>\
                                                 <input v-else v-model="activity.title" type="text" class="form-control" placeholder="Enter itinerary title">\
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
@@ -199,6 +200,7 @@ app.component('itinerary-builder', {
            isEditId: null,
            itineraryHotelClassList: [],
            hotelClassList: [],
+           selectedItineraryId: null,
         }
     },
     methods: {
@@ -368,7 +370,12 @@ app.component('itinerary-builder', {
         removeActivity(item, index) {
             this.itineraryList.forEach((itinerary) => {
                 if (itinerary.day == item.day) {
+                    let activity =  itinerary.activityList[index];
                     itinerary.activityList.splice(index, 1);
+                   /* let pos = itinerary.noteItemList.indexOf(activity.motes);
+                    itinerary.noteItemList.splice( pos, 1);*/
+                    itinerary.noteItemList = itinerary.noteItemList.filter(v => v !== activity.notes);
+                    //console.log(itinerary);
                 }
             });
             this.$emit('on-change-itinerary-list', this.itineraryList);
@@ -489,27 +496,18 @@ app.component('itinerary-builder', {
             return itinerary.hotelBudget;
         },
         diplayTourTitle(itinerary){
-            if(itinerary.tour != ""){
+            let defaultTourTitle = "";
+            if (itinerary.tour != "") {
                 return itinerary.tour;
-            }else{
-                let defaultTourTitle = "";
-                if (itinerary.activityList.length > 0) {
-                    let tempLocation = [];
-                    
-                    itinerary.activityList.forEach((activity) => {
-                        
-                        if (!tempLocation.includes(activity.location)) {
-                           tempLocation.push(activity.location);
-                           if(defaultTourTitle == ""){
-                                 defaultTourTitle = activity.location;
-                           }else{
-                                 defaultTourTitle = defaultTourTitle + " + "+ activity.location
-                           }
-                        }
-                    });
-
-                    defaultTourTitle = defaultTourTitle + " Tour";
-                }
+            } else {
+                //console.log(itinerary.locations);
+                itinerary.locations.forEach((location) =>{
+                    if (defaultTourTitle == "") {
+                        defaultTourTitle = location;
+                    } else {
+                        defaultTourTitle = defaultTourTitle + " + " + location;
+                    }
+                });
                 return defaultTourTitle;
             }
         },
@@ -540,6 +538,27 @@ app.component('itinerary-builder', {
             }
             
         },
+        openSwitchItineraryDialog(index){
+            this.selectedItineraryId = index;
+            openSwitchItineraryDialog();
+        },
+        switchItinerary(newPosition){
+            let dayCount = 1;
+            let oldPosition = this.selectedItineraryId;
+            let tempItinerary = this.convertStringToJson(JSON.stringify(this.itineraryList));
+            var temp = tempItinerary[oldPosition];
+            tempItinerary[oldPosition] = tempItinerary[newPosition];
+            tempItinerary[newPosition] = temp;
+            console.log(tempItinerary);
+            this.itineraryList = tempItinerary;
+            this.itineraryList.forEach((itinerary) => {
+                itinerary.day = "Day "+dayCount++;
+            });
+
+            this.$emit('on-change-itinerary-list', this.itineraryList);
+
+
+        }
 
     }
 });

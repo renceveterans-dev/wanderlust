@@ -38,6 +38,8 @@
     $reviewList = isset($_REQUEST['reviewList']) ? $_REQUEST['reviewList'] : "";
     $imageList = isset($_REQUEST['imageList']) ? $_REQUEST['imageList'] : "";
     $tourCategoryId = isset($_REQUEST['tourCategoryId']) ? $_REQUEST['tourCategoryId'] : 0;
+    $tourTypeId = isset($_REQUEST['tourTypeId']) ? $_REQUEST['tourTypeId'] : 0;
+    $published = isset($_REQUEST['published']) ? $_REQUEST['published'] : 0;
 
     $messageArr = array();
     $database = new Connection();
@@ -63,6 +65,8 @@
     $data['noteItemList'] = stripslashes(json_encode($noteItemList, true));
     $data['addonList'] = stripslashes(json_encode($addonList, true));
     $data['tourCategoryId'] = (int) $tourCategoryId;
+    $data['tourTypeId'] = (int) $tourTypeId;
+    $data['published'] = $published;
     $data['modifiedBy'] = 1;
     $data['modified'] = @date("Y-m-d H:i:s");
 

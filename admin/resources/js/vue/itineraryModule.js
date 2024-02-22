@@ -71,7 +71,7 @@ const itineraryModule = (() => {
             }).then((response) => {
             	var App = app._instance;
                 App.data.tourInclusionList = response.data.data;
-				console.log(App.data.tourInclusionList);
+				//console.log(App.data.tourInclusionList);
             }).catch((e) => {
                 console.log(e);
             });
@@ -135,6 +135,7 @@ const itineraryModule = (() => {
                 App.data.itineraryGuestCount.adult = itinerary.adult;
                 App.data.itineraryGuestCount.child = itinerary.child;
                 App.data.itineraryGuestCount.infant = itinerary.infant;
+
                 App.data.packageNetRate = 0,
                 App.data.packagePerPersonRate = 0,
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
@@ -144,7 +145,8 @@ const itineraryModule = (() => {
                 console.log(App.data.itineraryList);
                 setTourStartDate(itinerary.startDate);
                 setTourEndDate(itinerary.endDate);
-                console.log(App.data.itineraryAdvanceRateList);
+                setTourCategoryId(itinerary.tourCategoryId);
+                //console.log(App.data.itineraryAdvanceRateList);
 
 
             }).catch((e) => {
@@ -166,7 +168,7 @@ const itineraryModule = (() => {
                 App.data.id = urlParams.get('id');
                 console.log("retrieving data from booking....");
                 let itinerary = response.data.data;
-                console.log(itinerary);
+                //console.log(itinerary);
                 App.data.itineraryData = itinerary;
 
                 App.data.itineraryTitle = itinerary.title;
@@ -179,6 +181,7 @@ const itineraryModule = (() => {
                 App.data.itineraryGuestCount.infant = itinerary.infant;
                 App.data.itineraryEmail = itinerary.guestEmail;
                 App.data.itineraryPhone = itinerary.guestPhone;
+                App.data.itineraryCategoryId = itinerary.tourCategoryId;
                 App.data.flightArrival = itinerary.flightArrival;
                 App.data.flightDeparture = itinerary.flightDeparture;
                 App.data.pickupTime = itinerary.pickupTime;
@@ -187,25 +190,82 @@ const itineraryModule = (() => {
                 App.data.dropoffLocation = itinerary.dropOffLocation;
                 App.data.packageNetRate = itinerary.packageRate;
                 App.data.packagePerPersonRate = itinerary.packagePerPersonRate;
+                App.data.itineraryInclusion = App.ctx.convertStringToJson(itinerary.itineraryInclusion);
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
                 App.data.itineraryAdvanceRateList = App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.termsOfPaymentList = App.ctx.convertStringToJson(itinerary.termsOfPaymentList);
                 App.data.itineraryCount = App.ctx.itineraryList.length;
+               
+                setTourCategoryId(itinerary.tourCategoryId);
+                setTourStartDate(itinerary.startDate);
+                setTourEndDate(itinerary.endDate);
+                setFlightArrivalDateTime(itinerary.flightArrival);
+                setFlightDepartureDateTime(itinerary.flightDeparture);
+                setPickupTime(itinerary.pickupTime);
+                setDropoffTime(itinerary.dropoffTime);
 
                 App.data.packageItemList = App.ctx.convertStringToJson(itinerary.packageItemList);
                 App.data.packageRateTotalAmount = App.ctx.packageItemList.packageRateTotalAmount;
-               
-                setTourStartDate(itinerary.startDate);
-                setTourEndDate(itinerary.endDate);
-                setPickupTime(itinerary.pickupTime);
-                setDropoffTime(itinerary.dropoffTime);
                 setupStatementOfAccountBalance(App.data.packageRateTotalAmount);
+                console.log(itinerary);
+                console.log(itinerary);
+
+
+
+                
+            }).catch((e) => {
+                console.log(e);
+            });
+        }
+
+        async function getBookingItineraryList() {
+            const urlParams = new URLSearchParams(window.location.search);
+    
+            let temp = {};
+            temp.id = urlParams.get('id');
+            let data = JSON.stringify(temp);
+            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_booking.php', {
+                method: 'POST',
+                mode: 'no-cors',
+                data: data
+            }).then((response) => {
+                var App = app._instance;
+                App.data.id = urlParams.get('id');
+                console.log("retrieving itinerary only...");
+                let itinerary = response.data.data;
+                //console.log(itinerary);
+                App.data.itineraryData = itinerary;
+                App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
 
             }).catch((e) => {
                 console.log(e);
             });
         }
 
+        async function getQuotationItineraryList() {
+            const urlParams = new URLSearchParams(window.location.search);
+    
+            let temp = {};
+            temp.id = urlParams.get('id');
+            let data = JSON.stringify(temp);
+            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_quotation.php', {
+                method: 'POST',
+                mode: 'no-cors',
+                data: data
+            }).then((response) => {
+                var App = app._instance;
+                App.data.id = urlParams.get('id');
+                console.log("retrieving itinerary only...");
+                let itinerary = response.data.data;
+                //console.log(itinerary);
+                App.data.itineraryData = itinerary;
+                App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
+
+            }).catch((e) => {
+                console.log(e);
+            });
+        }
+        //Cebu, Bohol, Cebu-Bohol, Palawan
         async function getTourCategoryList() {
             await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
                 method: 'GET',
@@ -213,14 +273,30 @@ const itineraryModule = (() => {
             }).then((response) => {
                 var App = app._instance;
                App.data.tourCategoryList = response.data.data;
-               console.log(App.data.tourCategoryList);
+               //console.log(App.data.tourCategoryList);
+            }).catch((e) => {
+                console.log(e);
+            });
+        }
+
+        async function getTourTypeList() {
+            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_type.php', {
+                method: 'GET',
+                mode: 'no-cors',
+            }).then((response) => {
+                 var App = app._instance;
+                //console.log(response.data.data);
+                App.data.tourTypeList = response.data.data;
             }).catch((e) => {
                 console.log(e);
             });
         }
 	return {
+         getQuotationItineraryList:getQuotationItineraryList,
+         getTourTypeList: getTourTypeList,
          getTourCategoryList: getTourCategoryList,
          getBooking: getBooking,
+         getBookingItineraryList: getBookingItineraryList,
          getQuotation: getQuotation,
          getGuestCount: getGuestCount,
          getTourCategoryList:  getTourCategoryList,

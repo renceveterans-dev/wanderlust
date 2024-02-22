@@ -177,13 +177,18 @@ var app = createApp({
         },
         onTourTypeChange(item) {
             console.log(item);
-            this.currentTour.tourTypeId = item.src;
-            console.log(a);
+           // this.currentTour.tourTypeId = item.src;
+           // console.log(a);
         },
         onTourCategoryChange(item) {
             console.log(item);
-            this.currentTour.categoryId = item.src;
-            console.log(a);
+            //this.currentTour.categoryId = item.src;
+            //console.log(a);
+        },
+        onTourLocationChange(item) {
+            console.log(item);
+           // this.currentTour.locationId = item.src;
+            //console.log(a);
         },
         viewTourPackage(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
@@ -204,6 +209,7 @@ var app = createApp({
                 description: "",
                 tourTypeId: 1,
                 categoryId: 1,
+                locationId: 1,
             },
             attraction: {
                 title: "",
@@ -215,7 +221,8 @@ var app = createApp({
                 locationId: 2,
                 address: "",
                 categoryId: 1,
-                notes: ""
+                notes: "",
+                id: 0
             },
             sample: null
 
@@ -231,6 +238,13 @@ var app = createApp({
 $(document).ready(function() {
     //var select2-container  = document.querySelector('.select2-container');
     $(".select2-container").css("display", "block");
+
+    $("#selectPlaceLocation").on("select2:select", function(e) {
+        var select_val = $(e.currentTarget).find(':selected').val();
+        app._instance.data.currentTour.categoryId = select_val;
+        console.log(app._instance.data.currentTour.categoryId);
+    });
+
 
     $("#selectTourCategory").on("select2:select", function(e) {
         var select_val = $(e.currentTarget).find(':selected').val();

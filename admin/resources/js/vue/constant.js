@@ -1,14 +1,14 @@
 
 const IS_PRODUCTION = false;
 const HOME_PATH_PROD = "https://tours.wanderlustphtravel.com/";
-const HOME_PATH_LOCAL= "C:/Users/lvegerano/Documents/Projects/ph/";
+const HOME_PATH_LOCAL= "C:/Users/lvegerano/Documents/Laurence/ph/";
 
 var MAX_GUEST_COUNT = 22;
 var GUIDE_FEE_RATE = 800;
 var DRIVER_ALLOWANCE = 300;
-var AGENCY_FEE = 250;
+var AGENCY_FEE = 400;
 var HOTEL_RATE = {
-    BUDGET : 600,
+    BUDGET : 700,
     MID_RANGE : 900,
     HIGH_CLASS: 1500
 };

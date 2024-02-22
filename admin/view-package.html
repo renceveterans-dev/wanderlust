@@ -74,6 +74,30 @@
                                     <div class="card-header">
                                         <div class="itinerary-header container">
                                             <div class="row">
+                                                 <div class="col-md-12 col-lg-12">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Category</div>
+                                                        </div>
+                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" >
+                                                            <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                 <div class="col-md-12 col-lg-12">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Tour Type</div>
+                                                        </div>
+                                                        <select id="selectTourType" v-model="itineraryTourTypeId" class="form-control select2" >
+                                                            <option v-for="tourType in tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
                                                 <div class="col-md-12">
                                                     <div class="input-group mb-2 mr-sm-2">
                                                         <div class="input-group-prepend">
@@ -370,8 +394,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -501,7 +525,7 @@
                                     <div class="activity-list-area">
                                         <p>Activities</p>
                                         <ul class="itinerary-list-group">
-                                            <li v-for="item in itineraryActivityList">
+                                            <li v-for="item in getFilteredActivityList()">
                                                 <div v-if="item.label == 'header'" class="form-check">
                                                     <br>
                                                     <input class="form-check-input" type="checkbox" :value="item.title" v-model="item.isCheck" @input="onSelectLocationGroup($event)" checked>
@@ -585,25 +609,26 @@
                     <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
                             
-                        <h5 v-if="!isDateDisplay()">DATE: {{ getTourDate() }} <h5>
-                        <h5>GUESTS: {{ getNumberOfGuests() }} <h5>
-                        <br>
-                        <h5>ITINERARY</h5>
+                        <h5 v-if="!isDateDisplay()">DATE: {{ getTourDate() }} </h5>
+                        <h5>GUESTS: {{ getNumberOfGuests() }} </h5>
+                        <p></p>
+                        <h5 class="pt-2">ITINERARY</h5>
                         <div v-for="itinerary in itineraryList">
-                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
+                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }}</p>
                             <ul class="itinerary-list-group">
                                 <li v-for="pickup in itinerary.pickUpLocationList">
-                                    <span>- Pickup from {{ pickup.title }}</span>
+                                    <span>{{ pickup.title }}</span>
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
-                                <li v-for="activity in itinerary.activityList">
-                                    <span>&#8226; {{ activity.title }}</span>
+                                <li v-for="(activity,index) in itinerary.activityList">
+                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                    
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
                                 <li v-for="dropoff in itinerary.dropOffLocationList">
-                                    <span>- Drop off to {{ dropoff.title }}</span>
+                                    <span>{{ dropoff.title }}</span>
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
@@ -617,8 +642,9 @@
                                 </li>
                             </ul>
                         </div>
-                        <br>
-                        <h5>INCLUSION</h5>
+                        <p>** END OF TOUR</p>
+                        <p></p>
+                        <h5 class="pt-2">INCLUSION</h5>
                         <div>
                             <ul class="itinerary-list-group">
                                 <li v-for="inclusion in itineraryInclusion">
@@ -626,7 +652,23 @@
                                 </li>
                             </ul>
                         </div>
-                        <h5>RATES</h5>
+                        <p></p>
+                        <h5>EXCLUSION</h5>
+                        <div>
+                            <ul class="itinerary-list-group">
+                                <li>
+                                    <span>🚫 Optional Tours</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Airfare</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Meals</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p></p>
+                        <h5 class="pt-2">RATES</h5>
                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                     </div>
@@ -801,6 +843,7 @@
     <script src="resources/plugins/popper.js/dist/umd/popper.min.js"></script>
     <script src="resources/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
     <script src="resources/plugins/perfect-scrollbar/dist/perfect-scrollbar.min.js"></script>
+    <script src="resources/plugins/select2/dist/js/select2.min.js"></script>
     <script src="resources/plugins/screenfull/dist/screenfull.js"></script>
     <script src="resources/plugins/moment/moment.js"></script>
     <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>

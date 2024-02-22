@@ -29,8 +29,21 @@ var app = createApp({
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
         },
+        getFilteredActivityList() {
+            let filteredActivityList = this.itineraryActivityList;
+            filteredActivityList = this.filteredByTourCategory(filteredActivityList);
+
+            return filteredActivityList;
+        },
         getFilteredTransportationServiceList() {
-            let filteredTransportationServiceList = this.transportationServiceList
+            let filteredTransportationServiceList = this.transportationServiceList;
+            filteredTransportationServiceList = this.filteredByGuestsCountList(filteredTransportationServiceList);
+            filteredTransportationServiceList = this.filteredByTourCategory(filteredTransportationServiceList);
+
+            return filteredTransportationServiceList;
+        },
+        filteredByGuestsCountList(transportationList){
+            let filteredByGuestsCountList = transportationList
                 .filter(transpo => {
                     if (this.getGuestCount() <= 3) {
                         return transpo.vehicle_type == "Car";
@@ -42,17 +55,26 @@ var app = createApp({
                         return transpo.vehicle_type == "Van";
                     } else
                     if (this.getGuestCount() >= 13 && this.getGuestCount() <= 14) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "Car";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Car");
                     } else
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
                     if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
-                        return transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van";
+                        return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
-
                 });
-            return filteredTransportationServiceList;
+            return filteredByGuestsCountList;
+        },
+        filteredByTourCategory(transportationList){
+            let filteredByTourCategoryList = transportationList.filter(item => {
+                    if (this.itineraryCategoryId == 3) {
+                        return item.tourCategoryId == "1" || item.tourCategoryId == "2";
+                    } else {
+                        return item.tourCategoryId == this.itineraryCategoryId+"";
+                    }
+                });
+            return filteredByTourCategoryList;
         },
         onChangeItineraryList(data) {
             this.itineraryList = data;
@@ -163,12 +185,15 @@ var app = createApp({
 
 
                     this.selectedPickUpLocations.forEach((location) => {
-                        let item = location;
+                        let item = this.convertStringToJson(JSON.stringify(location));
+                        item.title = "- Pickup from "+ location.title;
                         item.label = "PickUp";
-                        itinerary.pickUpLocationList.push(item);
+                        item.id = Math.floor(Math.random() * 1000000);
+                        //itinerary.pickUpLocationList.push(item);
+                        itinerary.activityList.splice(0, 0, item);
                     });
 
-                    this.itineraryElementList.forEach((activity) => {
+                    this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
                         item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
@@ -185,9 +210,12 @@ var app = createApp({
                     });
 
                     this.selectedDropOffLocations.forEach((location) => {
-                        const item = location;
+                        let item = this.convertStringToJson(JSON.stringify(location));
+                        item.title = "- Drop off to "+ location.title;
                         item.label = "DropOff";
-                        itinerary.dropOffLocationList.push(item);
+                        item.id = Math.floor(Math.random() * 1000000);
+                        //itinerary.dropOffLocationList.push(item);
+                        itinerary.activityList.push(item);
                     });
 
                     itinerary.locations = itineraryLocations;
@@ -205,7 +233,7 @@ var app = createApp({
             this.selectedHotelClass = null;
             this.itineraryHotelBudget = 0;
             this.selectedDropOffLocations = [];
-            this.itineraryElementList.forEach((item) => {
+            this.itineraryActivityList.forEach((item) => {
                 item.isCheck = false;
             });
 
@@ -227,6 +255,7 @@ var app = createApp({
                     subtitle.description = header.location;
                     subtitle.label = "header";
                     subtitle.isCheck = false;
+                    subtitle.tourCategoryId = header.categoryId;
 
                     var temp = Object.assign({}, subtitle);
                     this.itineraryElementList.push(temp);
@@ -248,6 +277,7 @@ var app = createApp({
                             activity.notes = attraction.notes;
                             activity.label = "activity";
                             activity.isCheck = false;
+                            activity.tourCategoryId = header.categoryId;
 
                             var temp = Object.assign({}, activity);
 
@@ -256,8 +286,8 @@ var app = createApp({
                     });
                 }
             });
-
-            this.itineraryActivityList = Object.assign({}, this.itineraryElementList);
+            //this.itineraryActivityList = Object.assign({}, this.itineraryElementList);
+            this.itineraryActivityList = this.convertStringToJson(JSON.stringify(this.itineraryElementList));
         },
         convertStringToJson(value) {
             return JSON.parse(value.replace("\\", ""));
@@ -265,8 +295,9 @@ var app = createApp({
         onSelectLocationGroup(event) {
             let location = event.target.value;
             let checked = event.target.checked;
+            console.log(location+"|"+checked);
 
-            this.itineraryElementList.forEach((activity) => {
+            this.itineraryActivityList.forEach((activity) => {
 
                 if (location == activity.location && activity.label == "activity") {
                     if (checked) {
@@ -366,25 +397,27 @@ var app = createApp({
 
                 itinerary.activityList.forEach((activity) => {
 
-                    let item = {}
-                    item.title = activity.title;
-                    item.rate = activity.entranceFee_local;
-                    item.parking = activity.parkingFee;
-                    item.others = activity.environmentalFee;
-                    item.code = activity.code;
-                    breakdown.entranceFeeList.push(item);
+                    if(activity.label == "activity"){
+                        let item = {}
+                        item.title = activity.title;
+                        item.rate = activity.entranceFee_local;
+                        item.parking = activity.parkingFee;
+                        item.others = activity.environmentalFee;
+                        item.code = activity.code;
+                        breakdown.entranceFeeList.push(item);
 
-                    if (activity.title == "10,000 Roses Cafe and Restaurant") {
-                        breakdown.tollFee += 180;
-                        breakdown.transportation += 700;
+                        if (activity.title == "10,000 Roses Cafe and Restaurant") {
+                            breakdown.tollFee += 180;
+                            breakdown.transportation += 700;
+                        }
+
+                        breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * this.getGuestCount();
+                        breakdown.parking += parseFloat(activity.parkingFee);
+
+                        itinerary.activityBudget = breakdown.entranceFee;
+
+                        this.checkSpecialTour(activity);
                     }
-
-                    breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * this.getGuestCount();
-                    breakdown.parking += parseFloat(activity.parkingFee);
-
-                    itinerary.activityBudget = breakdown.entranceFee;
-
-                    this.checkSpecialTour(activity);
 
                 });
 
@@ -524,25 +557,28 @@ var app = createApp({
 
                     itinerary.activityList.forEach((activity) => {
 
-                        let item = {}
-                        item.title = activity.title;
-                        item.rate = activity.entranceFee_local;
-                        item.parking = activity.parkingFee;
-                        item.others = activity.environmentalFee;
-                        item.code = activity.code;
-                        breakdown.entranceFeeList.push(item);
+                        if(activity.label == "activity"){
 
-                        if (activity.title == "10,000 Roses Cafe and Restaurant") {
-                            breakdown.tollFee += 180;
-                            breakdown.transportation += 700;
+                            let item = {}
+                            item.title = activity.title;
+                            item.rate = activity.entranceFee_local;
+                            item.parking = activity.parkingFee;
+                            item.others = activity.environmentalFee;
+                            item.code = activity.code;
+                            breakdown.entranceFeeList.push(item);
+
+                            if (activity.title == "10,000 Roses Cafe and Restaurant") {
+                                breakdown.tollFee += 180;
+                                breakdown.transportation += 700;
+                            }
+
+                            breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * guestCount;
+                            breakdown.parking += parseFloat(activity.parkingFee);
+
+                            itinerary.activityBudget = breakdown.entranceFee;
+
+                            this.checkSpecialTour(activity);
                         }
-
-                        breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * guestCount;
-                        breakdown.parking += parseFloat(activity.parkingFee);
-
-                        itinerary.activityBudget = breakdown.entranceFee;
-
-                        this.checkSpecialTour(activity);
 
                     });
 
@@ -701,9 +737,9 @@ var app = createApp({
             let tourLength = this.itineraryList.length;
             let tourTitle = "";
             if (tourLength > 1) {
-                tourTitle = tourLength + "D" + (tourLength - 1) + "N" + "Cebu Tour";
+                tourTitle = tourLength + "D" + (tourLength - 1) + "N" + " " +  this.getTourCategoryById(this.itineraryCategoryId);
             } else {
-                tourTitle = tourLength + "D" + " Cebu Tour";
+                tourTitle = tourLength + "D" + " " + this.getTourCategoryById(this.itineraryCategoryId);
             }
             return tourTitle;
         },
@@ -735,35 +771,27 @@ var app = createApp({
             return this.getGuestCount() > 1 ? this.getGuestCount() + " guests" : this.getGuestCount() + " guest";
         },
         getTourTitle(itinerary) {
+            let defaultTourTitle = "";
             if (itinerary.tour != "") {
                 return itinerary.tour;
             } else {
-                let defaultTourTitle = "";
-                if (itinerary.activityList.length > 0) {
-                    let tempLocation = [];
-
-                    itinerary.activityList.forEach((activity) => {
-
-                        if (!tempLocation.includes(activity.location)) {
-                            tempLocation.push(activity.location);
-                            if (defaultTourTitle == "") {
-                                defaultTourTitle = activity.location;
-                            } else {
-                                defaultTourTitle = defaultTourTitle + " + " + activity.location
-                            }
-                        }
-                    });
-
-                    defaultTourTitle = defaultTourTitle + " Tour";
-                }
+                itinerary.locations.forEach((location) =>{
+                    if (defaultTourTitle == "") {
+                        defaultTourTitle = location;
+                    } else {
+                        defaultTourTitle = defaultTourTitle + " + " + location;
+                    }
+                });
                 return defaultTourTitle;
             }
         },
         generateTourInclusion() {
 
             this.itineraryInclusion = [];
+            this.hotelAccommodationCount = 0;
             let temp = [];
             this.tourInclusionList.forEach((inclusion) => {
+
                 if (Number(inclusion.isGeneral) == 1) {
 
                     if (Number(inclusion.id) == 13 || Number(inclusion.id) == 14) {
@@ -793,16 +821,39 @@ var app = createApp({
 
                 });
             });
-
-            if (this.itineraryList.length == 1) {
+            
+            /*if (this.itineraryList.length == 1) {
                 let locations = this.itineraryList[0].locations;
                 if (locations.includes("Cebu City") && locations.length == 1) {
 
                 } else {
+                }
+            }*/
 
+
+            this.itineraryList.forEach((itinerary) => {
+                if(itinerary.hotelBudget > 0){
+                    this.hotelAccommodationCount++;
+                }
+            });
+
+            if(this.hotelAccommodationCount > 0){
+                let hotelInclusion = {};
+                hotelInclusion.id = '2';
+                hotelInclusion.title = this.hotelAccommodationCount +" Night(s) Hotel Accommodation";
+                hotelInclusion.description = this.hotelAccommodationCount +" Night(s) Hotel Accommodation";
+                hotelInclusion.label = '';
+                hotelInclusion.isGeneral = '0';
+                hotelInclusion.attractionId = '0';
+                hotelInclusion.orderBy = '0;'
+
+                if(!temp.includes(hotelInclusion.title)){
+                    temp.push(hotelInclusion.title);
+                    this.itineraryInclusion.push(hotelInclusion);
+                    console.log(this.itineraryInclusion);
                 }
             }
-
+            
         },
         getDatePickersInitialized() {
             initializeDatePickers();
@@ -822,7 +873,9 @@ var app = createApp({
             while(number.length < 4) {
                 number = "0" + number;
             }
-             return number;
+
+            let str = (MD5.generate(number)+"").substring(0,7).toUpperCase();
+             return str;
         },
         copyItineraryToClipboard() {
             copyItineraryToClipboard();
@@ -961,10 +1014,12 @@ var app = createApp({
 
             if (!isTodayOrFuture(startDate)) {
                 alert("Invalid tour start date.");
+                return;
             }
 
             if (!moment(endDate).isSameOrAfter(startDate)) {
                 alert("Invalid tour end date.");
+                return;
             }
 
             let book = {};
@@ -1054,13 +1109,13 @@ var app = createApp({
 
                 book.id = this.id
                 book.title = this.itineraryTitle;
-                book.description = this.itineraryTitle;
+                book.description = this.itineraryDescription;
                 book.label = this.itineraryTitle;
                 book.tourCategoryId = 0;
                 book.tourTypeId = 0;
                 //tour details
-                book.flightArrival = this.flightArrival;
-                book.flightDeparture = this.flightDeparture;
+                book.flightArrival = getFlightArrivalDateTime();
+                book.flightDeparture = getFlightDepartureDateTime();
                 book.pickupTime = getPickupTime();
                 book.dropoffTime = getDropoffTime();
                 book.pickupLocation = this.pickupLocation;
@@ -1096,7 +1151,7 @@ var app = createApp({
                     mode: 'no-cors',
                     data: data
                 }).then((response) => {
-
+                    this.itineraryData = response.data.data[0];
                     console.log(response);
                     showToastPosition('top-right');
 
@@ -1151,7 +1206,28 @@ var app = createApp({
             }
         },
         printBooking(){
-            window.open("statement-of-account-print.html?id=" + this.id,"_blank");
+
+            try{
+                this.itineraryData.itineraryList = this.convertStringToJson(this.itineraryData.itineraryList);
+                this.itineraryData.itineraryAdvanceRateList =  this.convertStringToJson(this.itineraryData.itineraryAdvanceRateList);
+                this.itineraryData.termsOfPaymentList =  this.convertStringToJson(this.itineraryData.termsOfPaymentList);
+                this.itineraryData.packageItemList =  this.convertStringToJson(this.itineraryData.packageItemList);
+                this.itineraryData.itineraryInclusion = this.convertStringToJson(this.itineraryData.itineraryInclusion);
+            }catch(e){
+
+            }
+
+            let printData = "data"+this.id;
+
+            localStorage.setItem(printData, JSON.stringify(this.itineraryData));
+
+            let params = [
+                'id=' + app._instance.data.id, 
+                'title=' + app._instance.data.itineraryTitle
+            ].join('&');
+
+            window.open("statement-of-account-print.html"+ "?" + params);
+            return;
         },
         displayDate(date) {
             return moment(date).format('MMMM DD, YYYY');
@@ -1168,14 +1244,32 @@ var app = createApp({
             tourCartegoryArr = this.tourCategoryList.filter(tourCategory => tourCategory.id == id);
             description = tourCartegoryArr.length > 0 ? tourCartegoryArr[0].description : "";
             return description;
+        },
+        isItineraryNextLine(activityList, index){
+            let isNextLine = false;
+            if(index < activityList.length-1){
+                let current = activityList[index];
+                let next  = activityList[index+1];
+                if(current.label == "activity" && next.label != "activity"){
+                    isNextLine = true;       
+                }
+            }
+            return isNextLine;
+        },
+        proceedSwitch(){
+            var App = app._instance;
+            closeSwitchItineraryDialog();
+            App.ctx.$refs.itineraryBuilder.switchItinerary(this.newSelectedItineraryId);
+            this.resetSelection();
+            this.generatePackageRate();
         }
     },
 
     watch: {
         itineraryEditingEnable: function(newVal, oldval){
             console.log("Itinerary view change.");
-            if(newVal){
-                itineraryModule.getBooking();
+            if(newVal){               
+                itineraryModule.getBookingItineraryList();
             }
         }
     },
@@ -1214,6 +1308,7 @@ var app = createApp({
             packagePerPersonRate: 0,
             packageRateTotalAmount: 0,
             itineraryElementList: [],
+            filteredItineraryElementList: [],
             tourInclusionList: [],
             selectedLocation: [],
             selectedDropOffLocations: [],
@@ -1269,19 +1364,12 @@ var app = createApp({
             flightDeparture: null,
             pickupTime: null,
             dropoffTime: null,
-            pickupLocation: "",
-            dropoffLocation: "",
+            pickupLocation: "N/A",
+            dropoffLocation: "N/A",
             isBookingValidated: false,
             newPackageItemLoaded: false,
-            tourCategoryList: [
-                {
-                    "id": "1",
-                    "title": "Cebu Tours",
-                    "description": "Cebu Tours",
-                    "created": "2023-09-23 12:17:16",
-                    "deleted": "0"
-                }
-            ]
+            tourCategoryList: [],
+            hotelAccommodationCount: 0
 
         }
     },
@@ -1391,6 +1479,24 @@ function setTourEndDate(value) {
     }
 }
 
+function setFlightArrivalDateTime(value) {
+    $("#flightArrivalDateTime").val(moment(value).format('DD/MM/YYYY hh:mm A'));
+}
+
+function setFlightDepartureDateTime(value) {
+    $("#flightDepartureDateTime").val(moment(value).format('DD/MM/YYYY hh:mm A'));
+}
+
+function getFlightArrivalDateTime(){
+    let value = $("#flightArrivalDateTime").val();
+    return moment(value).format('YYYY-MM-DD HH:mm:ss');
+}
+
+function getFlightDepartureDateTime(){
+    let value =  $("#flightDepartureDateTime").val();
+    return moment(value).format('YYYY-MM-DD HH:mm:ss');
+}
+
 function getTourStartDate() {
     return $("#tourStartDate").val();
 }
@@ -1465,13 +1571,24 @@ function openDuplicateQuotatationDialog() {
     $('#duplicateQuotatationDialog').modal('show');
 }
 
+function setTourCategoryId(value) {
+    $('selectTourCategory').val(value);
+}
+
 function initializeDatePickers() {
     $(document).ready(function() {
+        var App = app._instance;
 
-        $('#selectTourCategory').select2();
+        /*$('#selectTourCategory').select2();
 
         $(".select2-container").css("display", "block");
 
+        $("#selectTourCategory").on("select2:select", function(e) {
+            var select_val = $(e.currentTarget).find(':selected').val();
+            App.data.itineraryCategoryId = select_val;
+            console.log(App.data.itineraryCategoryId);
+        });
+*/
         $('#tourStartDate').datetimepicker({
             format: 'MMMM D, YYYY'
         });
@@ -1598,21 +1715,23 @@ function initPackageItems(){
 }
 
 function setupStatementOfAccountBalance(){
-    var packageRateAmount = app._instance.data.packageRateTotalAmount;
+    var App = app._instance;
+    var packageRateAmount = App.data.packageRateTotalAmount;
+    let balances = App.data.termsOfPaymentList;
 
-    let reservation = 1000;
-    let partial_payment = packageRateAmount/2;
-    let full_payment = (packageRateAmount/2)-reservation;
-    let full_payment_2 = (packageRateAmount)-reservation;
+    let reservation = balances[0].status == "Pending" ? 1000 : parseFloat(balances[0].amount.replace(/,/g, ''));
+    let partial_payment = balances[1].status == "Pending" ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
+    let full_payment = balances[2].status == "Pending" ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let full_payment_2 = balances[2].status == "Pending" ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
 
-    switch(app._instance.data.termsOfPaymentList.length){
+    switch(balances.length){
         case 2:
-            app._instance.data.termsOfPaymentList[0].amount = displayAmount(reservation);
-            app._instance.data.termsOfPaymentList[1].amount = displayAmount(full_payment_2);
+            App.data.termsOfPaymentList[0].amount = displayAmount(reservation);
+            App.data.termsOfPaymentList[1].amount = displayAmount(full_payment_2);
         case 3:
-            app._instance.data.termsOfPaymentList[0].amount = displayAmount(reservation);
-            app._instance.data.termsOfPaymentList[1].amount = displayAmount(partial_payment);
-            app._instance.data.termsOfPaymentList[2].amount = displayAmount(full_payment);
+            App.data.termsOfPaymentList[0].amount = displayAmount(reservation);
+            App.data.termsOfPaymentList[1].amount = displayAmount(partial_payment);
+            App.data.termsOfPaymentList[2].amount = displayAmount(full_payment);
 
     }
 }

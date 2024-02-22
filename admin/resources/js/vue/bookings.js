@@ -21,6 +21,7 @@ var app = createApp({
             }).then((response) => {
                 console.log(response.data.data);
                 this.quotationList = response.data.data;
+                this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
             });
@@ -45,8 +46,30 @@ var app = createApp({
             description = tourCartegoryArr.length > 0 ? tourCartegoryArr[0].description : "";
             return description;
         },
+        async deleteBooking(item) {
+            console.log(item);
+            if (confirm("Are you sure? You want to delete this quotation?") == true) {
+
+                let data = JSON.stringify(item);
+                await axios('https://tours.wanderlustphtravel.com/admin/rest/api_delete_booking.php', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    data: data
+                }).then((response) => {
+                    closeUpdateAttractionDialog();
+                    this.getAllBookings();
+                    showToastPosition('top-right');
+                }).catch((e) => {
+                    console.log(e);
+                });
+            } 
+        },
         viewItinerary(item) {
-            window.location.href = "view-booking.html?id=" + item.id;
+            let params = ['id=' + item.id, 'title=' + item.title].join('&');
+            let base = window.location.origin;
+            let pathname = window.location.pathname.replace("bookings", "view-booking");
+            console.log(base + pathname + '?' + params);
+            window.open(base + pathname + '?' + params);
         },
         displayDate(date) {
             return moment(date).format('MMMM DD, YYYY');
@@ -67,6 +90,7 @@ var app = createApp({
             quotationList: [],
             tourCategoryList: [],
             id: 0,
+            isTableLoaded: false
         }
     },
     components: {

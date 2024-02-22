@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="resources/plugins/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="resources/plugins/ionicons/dist/css/ionicons.min.css">
     <link rel="stylesheet" href="resources/plugins/icon-kit/dist/css/iconkit.min.css">
-    <link rel="stylesheet" href="resources/plugins/perfect-scrollbar/css/perfect-scrollbar.css">
     <link rel="stylesheet" href="resources/plugins/select2/dist/css/select2.min.css">
     <link rel="stylesheet" href="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.css">
     <link rel="stylesheet" href="resources/plugins/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css">
@@ -30,6 +29,32 @@
     <script src="https://unpkg.com/vue3-sortablejs/dist/vue3-sortablejs.global.js"></script>
 </head>
 
+<style type="text/css">
+    p, body {
+        
+        font-size: 18px;
+    }
+    h5 {
+        font-size: 36px;
+    }
+    h6 {
+        font-size: 20px;
+    }
+
+    @media print {
+        @page{
+            margin-top: 20mm;
+            margin-bottom: 20mm;
+        }
+     }
+
+     @media screen {
+            body {
+                //pointer-events: none;
+            }
+     }
+</style>
+
 <body>
     <!--[if lt IE 8]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
@@ -44,50 +69,50 @@
                                 <div class="card-header pb-0">
                                     <div class="d-inline">
                                         <p>{{ getCurrentDate() }} </p>
-                                        <h5>Dear {{ itineraryGuestName }}, </h5>
+                                        <h6><b>Dear {{ itineraryGuestName }},</b> </h5>
                                         <p>Warm Greetings from WanderlustPH Travel Deals!</br></p>
                                     </div>
                                     <div class="card-header-right">
                                         <div class="logo-img">
-                                            <img src="resources/src/img/brand.png" class="header-brand-img" alt="">
+                                            <img src="resources/img/logo-brand.png" style="width: 120px;margin:10px 10px;" alt="">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="card-header pb-0">
                                     <div class="d-inline">
-                                        <h5>Reservation#: {{ displayBookingReference(id+'') }} </h5>
+                                        <h5><b>Booking No.: {{ displayBookingReference(id+'') }}</b></h5>
                                         <span>Please see below the package details, official itinerary and statement of account for your reference.</span>
                                     </div>
                                 </div>
                                 <div class="card-header pb-0">
-                                    <h6> Main Guest Details</h6>
+                                    <h6><b>Main Guest Details</b></h6>
                                 </div>
                                 <div class="card-body pb-0">
                                     <ul class="itinerary-list-group">
                                         <li>Guests Name : {{ itineraryGuestName }}</li>
                                         <li>Contact Number : {{ itineraryPhone }}</li>
                                         <li>Email Address : {{ itineraryEmail }}</li>
-                                        <li>Guests Count : {{ itineraryGuestCount }}</li>
+                                        <li>Guests Count : {{ getGuestCount() }} guests (Adults: {{ itineraryGuestCount.adult }}, Child/Senior:  {{ itineraryGuestCount.child }}, Infant:  {{ itineraryGuestCount.infant }})</li>
                                     </ul>
                                 </div>
                                 <div class="card-header pb-0">
-                                    <h6>Tour Details</h6>
+                                    <h6><b>Tour Details</b></h6>
                                 </div>
                                 <div class="card-body pb-0">
                                     <ul class="itinerary-list-group">
                                         <li>Tour Description : <span>{{ itineraryDescription }}</span></li>
                                         <li>Start Date : <span id="tourStartDate"></span></li>
                                         <li>End Date : <span id="tourEndDate"></span></li>
-                                        <li>Flight Arrival : <span id="tourEndDate">{{ flightArrival }}</span></li>
-                                        <li>Flight Arrival : <span id="tourEndDate">{{ flightDeparture }}</span></li>
-                                        <li>Pickup Time : <span id="pickupTime" ></span></li>
+                                        <li>Flight Arrival : <span id="flightArrivalDateTime"></span></li>
+                                        <li>Flight Arrival : <span id="flightDepartureDateTime"></span></li>
+                                        <li>Pickup Time : <span id="pickupTime"></span></li>
                                         <li>Pickup Location : <span>{{ pickupLocation }}</span></li>
                                         <li>Drop off Time : <span id="dropoffTime"></span></li>
                                         <li>Drop off Location : {{ dropoffLocation }}</li>
                                     </ul>
                                 </div>
                                 <div class="card-header pb-0" style="position: relative;">
-                                    <h6>Package Details</h6>
+                                    <h6><b>Package Details</b></h6>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
@@ -103,29 +128,29 @@
                                             <tbody id="package-items-body">
                                                 <tr v-for="(item, index) in packageItemList.particulars" class="package-item" :id="index">
                                                     <td class="w-50p">
-                                                        <input v-model="item.particular" type="text" class="form-control required" min="0" placeholder="Particular">
+                                                        <input v-model="item.particular" type="text" class="form-control required" min="0" placeholder="Particular" style="font-size: 16px;">
                                                     </td>
                                                     <td class="w-16p">
-                                                        <input v-model="item.rate" type="text" class="form-control rate required" min="0" placeholder="Rate">
+                                                        <input v-model="item.rate" type="text" class="form-control rate required" min="0" placeholder="Rate" style="font-size: 16px;">
                                                     </td>
                                                     <td class="w-16p">
-                                                        <input v-model="item.quantity" type="text" class="form-control quantity required" min="0" placeholder="Quantity">
+                                                        <input v-model="item.quantity" type="text" class="form-control quantity required" min="0" placeholder="Quantity" style="font-size: 16px;">
                                                     </td>
                                                     <td class="w-16p">
-                                                        <input v-model="item.subtotal" type="text" class="form-control subtotal required" min="0" placeholder="Subtotal">
+                                                        <input v-model="item.subtotal" type="text" class="form-control subtotal required" min="0" placeholder="Subtotal" style="font-size: 16px;">
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td>
+                                                    <td style="font-size: 16px;">
                                                         <strong> Total</strong>
                                                     </td>
                                                     <td>
                                                     </td>
                                                     <td>
-                                                        Php
+                                                        
                                                     </td>
-                                                    <td>
-                                                        <strong> {{ packageRateTotalAmount }} </strong>
+                                                    <td style="font-size: 16px;">
+                                                        <strong>₱  {{ displayAmount(packageRateTotalAmount) }} </strong>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -133,7 +158,7 @@
                                     </div>
                                 </div>
                                 <div class="card-header pb-0" style="position: relative;">
-                                    <h6>Statement of Account</h6>
+                                    <h6><b>Statement of Account</b></h6>
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
@@ -152,48 +177,60 @@
                                                     <td>
                                                         <input v-model="item.date" autocomplete="off" type="date" class="form-control" placeholder="Enter Start date">
                                                     </td>
-                                                    <td width="25%" v-model="item.amount" style="text-align: right;">
-                                                        {{ item.amount }}
+                                                    <td width="25%" v-model="item.amount" style="text-align: right; font-size: 16px;">₱ 
+                                                        {{ displayAmount(item.amount) }}
                                                     </td>
                                                 </tr>
                                             </tbody>
                                         </table>
+
                                     </div>
+                                    <br><br>
+                                    <p>These Statement of Account and booking confirmation shall be valid once the reservation/downpayment amount has been settled. Guests are able to pay partial payment 1 week before the tour date. Full payment will be collected on the day upon meet up and arrival on the day tour</p>
                                 </div>
+
+                                <hr class="section-divider">
+                                </hr>
                                 <div class="card-header pr-2 pb-0" style="position: relative; margin-right: 20px;">
-                                    <h6>Itinerary Details</h6>
+                                    <h6><b>Itinerary Details</b></h6>
                                 </div>
                                 <div id="tour-itinerary" class="card-body">
-                                    <p>Inclusion</p>
+                                    <p><b>Inclusion</b></p>
                                     <div>
                                         <ul class="itinerary-list-group">
                                             <li v-for="inclusion in itineraryInclusion">
-                                                <span>&#8226; {{ inclusion.title }}</span>
+                                                <span>● {{ inclusion.title }}</span>
                                             </li>
                                         </ul>
                                     </div>
                                     </br>
-                                    <p>Itinerary</p>
+                                    <p><b>Itinerary</b></p>
                                     <div v-for="itinerary in itineraryList">
-                                        <p>{{ itinerary.day + ': '+ itinerary.tour }} </p>
+                                        <p><b>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }} </b></p>
                                         <ul class="itinerary-list-group">
                                             <li v-for="pickup in itinerary.pickUpLocationList">
-                                                <span>- Pickup from {{ pickup.title }}</span>
+                                                <span>{{ pickup.title }}</span>
                                             </li>
                                         </ul>
                                         <ul class="itinerary-list-group">
-                                            <li v-for="activity in itinerary.activityList">
-                                                <span>&#8226; {{ activity.title }}</span>
+                                            <li v-for="(activity, index) in itinerary.activityList">
+                                                <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
                                             </li>
                                         </ul>
                                         <ul class="itinerary-list-group">
                                             <li v-for="dropoff in itinerary.dropOffLocationList">
-                                                <span>- Drop off to {{ dropoff.title }}</span>
+                                                <span>{{ dropoff.title }}</span>
+                                            </li>
+                                        </ul>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="notes in itinerary.noteItemList">
+                                                <i>Note: <span> {{ notes }}</span></i>
                                             </li>
                                         </ul>
                                         <ul class="itinerary-list-group" v-if="itinerary.hotelList.length > 0">
                                             <li>
-                                                Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                               <i> Hotel: <span v-for="(hotel, index) in itinerary.hotelList">
+                                               {{ diplayHotel(itinerary, hotel, index) }}</span></i>
                                             </li>
                                         </ul>
                                     </div>
@@ -216,6 +253,9 @@
                                         Wallet Account : Maya / Paymaya </br>
                                         Account Number : 09398296855 </p>
                                     <p>Please email the scanned deposit slip, receipts or screenshot of the online transaction to wanderlust.traveldeals@gmail.com on in our offical Facebook Page WanderlustPH -Travel Deals.</p>
+                                    </br>
+                                    </br>
+                                    </br>
                                     <h6><b>Terms and Condition</b></h6>
                                     <p>The following terms and conditions apply to all tours organized by WanderlustPH Travel Deals. Please read and understand the following terms and conditions:</p>
                                     <p>Making a Booking</p>
@@ -286,9 +326,8 @@
                 </div>
             </div>
             <footer class="footer">
-                <div class="w-100 clearfix">
-                    <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                    <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                <div>
+                    <img src="resources/img/banner-3.png" class="img-responsive" style="  display: block;margin-left: auto;margin-right: auto; width: 70%;">
                 </div>
             </footer>
         </div>
@@ -299,18 +338,16 @@
     </script>
     <script src="resources/plugins/popper.js/dist/umd/popper.min.js"></script>
     <script src="resources/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
-    <script src="resources/plugins/perfect-scrollbar/dist/perfect-scrollbar.min.js"></script>
-    <script src="resources/plugins/screenfull/dist/screenfull.js"></script>
     <script src="resources/plugins/moment/moment.js"></script>
     <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
     <script src="resources/plugins/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js"></script>
-    <script src="resources/dist/js/theme.min.js"></script>
     <script src="resources/js/alerts.js"></script>
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>
     <script src="resources/js/vue/print.js"></script>
     <script src="resources/js/vue/component/app-header.js"></script>
     <script src="resources/js/vue/component/side-navigation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/md5-js-tools@1.0.2/lib/md5.min.js"></script>
     <script>
     app.use(sortablejs);
     app.mount('#app');

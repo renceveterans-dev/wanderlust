@@ -260,8 +260,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -380,7 +380,7 @@
                           <p>Location</p>
                         <div class="form-group">
                             <label for="">Select Location</label>
-                            <select id="selectPlaceLocation" v-model="attraction.locationId" @change="onTourCategoryChange" class="form-control select2" >
+                            <select id="selectPlaceLocation" v-model="attraction.locationId" @change="onTourLocationChange" class="form-control select2" >
                                 <option v-for="location in placeLocationList" :value="location.id">{{ location.title }}</option>
                             </select>
                         </div>
@@ -392,7 +392,7 @@
                         <p>Category</p>
                         <div class="form-group">
                             <label for="">Select Tour Category</label>
-                            <select id="selectTourCategory" v-model="attraction.categoryId" @change="onTourCategoryChange" class="form-control select2" >
+                            <select id="selectTourCategory" v-model="attraction.categoryId" @change="onTourLocationChange" class="form-control select2" >
                                 <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
                             </select>
                         </div>
@@ -448,7 +448,7 @@
                         <p>Location</p>
                         <div class="form-group">
                             <label for="">Select Location</label>
-                            <select id="selectPlaceLocation" v-model="attraction.locationId" @change="onTourCategoryChange" class="form-control select2" >
+                            <select id="selectPlaceLocation" v-model="attraction.locationId" @change="onTourLocationChange" class="form-control select2" >
                                 <option v-for="location in placeLocationList" :value="location.id">{{ location.title }}</option>
                             </select>
                         </div>

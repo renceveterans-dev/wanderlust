@@ -47,7 +47,7 @@
                                         <i class="ik ik-layers bg-blue"></i>
                                         <div class="d-inline">
                                             <h5>Bookings</h5>
-                                            <span>lorem ipsum dolor sit amet, consectetur adipisicing elit</span>
+                                            <span>Explore our 'Bookings' feature for effortless reservation management</span>
                                         </div>
                                     </div>
                                 </div>
@@ -83,7 +83,7 @@
                                                     <tr>
                                                         <th>#</th>
                                                         <th>Title</th>
-                                                        <td>Tour</td>
+                                                        <th>Tour</th>
                                                         <th>Guest#</th>
                                                         <th>Start Date</th>
                                                         <th>End Date</th>
@@ -94,9 +94,10 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr v-for="item in quotationList">
+                                                    <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
+                                                    <tr v-for="item in quotationList" >
                                                         <td>{{ item.id }}</td>
-                                                        <td>{{ item.title }}</td>
+                                                        <td @click="viewItinerary(item)">{{ item.title }}</td>
                                                        <td>{{ getTourCategoryById(item.tourCategoryId) }}</td>
                                                         <td>{{ item.guestCount }} pax</td>
                                                         <td>{{ displayDate(item.startDate) }}</td>
@@ -110,8 +111,8 @@
                                                         </td>
                                                         <td class="action-buttons">
                                                             <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-eye f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="openUpdateAttractionDialog(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
-                                                            <button type="button" class="btn btn-transparent btn-link" @click="deletePlaceAttraction(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="deleteBooking(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                             
                                                         </td>
                                                     </tr>
@@ -262,8 +263,8 @@
                 </div>
                 <footer class="footer">
                     <div class="w-100 clearfix">
-                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2018 ThemeKit v1.0. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">Crafted with <i class="fa fa-heart text-danger"></i> by <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a></span>
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>

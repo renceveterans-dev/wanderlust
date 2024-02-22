@@ -17,6 +17,7 @@ var app = createApp({
             }).then((response) => {
                 this.tourPackageList = response.data.data;
                 console.log(this.tourPackageList);
+                this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
             });
@@ -31,13 +32,13 @@ var app = createApp({
                 console.log(e);
             });
         },
-        getTourTypeById(id) {
+        getTourTypeById(item) {
             let description = "";
             let tourTypeArr = [];
             if (this.tourTypeList.length == 0) {
                 return "";
             }
-            tourTypeArr = this.tourTypeList.filter(tourType => tourType.id == id);
+            tourTypeArr = this.tourTypeList.filter(tourType => tourType.id == item.tourTypeId);
             description = tourTypeArr[0].description;
             return description;
         },
@@ -51,13 +52,13 @@ var app = createApp({
                 console.log(e);
             });
         },
-        getTourCategoryById(id) {
+        getTourCategoryById(item) {
             let description = "";
             let tourCartegoryArr = [];
             if (this.tourCategoryList.length == 0) {
                 return "";
             }
-            tourCartegoryArr = this.tourCategoryList.filter(tourCategory => tourCategory.id == id);
+            tourCartegoryArr = this.tourCategoryList.filter(tourCategory => tourCategory.id == item.tourCategoryId);
             description = tourCartegoryArr[0].description;
             return description;
         },
@@ -77,15 +78,37 @@ var app = createApp({
                 console.log(e);
             });
         },
+        async deletePackage(item) {
+            console.log(item);
+            if (confirm("Are you sure? You want to delete this package?") == true) {
+                let data = JSON.stringify(item);
+                await axios('https://tours.wanderlustphtravel.com/admin/rest/api_delete_tour_package.php', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    data: data
+                }).then((response) => {
+                    showToastPosition('top-right');
+                    //closeUpdateAttractionDialog();
+                    this.getTourPackageList();
+                    
+                }).catch((e) => {
+                    console.log(e);
+                });
+            } 
+        },
         openTourPackageDialog(data) {
             this.currentTour = data;
             console.log(this.currentTour);
             openUpdatePackageDialog();
         },
         previewItinerary(item){
-        		this.selectedItinerary = this.convertStringToJson(item.itineraryList);
+                console.log(item);
+                this.selectedItinerary = item;
+        		this.selectedItineraryList = this.convertStringToJson(item.itineraryList);
         		this.selectedPickUpLocationList = this.convertStringToJson(item.pickUpLocationList);
         		this.selectedPickUpLocationList = this.convertStringToJson(item.dropOffLocationList);
+                this.selectedItineraryInclusion = this.convertStringToJson(item.itineraryInclusion);
+                this.selectedItineraryAdvanceRateList = this.convertStringToJson(item.itineraryAdvanceRateList);
         },
         async updateTourPackage() {
             console.log(this.currentTour);
@@ -147,7 +170,10 @@ var app = createApp({
         },
         viewTourPackage(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
-            window.location = 'view-package.html?' + params;
+            let base = window.location.origin;
+            let pathname = window.location.pathname.replace("tour-package", "view-package");
+            console.log(base + pathname + '?' + params);
+            window.open(base + pathname + '?' + params);
         },
         getTourUrl(filename) {
             var pathArray = window.location.pathname.split('/');
@@ -221,6 +247,32 @@ var app = createApp({
         convertStringToJson(value) {
             return JSON.parse(value.replace("\\", ""));
         },
+        isItineraryNextLine(activityList, index){
+            let isNextLine = false;
+            if(index < activityList.length-1){
+                let current = activityList[index];
+                let next  = activityList[index+1];
+                if(current.label == "activity" && next.label != "activity"){
+                    isNextLine = true;
+                }
+            }
+            return isNextLine;
+        },
+        getSelectedPackageTitle(){
+            return this.selectedItinerary.title;
+        },
+        openDuplicateQuotatationDialog() {
+            closePreviewPackageDialog();
+            openDuplicateQuotatationDialog();
+
+            this.duplicateTitle = "";
+            this.duplicateStartDate = this.itineraryStartDate;
+            this.duplicateEndDate = this.itineraryEndDate;
+            this.duplicateGuestCount = this.itineraryGuestCount;
+        },
+        closeDuplicateQuotatationDialog() {
+            closeDuplicateQuotatationDialog();
+        },
     },
     data() {
         return {
@@ -233,6 +285,8 @@ var app = createApp({
             selectedItineraryList: [],
             selectedPickUpLocationList: [],
             selectedDropOffLocationList: [],
+            selectedItineraryInclusion: [],
+            selectedItineraryAdvanceRateList: [],
             createTour: {
                 title: "",
                 description: "",
@@ -245,7 +299,12 @@ var app = createApp({
                 tourTypeId: 1,
                 categoryId: 1,
             },
-            sample: null
+            sample: null,
+            duplicateTitle: "",
+            duplicateStartDate: null,
+            duplicateEndDate: null,
+            duplicateGuestCount: 0,
+            isTableLoaded: false
 
         }
     },
@@ -287,4 +346,32 @@ function openUpdatePackageDialog() {
 
 function closeCreatePackageDialog() {
     $('#createPackageDialog').modal('hide');
+}
+
+function closePreviewPackageDialog(){
+    $('#previewPackageDialog').modal('hide');
+}
+
+function setDuplicateStartDate(value) {
+    $("#duplicateStartDate").val(moment(value).format('MMMM D, YYYY'));
+}
+
+function setDuplicateEndDate(value) {
+    $("#duplicateEndDate").val(moment(value).format('MMMM D, YYYY'));
+}
+
+function getDuplicateStartDate() {
+    return $("#duplicateStartDate").val();
+}
+
+function getDuplicateEndDate() {
+    return $("#duplicateEndDate").val();
+}
+
+function closeDuplicateQuotatationDialog() {
+    $('#duplicateQuotatationDialog').modal('hide');
+}
+
+function openDuplicateQuotatationDialog() {
+    $('#duplicateQuotatationDialog').modal('show');
 }
