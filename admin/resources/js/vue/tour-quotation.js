@@ -22,6 +22,7 @@ var app = createApp({
             }).then((response) => {
                 console.log(response.data.data);
                 this.quotationList = response.data.data;
+                this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
             });
@@ -110,6 +111,7 @@ var app = createApp({
             tourCategoryList: [],
             tourTypeList: [],
             id: 0,
+            isTableLoaded: false
         }
     },
     components: {

@@ -17,6 +17,7 @@ var app = createApp({
             }).then((response) => {
                 this.tourPackageList = response.data.data;
                 console.log(this.tourPackageList);
+                this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
             });
@@ -303,6 +304,7 @@ var app = createApp({
             duplicateStartDate: null,
             duplicateEndDate: null,
             duplicateGuestCount: 0,
+            isTableLoaded: false
 
         }
     },
