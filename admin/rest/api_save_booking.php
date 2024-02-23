@@ -58,7 +58,7 @@
 
     if(count($result) > 0 ){
         $messageArr['data'] = [];
-        $messageArr['error_msg'] = "Duplicate quotation. Rename '".$title."'";
+        $messageArr['error_msg'] = "Booking already exists'".$title."'";
         echo safe_json_encode( $messageArr);
         return;
     }

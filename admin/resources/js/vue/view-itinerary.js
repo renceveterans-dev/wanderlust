@@ -907,8 +907,8 @@ var app = createApp({
             let update = {};
             update.id = this.id;
             update.title = this.itineraryTitle;
-            update.endDate = getTourStartDate();
-            update.startDate = getTourEndDate();
+            update.endDate = getTourEndDate();
+            update.startDate = getTourStartDate();
             update.guestCount = this.getGuestCount();
             update.adult = this.itineraryGuestCount.adult;
             update.child = this.itineraryGuestCount.child;
@@ -1043,11 +1043,18 @@ var app = createApp({
                 mode: 'no-cors',
                 data: data
             }).then((response) => {
+                let result = response.data.data[0];
+                console.log(result);
+            
+                if(result != undefined){
 
-                console.log(response);
-                showToastPosition('top-right');
-                let duplcatedId = response.data.data[0].id;
-                setTimeout(() => this.viewBooking(response.data.data[0]), 3000);
+                    showAlertToast(ALERT_SUCCESS, 'top-right', 'Booking success!', 'Your Booking is successfully booked!');
+                    setTimeout(() => this.viewBooking(response.data.data[0]), 3000);
+                }else{
+                     //showDangerToast();
+                   showAlertToast(ALERT_DANGER, 'top-right', 'Booking Failed', 'Booking is already exists!');
+                }
+               
 
 
             }).catch((e) => {
