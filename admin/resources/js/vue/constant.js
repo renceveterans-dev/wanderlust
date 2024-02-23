@@ -13,6 +13,11 @@ var HOTEL_RATE = {
     HIGH_CLASS: 1500
 };
 
+var ALERT_SUCCESS = "success";
+var ALERT_DANGER = "error";
+var ALERT_SUCCESS_BG = '#f96868';
+var ALERT_DANGER_BG = '#f2a654';
+
 const TERMS_OF_PAYMENT_LIST = [
     {
         title: "Reservation/Downpayment (Php1,000 reservation)",

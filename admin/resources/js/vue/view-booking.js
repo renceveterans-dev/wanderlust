@@ -195,7 +195,6 @@ var app = createApp({
 
                     this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
-                        item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
 
                         if (item.isCheck && item.label == "activity") {
@@ -785,7 +784,7 @@ var app = createApp({
                 return defaultTourTitle;
             }
         },
-        generateTourInclusion() {
+        async generateTourInclusion() {
 
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
@@ -811,24 +810,18 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
-                        if (inclusion.attractionId == activity.attractionId) {
-                            if(!temp.includes(inclusion.title)){
-                                temp.push(inclusion.title);
-                                this.itineraryInclusion.push(inclusion);
+                        if(activity.attractionId){
+                            if (inclusion.attractionId == activity.attractionId) {
+                                if(!temp.includes(inclusion.title)){
+                                    temp.push(inclusion.title);
+                                    this.itineraryInclusion.push(inclusion);
+                                }
                             }
                         }
                     });
 
                 });
             });
-            
-            /*if (this.itineraryList.length == 1) {
-                let locations = this.itineraryList[0].locations;
-                if (locations.includes("Cebu City") && locations.length == 1) {
-
-                } else {
-                }
-            }*/
 
 
             this.itineraryList.forEach((itinerary) => {

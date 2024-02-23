@@ -16,7 +16,7 @@
     $db = $database->openConnection();
 
 
-    $sql = 'SELECT pa.id, pa.title, pa.description, pa.label, pa.entranceFee_local, pa.entranceFee_foreign, 
+    $sql = 'SELECT pa.id, pa.id as "attractionId", pa.title, pa.description, pa.label, pa.entranceFee_local, pa.entranceFee_foreign, 
             pa.parkingFee, pa.environmentalFee, pa.categoryId, pa.locationId, pa.notes, pl.title as location, pa.code FROM place_attraction as pa 
             LEFT JOIN place_location as pl ON pa.locationId = pl.id WHERE pa.id >0 AND pa.deleted = 0';
 
