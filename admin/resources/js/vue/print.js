@@ -1206,6 +1206,17 @@ var app = createApp({
 
             }
         },
+        isItineraryNextLine(activityList, index){
+            let isNextLine = false;
+            if(index < activityList.length-1){
+                let current = activityList[index];
+                let next  = activityList[index+1];
+                if(current.label == "activity" && next.label != "activity"){
+                    isNextLine = true;       
+                }
+            }
+            return isNextLine;
+        },
         printBooking(){
            window.location.href = "statement-of-account-print.html?id=" + id;
         },

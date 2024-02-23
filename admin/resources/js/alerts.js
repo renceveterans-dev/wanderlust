@@ -1,3 +1,6 @@
+
+
+
 (function($) {
   showSuccessToast = function() {
     'use strict';
@@ -45,6 +48,18 @@
       icon: 'error',
       loaderBg: '#f2a654',
       position: 'top-right'
+    })
+  };
+  showAlertToast = function(type, position, heading, message) {
+    'use strict';
+    resetToastPosition();
+    $.toast({
+      heading: heading,
+      text: message,
+      showHideTransition: 'slide',
+      icon: type,
+      loaderBg: type == 'success' ? '#f96868' : '#f2a654',
+      position: position
     })
   };
   showToastPosition = function(position) {
