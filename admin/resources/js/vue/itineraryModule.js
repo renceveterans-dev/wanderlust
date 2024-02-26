@@ -58,6 +58,7 @@ const itineraryModule = (() => {
                     hotel.hotelList = [];
                     hotel.isAllowed = true;
                     hotel.isEdit = false;
+                    hotel.tourCategoryId = hotelClass.tourCategoryId;
                     App.data.itineraryHotelClassList.push(hotel);
                 });
             }).catch((e) => {
@@ -128,19 +129,21 @@ const itineraryModule = (() => {
                 console.log(itinerary);
                 App.data.itineraryData = itinerary;
                 App.data.pageTitle = "View Quotation - '" + itinerary.title + "'";
-
+                document.title = itinerary.title + ' | View Quotation';
                 App.data.itineraryTitle = itinerary.title;
                 App.data.itineraryStartDate = itinerary.startDate;
                 App.data.itineraryEndDate = itinerary.endDate;
                 App.data.itineraryGuestCount.adult = itinerary.adult;
                 App.data.itineraryGuestCount.child = itinerary.child;
                 App.data.itineraryGuestCount.infant = itinerary.infant;
+                App.data.itineraryCategoryId = itinerary.tourCategoryId;
 
                 App.data.packageNetRate = 0,
                 App.data.packagePerPersonRate = 0,
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
                 App.data.itineraryAdvanceRateList =App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.itineraryCount = App.data.itineraryList.length;
+
 
                 console.log(App.data.itineraryList);
                 setTourStartDate(itinerary.startDate);
@@ -172,6 +175,7 @@ const itineraryModule = (() => {
                 App.data.itineraryData = itinerary;
 
                 App.data.itineraryTitle = itinerary.title;
+                document.title = itinerary.title + ' | View Booking';
                 App.data.itineraryDescription = itinerary.description;
                 App.data.itineraryStartDate = itinerary.startDate;
                 App.data.itineraryEndDate = itinerary.endDate;

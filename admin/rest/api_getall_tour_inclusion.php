@@ -15,8 +15,8 @@
     $database = new Connection();
     $db = $database->openConnection();
 
-
-    $sql = "SELECT * FROM tour_inclusion WHERE id > 0 AND deleted = 0 ORDER BY orderBy ASC";
+    $sql = "SELECT td.id, ti.id as `tourInclusionId`, ti.title, ti.description, ti.label, pa.id as `attractionId`, pa.title as 'attractionName', tc.id as `tourCategoryId`,  tc.title as `tourCategoryName`, td.isGeneral, ti.orderBy, ti.created, ti.deleted FROM tour_inclusionDetails as td LEFT JOIN tour_inclusion as ti ON td.tourInclusionId =  ti.id LEFT JOIN place_attraction as pa ON td.tourAttractionId = pa.id LEFT JOIN tour_category as tc ON td.tourCategoryId = tc.id ORDER BY ti.orderBy  ASC";
+    //$sql = "SELECT * FROM tour_inclusion WHERE id > 0 AND deleted = 0 ORDER BY orderBy ASC";
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();

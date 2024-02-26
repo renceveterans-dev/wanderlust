@@ -25,17 +25,17 @@ app.component('side-navigation', {
                         <div class="nav-item has-sub active open">\
                             <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Places</span> <span class="badge badge-danger">150+</span></a>\
                             <div class="submenu-content">\
-                                <a href="place-location.html" class="menu-item">Place Locations</a>\
-                                <a href="place-attraction.html" class="menu-item">Place Attractions</a>\
+                                <a href="place-location.html" class="menu-item" :class="isActive(`place-location.html`)">Place Locations</a>\
+                                <a href="place-attraction.html" class="menu-item" :class="isActive(`place-attraction.html`)">Place Attractions</a>\
                             </div>\
                         </div>\
                         <div class="nav-item has-sub active open">\
                             <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Packages</span> <span class="badge badge-danger">150+</span></a>\
                             <div class="submenu-content">\
-                                <a href="bookings.html" class="menu-item">Bookings</a>\
-                                <a href="create-itinerary.html" class="menu-item">Create Itinerary</a>\
-                                <a href="tour-quotation.html" class="menu-item">Quotations</a>\
-                                <a href="tour-package.html" class="menu-item">Tour Packages</a>\
+                                <a href="bookings.html" class="menu-item" :class="isActive(`bookings.html`)">Bookings</a>\
+                                <a href="create-itinerary.html" class="menu-item" :class="isActive(`create-itinerary.html`)">Create Itinerary</a>\
+                                <a href="tour-quotation.html" class="menu-item" :class="isActive(`tour-quotation.html`)">Quotations</a>\
+                                <a href="tour-package.html" class="menu-item" :class="isActive(`tour-package.html`)">Tour Packages</a>\
                             </div>\
                         </div>\
                         <div class="nav-item has-sub active open">\
@@ -95,6 +95,17 @@ app.component('side-navigation', {
             this.$emit('selected-place', value);
             this.location = value;
             this.showPlacesResults = false;
+        },
+        getCurrentFilename(){
+            var filename = location.pathname.substring(location.pathname.lastIndexOf('/')+1);
+            return filename;
+        },
+        isActive(filename){
+            if(this.getCurrentFilename() == filename){
+                return 'active';
+            }else{
+                 return '';
+            }
         }
     }
 });
