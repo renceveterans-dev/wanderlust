@@ -89,7 +89,7 @@
     $data['dropoffLocation'] = $dropoffLocation;
 
     $data['itineraryList'] = stripslashes(json_encode($itineraryList, true));
-    $data['itineraryInclusion '] = stripslashes(json_encode($itineraryInclusion, true));
+    $data['itineraryInclusion'] = stripslashes(json_encode($itineraryInclusion, true));
     $data['itineraryAdvanceRateList'] = stripslashes(json_encode($itineraryAdvanceRateList, true));
     $data['termsOfPaymentList'] =  stripslashes(json_encode($termsOfPaymentList, true));
     $data['packageItemList'] =  stripslashes(json_encode($packageItemList, true));
