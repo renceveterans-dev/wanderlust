@@ -29,6 +29,12 @@ var app = createApp({
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
         },
+        getFilteredHotelClassList(){
+            let filteredHotelClassList = this.itineraryHotelClassList;
+            filteredHotelClassList = this.filteredByTourCategory(filteredHotelClassList);
+
+            return filteredHotelClassList;
+        },
         getFilteredActivityList() {
             let filteredActivityList = this.itineraryActivityList;
             filteredActivityList = this.filteredByTourCategory(filteredActivityList);
@@ -349,6 +355,7 @@ var app = createApp({
 
                 let breakdown = {};
                 breakdown.day = "Day " + index + 1;
+                breakdown.title = itinerary.title;
                 breakdown.hotel = 0;
                 breakdown.hotelList = [];
                 breakdown.transportationList = [];
@@ -803,7 +810,10 @@ var app = createApp({
                             }
                         }
                     } else {
-                        this.itineraryInclusion.push(inclusion);
+                        if(!temp.includes(inclusion.title)){
+                            temp.push(inclusion.title);
+                            this.itineraryInclusion.push(inclusion);
+                        }
                     }
 
                 }
@@ -1255,6 +1265,62 @@ var app = createApp({
             App.ctx.$refs.itineraryBuilder.switchItinerary(this.newSelectedItineraryId);
             this.resetSelection();
             this.generatePackageRate();
+        },
+        generateCebuBreakdown(){
+            let _guestCount = this.getGuestCount();
+            this.customBreakdown = [];
+
+            let cebuBreakdown = {};
+            cebuBreakdown.title = "Cebu Partner"
+            cebuBreakdown.transportation = {};
+            cebuBreakdown.transportation.transportationDetailList = [];
+            cebuBreakdown.transportation.driverAllowance = 500;
+            cebuBreakdown.transportation.subtotal = 0;
+            cebuBreakdown.finalExpense = 0;
+
+            cebuBreakdown.entrance = [];
+            cebuBreakdown.entrance.entranceDetailList = [];
+            cebuBreakdown.entrance.subtotal = 0;
+
+            this.itineraryBreakdown.breakdownList.forEach((breakdown,  index) => {
+                if(breakdown.transportationList.length > 0){
+                    let temp = {};
+                    temp.transportationList = [];
+                    temp.transportation = 0;
+                    breakdown.transportationList.forEach((transportation) => {
+                        let transTemp = transportation;
+                        transTemp.description = transportation.title + ': '+ transportation.rate;
+                        temp.transportationList.push(transTemp);
+                        temp.transportation =+ parseFloat(transportation.rate);
+                    });
+                    temp.title = breakdown.day + " | "+breakdown.tour;
+                    cebuBreakdown.transportation.transportationDetailList.push(temp);
+                    cebuBreakdown.transportation.subtotal += parseFloat(temp.transportation);
+                }
+                if(index == (this.itineraryBreakdown.breakdownList.length-1)){
+                     cebuBreakdown.transportation.subtotal += cebuBreakdown.transportation.driverAllowance;
+                }
+            });
+
+            this.itineraryBreakdown.breakdownList.forEach((breakdown) => {
+                let temp = {};
+                temp.entranceFeeList = [];
+                temp.entranceFee = 0;
+                temp.parkingFee = 0;
+                breakdown.entranceFeeList.forEach((activity) => {
+                    let activityTemp = activity;
+                    activityTemp.description = activity.code + ' '+ _guestCount+'x'
+                    temp.entranceFeeList.push(activityTemp)
+                    temp.entranceFee += parseFloat(activity.rate) * _guestCount;
+                    temp.parkingFee += parseFloat(activity.parking);
+                });
+                temp.title = breakdown.day + " | "+breakdown.tour;
+                temp.guideFee = breakdown.guideFee;
+                temp.subTotal = parseFloat(temp.parkingFee) + parseFloat(temp.entranceFee) + parseFloat(temp.guideFee);
+                cebuBreakdown.entrance.entranceDetailList.push(temp);
+                cebuBreakdown.entrance.subtotal += parseFloat(temp.subTotal)
+            });
+            this.customBreakdown.push(cebuBreakdown);
         }
     },
 
@@ -1362,8 +1428,10 @@ var app = createApp({
             isBookingValidated: false,
             newPackageItemLoaded: false,
             tourCategoryList: [],
-            hotelAccommodationCount: 0
-
+            hotelAccommodationCount: 0,
+            transportationBreakdown: [],
+            entranceFeesBreakdown: [],
+            customBreakdown: []
         }
     },
     components: {

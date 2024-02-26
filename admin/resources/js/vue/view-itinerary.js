@@ -28,6 +28,12 @@ var app = createApp({
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
         },
+        getFilteredHotelClassList(){
+            let filteredHotelClassList = this.itineraryHotelClassList;
+            filteredHotelClassList = this.filteredByTourCategory(filteredHotelClassList);
+
+            return filteredHotelClassList;
+        },
         getFilteredActivityList() {
             let filteredActivityList = this.itineraryActivityList;
             filteredActivityList = this.filteredByTourCategory(filteredActivityList);
@@ -693,6 +699,7 @@ var app = createApp({
             save.infant = this.itineraryGuestCount.infant;
             save.pickUpLocationList = this.pickUpLocationList;
             save.dropOffLocationList = this.dropOffLocationList;
+            save.tourCategoryId = this.itineraryCategoryId;
             save.noteItemList = this.noteItemList;
             save.itineraryList = this.itineraryList;
             save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
@@ -787,7 +794,8 @@ var app = createApp({
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
             let temp = [];
-            this.tourInclusionList.forEach((inclusion) => {
+            let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
 
@@ -801,7 +809,10 @@ var app = createApp({
                             }
                         }
                     } else {
-                        this.itineraryInclusion.push(inclusion);
+                        if(!temp.includes(inclusion.title)){
+                            temp.push(inclusion.title);
+                            this.itineraryInclusion.push(inclusion);
+                        }
                     }
 
                 }
@@ -1018,6 +1029,7 @@ var app = createApp({
             book.itineraryList = this.itineraryList;
             book.itineraryInclusion = this.itineraryInclusion;
             book.itineraryBreakdown = this.itineraryBreakdown;
+            book.tourCategoryId = this.itineraryCategoryId;
             book.packageItemList = this.packageItemList;
             book.packageRate = this.packageNetRate;
             book.packagePerPersonRate = this.packagePerPersonRate;

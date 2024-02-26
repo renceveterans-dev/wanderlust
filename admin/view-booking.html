@@ -73,27 +73,27 @@
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="row">
-                                                 <div class="col-md-12 col-lg-12">
-                                                    <div class="input-group mb-2 mr-sm-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Category</div>
-                                                        </div>
-                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" >
-                                                            <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
-                                                        </select>
+                                            <div class="col-md-12 col-lg-12">
+                                                <div class="input-group mb-2 mr-sm-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">Category</div>
                                                     </div>
+                                                    <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2">
+                                                        <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
+                                                    </select>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-12 col-lg-12">
-                                                    <div class="input-group mb-2 mr-sm-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Tour Title</div>
-                                                        </div>
-                                                        <input v-model="itineraryTitle" type="text" class="form-control" placeholder="Enter itinerary title">
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-lg-12">
+                                                <div class="input-group mb-2 mr-sm-2">
+                                                    <div class="input-group-prepend">
+                                                        <div class="input-group-text">Tour Title</div>
                                                     </div>
+                                                    <input v-model="itineraryTitle" type="text" class="form-control" placeholder="Enter itinerary title">
                                                 </div>
                                             </div>
+                                        </div>
                                     </div>
                                     <div class="card-header pb-0">
                                         <h6> Main Guest Details</h6>
@@ -319,7 +319,7 @@
                                                             <input v-model="item.date" autocomplete="off" type="date" class="form-control" placeholder="Enter Start date">
                                                         </td>
                                                         <td width="25%" style="text-align: right;">
-                                                             <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right" placeholder="Amount">
+                                                            <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right" placeholder="Amount">
                                                         </td>
                                                         <td class="action-buttons">
                                                             <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
@@ -329,53 +329,129 @@
                                             </table>
                                         </div>
                                     </div>
-                                    <div class="card-header pr-2" style="position: relative;    margin-right: 20px;">
-                                        <h6>Itinerary Details</h6>
-                                        <div class="card-header-right">
-                                            <div class="custom-control custom-switch">
-                                                <input v-model="itineraryEditingEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
-                                                <label class="custom-control-label" for="switch1">Edit Itinerary</label>
+                                    <div class="card-body">
+                                        <ul class="nav nav-pills custom-pills" id="pills-tab" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" id="pills-timeline-tab" data-toggle="pill" href="#itinerary-tab" role="tab" aria-controls="pills-timeline" aria-selected="true">Itinerary</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#breakdown-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Breakdown</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="pills-setting-tab" data-toggle="pill" href="#reports-tab" role="tab" aria-controls="pills-setting" aria-selected="false">Reports</a>
+                                            </li>
+                                        </ul>
+                                        <div class="tab-content" id="pills-tabContent">
+                                            <div class="tab-pane fade show active" id="itinerary-tab" role="tabpanel" aria-labelledby="pills-timeline-tab">
+                                                <div>
+                                                    <div class="card-header pr-2" style="position: relative;    margin-right: 20px;">
+                                                        <h6>Itinerary Details</h6>
+                                                        <div class="card-header-right">
+                                                            <div class="custom-control custom-switch">
+                                                                <input v-model="itineraryEditingEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
+                                                                <label class="custom-control-label" for="switch1">Edit Itinerary</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-body" v-if="!itineraryEditingEnable">
+                                                        <h6>Inclusion</h6>
+                                                        <div>
+                                                            <ul class="itinerary-list-group">
+                                                                <li v-for="inclusion in itineraryInclusion">
+                                                                    <span>● {{ inclusion.title }}</span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                        <h6>Itinerary</h6>
+                                                        <div v-for="itinerary in itineraryList">
+                                                            <p>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }} </p>
+                                                            <ul class="itinerary-list-group">
+                                                                <li v-for="pickup in itinerary.pickUpLocationList">
+                                                                    <span>- Pickup from {{ pickup.title }}</span>
+                                                                </li>
+                                                            </ul>
+                                                            <ul class="itinerary-list-group">
+                                                                <li v-for="(activity, index) in itinerary.activityList">
+                                                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                                                </li>
+                                                            </ul>
+                                                            <ul class="itinerary-list-group">
+                                                                <li v-for="dropoff in itinerary.dropOffLocationList">
+                                                                    <span>- Drop off to {{ dropoff.title }}</span>
+                                                                </li>
+                                                            </ul>
+                                                            <ul class="itinerary-list-group" v-if="itinerary.hotelList.length > 0">
+                                                                <li>
+                                                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                        <p>**END OF TOUR</p>
+                                                        <br>
+                                                    </div>
+                                                    <itinerary-builder v-else :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
+                                                    </itinerary-builder>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="breakdown-tab" role="tabpanel" aria-labelledby="pills-profile-tab">
+                                                <div>
+                                                    <div class="card-header">
+                                                        Main Breakdown
+                                                    </div>
+                                                    <div class="card-body breakdown-list">
+                                                        <ul>
+                                                            <li v-for="breakdown in itineraryBreakdown.breakdownList">
+                                                                <p>{{ breakdown.day + ': '+ breakdown.tour }} </p>
+                                                                <div class="breakdown-transportation">
+                                                                    <p>Transportation: {{ breakdown.transportation }}</p>
+                                                                    <ul class="itinerary-list-group">
+                                                                        <li v-for="(transpo, index) in breakdown.transportationList">
+                                                                            {{ transpo.rate + ' - ' + transpo.vehicle_type }}
+                                                                        </li>
+                                                                    </ul>
+                                                                    <p>Entrances: {{ breakdown.entranceFee }}</p>
+                                                                    <ul class="itinerary-list-group">
+                                                                        <li v-for="activity in breakdown.entranceFeeList">
+                                                                            {{ activity.code + ' - '+ activity.rate }}
+                                                                        </li>
+                                                                    </ul>
+                                                                    <p>Hotel: {{ breakdown.hotel }}</p>
+                                                                    <ul v-if="breakdown.hotelList.length > 0" class="itinerary-list-group">
+                                                                        <li v-for="hotel in breakdown.hotelList">
+                                                                            <!-- <span>{{ hotel.name + ' - '+ hotel.rate }}</span> -->
+                                                                        </li>
+                                                                    </ul>
+                                                                    <p>Parking: {{ breakdown.parking }} </p>
+                                                                    <p v-if="breakdown.tollFee > 0">Toll Fee: {{ breakdown.tollFee }} </p>
+                                                                    <p>Driver Allowance: {{ breakdown.driverFee }} </p>
+                                                                    <p>Tour Guide: {{ breakdown.guideFee }} </p>
+                                                                    <p>Agency Fee: {{ breakdown.agencyFee }} </p>
+                                                                    <p>Subtotal: {{ breakdown.total }} </p>
+                                                                </div>
+                                                                </br>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="sidebar-breakdown-info">
+                                                        <p>Transportation: {{ itineraryBreakdown.transportation }} </p>
+                                                        <p>Parking: {{ itineraryBreakdown.parking }} </p>
+                                                        <p>Entrances: {{ itineraryBreakdown.entranceFee }} </p>
+                                                        <p>Hotel: {{ itineraryBreakdown.hotel }} </p>
+                                                        <p>Tour Guide : {{ itineraryBreakdown.guideFee }} </p>
+                                                        <p>Driver Allowance : {{ itineraryBreakdown.driverFee }} </p>
+                                                        <p>Agency Fee : {{ itineraryBreakdown.agencyFee }} </p>
+                                                        <p>Total : {{ itineraryBreakdown.total }} </p>
+                                                        <p>Package Net : {{ itineraryBreakdown.packageNetRate }} </p>
+                                                        <p>Rate Per Person : {{ itineraryBreakdown.packagePerPersonRate }} </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="reports-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div class="card-body">
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="card-body" v-if="!itineraryEditingEnable">
-                                        <h6>Inclusion</h6>
-                                        <div>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="inclusion in itineraryInclusion">
-                                                    <span>● {{ inclusion.title }}</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h6>Itinerary</h6>
-                                        <div v-for="itinerary in itineraryList">
-                                            <p>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }}  </p>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="pickup in itinerary.pickUpLocationList">
-                                                    <span>- Pickup from {{ pickup.title }}</span>
-                                                </li>
-                                            </ul>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="(activity, index) in itinerary.activityList">
-                                                        <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
-                                                </li>
-                                            </ul>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="dropoff in itinerary.dropOffLocationList">
-                                                    <span>- Drop off to {{ dropoff.title }}</span>
-                                                </li>
-                                            </ul>
-                                            <ul class="itinerary-list-group" v-if="itinerary.hotelList.length > 0">
-                                                <li>
-                                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <p>**END OF TOUR</p>
-                                        <br>
-                                    </div>
-                                    <itinerary-builder v-else :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
-                                    </itinerary-builder>
                                     <div class="card-footer">
                                         <h5>Rates</h5>
                                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
@@ -551,7 +627,8 @@
                 <footer class="footer">
                     <div class="w-100 clearfix">
                         <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">
+                            <!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -738,7 +815,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div v-for="hotelClass in itineraryHotelClassList">
+                                    <div v-for="hotelClass in getFilteredHotelClassList()">
                                         <div class="card">
                                             <label><input type="radio" :value="hotelClass" v-model="selectedHotelClass" @change="onSelectHotelClass($event, hotelClass)">
                                                 {{ hotelClass.class }} - <i> {{ hotelClass.hotelListStr }}</i> </label>
@@ -764,7 +841,7 @@
                     </div>
                     <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
-                        <h5 v-if="!isDateDisplay()">DATE: {{ getTourDate() }} <h5>
+                        <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} <h5>
                                 <h5>GUESTS: {{ getNumberOfGuests() }} <h5>
                                         <br>
                                         <h5>ITINERARY</h5>
@@ -778,7 +855,6 @@
                                             <ul class="itinerary-list-group">
                                                 <li v-for="(activity,index) in itinerary.activityList">
                                                     <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
-                                                    
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
