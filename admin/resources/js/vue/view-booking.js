@@ -796,7 +796,8 @@ var app = createApp({
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
             let temp = [];
-            this.tourInclusionList.forEach((inclusion) => {
+            let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
 

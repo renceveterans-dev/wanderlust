@@ -36,7 +36,7 @@ var app = createApp({
 
 
                 let itinerary = response.data.data;
-
+                console.log(itinerary );
                 this.itineraryTitle = itinerary.title;
                 this.itineraryDescription = itinerary.description;
                 this.itineraryStartDate = itinerary.startDate;
@@ -56,8 +56,10 @@ var app = createApp({
                 this.packageNetRate = itinerary.packageRate;
                 this.packagePerPersonRate = itinerary.packagePerPersonRate;
                 this.itineraryList = this.convertStringToJson(itinerary.itineraryList);
+                this.itineraryInclusion = this.convertStringToJson(itinerary.itineraryInclusion);
                 this.itineraryAdvanceRateList = this.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 this.termsOfPaymentList = this.convertStringToJson(itinerary.termsOfPaymentList);
+
                 this.itineraryCount = this.itineraryList.length;
 
                 this.packageItemList = this.convertStringToJson(itinerary.packageItemList);
@@ -77,7 +79,7 @@ var app = createApp({
 
                 
                 this.generatePackageRate();
-                this.generateTourInclusion();
+                //this.generateTourInclusion();
 
             }).catch((e) => {
                 console.log(e);
@@ -124,7 +126,7 @@ var app = createApp({
                 mode: 'no-cors',
             }).then((response) => {
                 this.tourInclusionList = response.data.data;
-                this.generateTourInclusion();
+                //this.generateTourInclusion();
             }).catch((e) => {
                 console.log(e);
             });
@@ -164,6 +166,16 @@ var app = createApp({
 
             return filteredTransportationServiceList;
 
+        },
+        filteredByTourCategory(transportationList){
+            let filteredByTourCategoryList = transportationList.filter(item => {
+                    if (this.itineraryCategoryId == 3) {
+                        return item.tourCategoryId == "1" || item.tourCategoryId == "2";
+                    } else {
+                        return item.tourCategoryId == this.itineraryCategoryId+"";
+                    }
+                });
+            return filteredByTourCategoryList;
         },
         convertStringToJson(value) {
             return JSON.parse(value.replace("\\", ""));
@@ -711,7 +723,7 @@ var app = createApp({
             this.packagePerPersonRate = this.itineraryBreakdown.packagePerPersonRate;
 /*
             console.log(this.itineraryBreakdown);*/
-            this.generateTourInclusion();
+            //this.generateTourInclusion();
 
         },
         generateAdvancePackageRate() {
@@ -1047,7 +1059,8 @@ var app = createApp({
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
             let temp = [];
-            this.tourInclusionList.forEach((inclusion) => {
+            let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
 
