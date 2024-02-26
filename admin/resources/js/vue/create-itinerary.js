@@ -25,6 +25,12 @@ var app = createApp({
         getGuestCount() {
             return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
         },
+        getFilteredHotelClassList(){
+            let filteredHotelClassList = this.itineraryHotelClassList;
+            filteredHotelClassList = this.filteredByTourCategory(filteredHotelClassList);
+
+            return filteredHotelClassList;
+        },
         getFilteredActivityList() {
             let filteredActivityList = this.itineraryActivityList;
             filteredActivityList = this.filteredByTourCategory(filteredActivityList);
@@ -62,8 +68,8 @@ var app = createApp({
                 });
             return filteredByGuestsCountList;
         },
-        filteredByTourCategory(transportationList){
-            let filteredByTourCategoryList = transportationList.filter(item => {
+        filteredByTourCategory(itemList){
+            let filteredByTourCategoryList = itemList.filter(item => {
                     if (this.itineraryCategoryId == 3) {
                         return item.tourCategoryId == "1" || item.tourCategoryId == "2";
                     } else {
@@ -346,6 +352,7 @@ var app = createApp({
 
                 let breakdown = {};
                 breakdown.day = "Day " + index + 1;
+                itinerary.title = itinerary.title;
                 breakdown.hotel = 0;
                 breakdown.hotelList = [];
                 breakdown.transportationList = [];
@@ -790,7 +797,8 @@ var app = createApp({
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
             let temp = [];
-            this.tourInclusionList.forEach((inclusion) => {
+            let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
 
@@ -804,7 +812,11 @@ var app = createApp({
                             }
                         }
                     } else {
-                        this.itineraryInclusion.push(inclusion);
+                        if(!temp.includes(inclusion.title)){
+                            temp.push(inclusion.title);
+                            this.itineraryInclusion.push(inclusion);
+                        }
+                        
                     }
 
                 }

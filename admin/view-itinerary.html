@@ -550,7 +550,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-lg-12">
-                                    <div v-for="hotelClass in itineraryHotelClassList">
+                                    <div v-for="hotelClass in getFilteredHotelClassList()">
                                         <div class="card">
                                             <label><input type="radio" :value="hotelClass" v-model="selectedHotelClass" @change="onSelectHotelClass($event, hotelClass)">
                                                 {{ hotelClass.class }} - <i> {{ hotelClass.hotelListStr }}</i> </label>
@@ -577,7 +577,7 @@
                    <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
                             
-                        <h5 v-if="!isDateDisplay()">DATE: {{ getTourDate() }} </h5>
+                        <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5>
                         <h5>GUESTS: {{ getNumberOfGuests() }} </h5>
                         <p></p>
                         <h5 class="pt-2">ITINERARY</h5>

@@ -43,6 +43,7 @@ var app = createApp({
                 let itinerary = response.data.data;
                 this.itineraryData = itinerary;
                 this.packageTitle = itinerary.title;
+                document.title = itinerary.title + ' | View Package';
                 this.packageLabel = itinerary.label;
                 this.packageDescription = itinerary.description;
                 this.packageDuration = itinerary.duration;
@@ -57,7 +58,7 @@ var app = createApp({
                 this.itineraryCategoryId = itinerary.tourCategoryId;
                 this.published = itinerary.published;
 
-                //console.log(this.itineraryList);
+                console.log(this.itineraryCategoryId);
 
             }).catch((e) => {
                 console.log(e);
@@ -68,6 +69,12 @@ var app = createApp({
         },
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
+        },
+        getFilteredHotelClassList(){
+            let filteredHotelClassList = this.itineraryHotelClassList;
+            filteredHotelClassList = this.filteredByTourCategory(filteredHotelClassList);
+
+            return filteredHotelClassList;
         },
         getFilteredActivityList() {
             let filteredActivityList = this.itineraryActivityList;
@@ -705,6 +712,8 @@ var app = createApp({
             save.itineraryList = this.itineraryList;
             save.packageNetRate = this.packageNetRate;
             save.packagePerPersonRate = this.packagePerPersonRate;
+            save.tourCategoryId = this.itineraryCategoryId;
+
             console.log(save);
 
             let data = JSON.stringify(save);
@@ -847,7 +856,7 @@ var app = createApp({
             }
         },
         isDateDisplay() {
-            if (getTourStartDate() != "" && getTourEndDate() != "") {
+            if ((getTourStartDate() != "" || getTourStartDate() != undefined)  && (getTourEndDate() != "" || getTourEndDate() != undefined)) {
                 return true
             } else {
                 return false;
@@ -879,7 +888,8 @@ var app = createApp({
             this.itineraryInclusion = [];
             this.hotelAccommodationCount = 0;
             let temp = [];
-            this.tourInclusionList.forEach((inclusion) => {
+            let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
 
@@ -893,7 +903,10 @@ var app = createApp({
                             }
                         }
                     } else {
-                        this.itineraryInclusion.push(inclusion);
+                        if(!temp.includes(inclusion.title)){
+                            temp.push(inclusion.title);
+                            this.itineraryInclusion.push(inclusion);
+                        }
                     }
 
                 }
@@ -1262,6 +1275,8 @@ function initializeDatePickers() {
             }
 
         });
+
+        $('#selectTourCategory option:contains('+App.data.itineraryCategoryId+ ')').prop('selected',true);
 
     });
 }
