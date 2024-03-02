@@ -221,6 +221,36 @@
                     <div style="margin-bottom: 10px;">
                         <div class="sidebar-breakdown" data-plugin="chat-sidebar">
                             <div class="sidebar-breakdown-info">
+                                <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Adult</div>
+                                                        </div>
+                                                        <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Child/Senior</div>
+                                                        </div>
+                                                        <input id="child" v-model="itineraryGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Infant</div>
+                                                        </div>
+                                                        <input id="infant" v-model="itineraryGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                            </div>
+                            </div>
+
+
+                            <div class="sidebar-breakdown-info">
                                 <h6>Breakdown</h6>
                             </div>
                             <div class="breakdown-list">
@@ -604,6 +634,7 @@
                                     <i>Note: <span> {{ notes }}</span></i>
                                 </li>
                             </ul>
+                             <p></p>
                             <ul class="itinerary-list-group">
                                 <li v-if="itinerary.hotelList.length > 0">
                                     Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>

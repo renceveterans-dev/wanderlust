@@ -20,7 +20,8 @@ var app = createApp({
                 mode: 'no-cors',
             }).then((response) => {
                 console.log(response.data.data);
-                this.quotationList = response.data.data;
+                this.bookingList = response.data.data;
+                this.filteredBookingList = this.bookingList;
                 this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
@@ -35,6 +36,64 @@ var app = createApp({
             }).catch((e) => {
                 console.log(e);
             });
+        },
+        onFilterChange(){
+            if(this.filterParam){
+                console.log(this.filterParam);
+                switch(this.filterParam){
+                    case 0:
+                        this.filteredBookingList =  this.bookingList;
+                        break;
+                     case 1: 
+                        this.filteredBookingList = this.bookingList.filter(booking => {
+                          // Filter out dates in the past or falsey values
+                            return moment(booking.startDate).isAfter(new Date());
+                        });
+                        this.filteredBookingList =  this.filteredBookingList.sort(function compare(a, b) {
+                          var dateA = new Date(a.startDate);
+                          var dateB = new Date(b.startDate);
+                          //return dateA - dateB;
+                          return dateA - dateB;
+                        });
+                         break;
+                    case 2:
+                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
+                          var dateA = new Date(a.startDate);
+                          var dateB = new Date(b.startDate);
+                          //return dateA - dateB;
+                          return dateB - dateA;
+                        });
+                        break;
+                    case 3:
+                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
+                          var dateA = new Date(a.created);
+                          var dateB = new Date(b.created);
+                          //return dateA - dateB;
+                          return dateB - dateA;
+                        });
+                         break;
+                    case 4:
+                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
+                          var dateA = new Date(a.modified);
+                          var dateB = new Date(b.modified);
+                          //return dateA - dateB;
+                          return dateB - dateA;
+                        });
+                         break;
+                    case 5:
+                        this.filteredBookingList = this.bookingList.filter(booking => {
+                          // Filter out dates in the past or falsey values
+                            return moment(booking.startDate).isBefore(new Date());
+                        });
+                         break;
+                }
+            }
+        },
+        onSearch(event){
+            console.log(this.searchParam);
+            this.filteredBookingList = this.bookingList.filter(
+                booking => booking.title.includes(this.searchParam) || booking.guestName.includes(this.searchParam)
+            );
         },
         getTourCategoryById(id) {
             let description = "";
@@ -87,10 +146,39 @@ var app = createApp({
         return {
             page: "Tour Quotation",
             pageTitle: "Tour Quotation",
-            quotationList: [],
+            bookingList: [],
+            filteredBookingList: [],
             tourCategoryList: [],
             id: 0,
-            isTableLoaded: false
+            isTableLoaded: false,
+            searchParam: '',
+            filterList: [
+                {   
+                    id: 0,
+                    name: 'All'
+                },
+                {   
+                    id: 1,
+                    name: 'Upcoming Tour'
+                },
+                {   
+                    id: 2,
+                    name: 'Date of Tour'
+                },
+                {   
+                    id: 3,
+                    name: 'Date booked'
+                },
+                {
+                    id: 4,
+                    name: 'Date modified'
+                },
+                {
+                    id: 4,
+                    name: 'Past Booking'
+                },
+            ],
+            filterParam: null
         }
     },
     components: {

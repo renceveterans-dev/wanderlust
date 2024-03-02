@@ -70,7 +70,7 @@ var app = createApp({
                 setTourEndDate(itinerary.endDate);
                 console.log(itinerary.endDate);
                 setPickupTime(itinerary.pickupTime);
-                 console.log(itinerary.pickupTime);
+                console.log(itinerary.pickupTime);
                 setDropoffTime(itinerary.dropoffTime);
                  console.log(itinerary.dropoffTime);
                  setFlightDepartureDateTime(itinerary.flightDeparture);
@@ -721,10 +721,14 @@ var app = createApp({
 
             this.packageNetRate = this.itineraryBreakdown.packageNetRate;
             this.packagePerPersonRate = this.itineraryBreakdown.packagePerPersonRate;
-/*
-            console.log(this.itineraryBreakdown);*/
             //this.generateTourInclusion();
-
+            setTimeout(function () {
+                window.print();
+                var ival = setInterval(function() {
+                    window.close();
+                    clearInterval(ival);
+                }, 200);
+            }, 2000);
         },
         generateAdvancePackageRate() {
 
