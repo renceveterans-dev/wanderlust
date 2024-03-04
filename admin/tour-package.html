@@ -69,7 +69,21 @@
                                     <div class="card-header">
                                         <h3>Package List</h3>
                                         <div class="card-header-right">
-                                            <a class="btn btn-primary" href="#editLayoutItem" data-toggle="modal" data-target="#createPackageDialog"><i class="ik ik-eye"></i>Create Package</a>
+                                            <div style="display: flex;width: 100%;">
+                                                <select style="width: 200px;" id="bookingFilter" v-model="tourCategoryId" @change="onTourCategoryChange" class="form-control" >
+                                                    <option v-for="tourCategory in  tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
+                                                </select>
+                                                <select style="width: 200px;margin-left: 10px;" id="bookingFilter" v-model="tourTypeId" @change="onTourTypeChange" class="form-control" >
+                                                    <option v-for="tourType in  tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
+                                                </select>
+                                                <div class="input-group" style="width: 65%;margin-left: 10px;">
+                                                    <input v-model="searchParam" @change="onSearch($event)"type="text" class="form-control" placeholder="Search">
+                                                    <span class="input-group-append">
+                                                        <label class="input-group-text"><i class="ik ik-search"></i></label>
+                                                    </span>
+                                                </div>
+                                                 <a class="btn btn-primary" style="margin-top:3px;margin-left: 10px;"href="#editLayoutItem" data-toggle="modal" data-target="#createPackageDialog"><i class="ik ik-eye"></i>Create</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="card-block">
@@ -86,7 +100,7 @@
                                                 </thead>
                                                 <tbody>
                                                     <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
-                                                    <tr v-for="item in tourPackageList">
+                                                    <tr v-for="item in filteredTourPackageList">
                                                         <td>{{ item.title }}</td>
                                                         <td>{{ item.tourType }}</td>
                                                         <td>{{ item.tourCategory }}</td>
@@ -410,7 +424,9 @@
                         <h5 class="modal-title" id="editLayoutItemLabel">{{ getSelectedPackageTitle() }}</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </div>
-                    <div class="modal-body">
+                    <div id="itinerary-summary" class="modal-body">
+                        <h5>TOUR: {{ getSelectedPackageTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
+                        <p></p>
                         <h5>ITINERARY</h5>
                         <div v-for="itinerary in selectedItineraryList">
                             <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }}</p>
@@ -435,6 +451,7 @@
                                     <i>Note: <span> {{ notes }}</span></i>
                                 </li>
                             </ul>
+                            <p></p>
                             <ul class="itinerary-list-group">
                                 <li v-if="itinerary.hotelList.length > 0">
                                     Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
@@ -465,16 +482,13 @@
                                 </li>
                             </ul>
                         </div>
-                        
+                        <p></p>
                         <h5>RATES</h5>
                         <div v-if="selectedItineraryAdvanceRateList.length > 0">
                             <h5>Rate per Person</h5>
                             <ul>
-                                <li v-for="item in selectedItineraryAdvanceRateList">
-                                    <div class="rate-wrapper">
-                                        <div class="guest-count"> {{ item.guestCount }}</div>
-                                        <div> - &#8369; {{ item.packagePerPersonRate }} /pax</div>
-                                    </div>
+                                <li v-for="item in selectedItineraryAdvanceRateList" class="rate-wrapper">
+                                        <div><span style="padding-right:20px; "> {{ item.guestCount }} </span> - &#8369; {{ item.packagePerPersonRate }} /pax</div>
                                 </li>
                             </ul>
                         </div>

@@ -15,7 +15,8 @@
 }
 
 .rate-wrapper {
-	display: flex;
+	display: inline-flex;
+	width: 100%;
 }
 
 .rate-wrapper .guest-count {
@@ -206,4 +207,8 @@ body {
 	margin-top: 30px;
 	margin-bottom: 40px;
 	border-top: solid 1px #0e61ba !important;
+}
+
+.ps__rail-x {
+	display: none !important;
 }

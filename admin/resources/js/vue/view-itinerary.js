@@ -662,6 +662,8 @@ var app = createApp({
             save.dropOffLocationList = this.dropOffLocationList;
             save.noteItemList = this.noteItemList;
             save.itineraryList = this.itineraryList;
+            save.tourCategoryId = this.itineraryCategoryId;
+            save.tourTypeId = this.itineraryTourTypeId;
             save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
 
             let data = JSON.stringify(save);
