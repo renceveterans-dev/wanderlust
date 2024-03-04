@@ -73,7 +73,18 @@
                                     <div class="card-header">
                                         <h3>Booking Lists</h3>
                                         <div class="card-header-right">
-                                            <a class="btn btn-primary" href="#editLayoutItem" @click="openAttractionDialog()"><i class="ik ik-eye"></i>New Booking</a>
+                                            <div style="display: flex;">
+                                                <select style="width: 35%;" id="bookingFilter" v-model="filterParam" @change="onFilterChange" class="form-control" >
+                                                    <option v-for="filter in filterList" :value="filter.id">{{ filter.name }}</option>
+                                                </select>
+                                                <div class="input-group" style="width: 50%;margin-left: 10px;">
+                                                    <input v-model="searchParam" @change="onSearch($event)"type="text" class="form-control" placeholder="Search">
+                                                    <span class="input-group-append">
+                                                        <label class="input-group-text"><i class="ik ik-search"></i></label>
+                                                    </span>
+                                                </div>
+                                                <a class="btn btn-primary" style="margin-top:3px;margin-left: 10px;" href="#editLayoutItem" @click="openAttractionDialog()"><i class="ik ik-eye"></i>New Booking</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="card-block">
@@ -94,18 +105,18 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
-                                                    <tr v-for="item in quotationList" >
+                                                    <tr v-if="!isTableLoaded">
+                                                        <td class="text-center" colspan="100%">Loading...</td>
+                                                    </tr>
+                                                    <tr v-for="item in filteredBookingList">
                                                         <td>{{ item.id }}</td>
                                                         <td @click="viewItinerary(item)">{{ item.title }}</td>
-                                                       <td>{{ getTourCategoryById(item.tourCategoryId) }}</td>
+                                                        <td>{{ getTourCategoryById(item.tourCategoryId) }}</td>
                                                         <td>{{ item.guestCount }} pax</td>
                                                         <td>{{ displayDate(item.startDate) }}</td>
                                                         <td> {{ displayDate(item.endDate) }}</td>
-                                                        <td>&#8369;{{  displaySignedFormat(item.packagePerPersonRate) }}</td>
+                                                        <td>&#8369;{{ displaySignedFormat(item.packagePerPersonRate) }}</td>
                                                         <td> {{ displayShortDate(item.created) }}<br>{{ displayShortDate(item.modified) }} </td>
-                                                            
-                                                             
                                                         <td>
                                                             <div class="p-status bg-green"></div>
                                                         </td>
@@ -113,7 +124,6 @@
                                                             <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-eye f-16 mr-15 text-green"></i></button>
                                                             <button type="button" class="btn btn-transparent btn-link" @click="viewItinerary(item)"><i class="ik ik-edit f-16 mr-15 text-green"></i></button>
                                                             <button type="button" class="btn btn-transparent btn-link" @click="deleteBooking(item)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
-                                                            
                                                         </td>
                                                     </tr>
                                                 </tbody>
@@ -264,7 +274,8 @@
                 <footer class="footer">
                     <div class="w-100 clearfix">
                         <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">
+                            <!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -345,8 +356,7 @@
                 </div>
             </div>
         </div>
-
-<!-- 
+        <!-- 
         <div class="modal fade edit-layout-modal" id="updateAttractionDialog" tabindex="-1" role="dialog" aria-labelledby="editLayoutItemLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -493,7 +503,6 @@
     <script src="resources/plugins/moment/moment.js"></script>
     <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
     <script src="resources/dist/js/theme.min.js"></script>
-
     <script src="resources/js/alerts.js"></script>
     <script src="resources/js/form-advanced.js"></script>
     <script src="resources/js/layouts.js"></script>
@@ -511,7 +520,8 @@
         b.GoogleAnalyticsObject = l;
         b[l] || (b[l] =
             function() {
-                (b[l].q = b[l].q || []).push(arguments) });
+                (b[l].q = b[l].q || []).push(arguments)
+            });
         b[l].l = +new Date;
         e = o.createElement(i);
         r = o.getElementsByTagName(i)[0];

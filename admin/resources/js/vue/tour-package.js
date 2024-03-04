@@ -16,6 +16,7 @@ var app = createApp({
                 mode: 'no-cors',
             }).then((response) => {
                 this.tourPackageList = response.data.data;
+                this.filteredTourPackageList = this.tourPackageList;
                 console.log(this.tourPackageList);
                 this.isTableLoaded = true;
             }).catch((e) => {
@@ -160,13 +161,23 @@ var app = createApp({
         },
         onTourTypeChange(item) {
             console.log(item);
-            this.currentTour.tourTypeId = item.src;
-            console.log(a);
+            this.filteredTourPackageList = this.tourPackageList.filter(tour => {
+                if(this.tourTypeId && this.tourCategoryId){
+                    return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
+                }else{
+                    return tour.tourTypeId == this.tourTypeId;
+                }
+            });
         },
         onTourCategoryChange(item) {
             console.log(item);
-            this.currentTour.categoryId = item.src;
-            console.log(a);
+            this.filteredTourPackageList = this.tourPackageList.filter(tour => {
+                if(this.tourTypeId && this.tourCategoryId){
+                    return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
+                }else{
+                    return tour.tourCategoryId == this.tourCategoryId;
+                }
+            });
         },
         viewTourPackage(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
@@ -273,14 +284,20 @@ var app = createApp({
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
         },
+        copyItineraryToClipboard() {
+            copyItineraryToClipboard();
+        }
     },
     data() {
         return {
             page: "Packages",
             pageTitle: "Packages",
             tourPackageList: [],
+            filteredTourPackageList:[],
             tourCategoryList: [],
             tourTypeList: [],
+            tourCategoryId: null,
+            tourTypeId: null,
             selectedItinerary: {},
             selectedItineraryList: [],
             selectedPickUpLocationList: [],
@@ -335,6 +352,21 @@ $(document).ready(function() {
 
 
 });
+
+function copyItineraryToClipboard() {
+    let html = document.getElementById("itinerary-summary");
+    const clipboardItem = new ClipboardItem({
+        "text/plain": new Blob(
+            [html.innerText], { type: "text/plain" }
+        ),
+        "text/html": new Blob(
+            [html.outerHTML], { type: "text/html" }
+        ),
+    });
+
+    navigator.clipboard.write([clipboardItem]);
+}
+
 
 function closeUpdatePackageDialog() {
     $('#updatePackageDialog').modal('hide');

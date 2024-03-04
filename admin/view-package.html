@@ -74,24 +74,24 @@
                                     <div class="card-header">
                                         <div class="itinerary-header container">
                                             <div class="row">
-                                                 <div class="col-md-12 col-lg-12">
+                                                <div class="col-md-12 col-lg-12">
                                                     <div class="input-group mb-2 mr-sm-2">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Category</div>
                                                         </div>
-                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" >
+                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2">
                                                             <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
                                                         </select>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                 <div class="col-md-12 col-lg-12">
+                                                <div class="col-md-12 col-lg-12">
                                                     <div class="input-group mb-2 mr-sm-2">
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Tour Type</div>
                                                         </div>
-                                                        <select id="selectTourType" v-model="itineraryTourTypeId" class="form-control select2" >
+                                                        <select id="selectTourType" v-model="itineraryTourTypeId" class="form-control select2">
                                                             <option v-for="tourType in tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
                                                         </select>
                                                     </div>
@@ -171,24 +171,22 @@
                                     </div>
                                     <div class="card-header pr-2" style="position: relative;    margin-right: 20px;">
                                         <h6>Itinerary Details</h6>
-                                         <div class="card-header-right">
-                                              <div class="custom-control custom-switch">
-                                                  <input v-model="itineraryEditingEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
-                                                  <label class="custom-control-label" for="switch1">Edit Itinerary</label>
+                                        <div class="card-header-right">
+                                            <div class="custom-control custom-switch">
+                                                <input v-model="itineraryEditingEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
+                                                <label class="custom-control-label" for="switch1">Edit Itinerary</label>
                                             </div>
                                         </div>
-                                       
                                     </div>
-                                    <div class="card-body" v-if="!itineraryEditingEnable" >
+                                    <div class="card-body" v-if="!itineraryEditingEnable">
                                         <h6>Inclusion</h6>
                                         <div>
                                             <ul class="itinerary-list-group">
                                                 <li v-for="inclusion in itineraryInclusion">
-                                                    <span>&#8226;  {{ inclusion.title }}</span>
+                                                    <span>&#8226; {{ inclusion.title }}</span>
                                                 </li>
                                             </ul>
                                         </div>
-
                                         <h6>Itinerary</h6>
                                         <div v-for="itinerary in itineraryList">
                                             <p>{{ itinerary.day + ': '+ itinerary.tour }} </p>
@@ -215,16 +213,10 @@
                                         </div>
                                         <br>
                                     </div>
-                                    <itinerary-builder v-else
-                                        :itinerary-data="itineraryData" 
-                                        :guest-count="10" 
-                                        @on-change-itinerary-list="onChangeItineraryList"
-                                        @on-select-itinerary="onSelectItinerary">
-                                    </itinerary-builder>                              
+                                    <itinerary-builder v-else :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
+                                    </itinerary-builder>
                                     <div class="card-footer">
                                         <h5>Rates</h5>
-                                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
-                                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                                         <div v-if="itineraryAdvanceRateList.length > 0">
                                             <h5>Rate per Person</h5>
                                             <p></p>
@@ -237,10 +229,14 @@
                                                 </li>
                                             </ul>
                                         </div>
+                                        <div v-else>
+                                            <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                                            <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                                        </div>
                                         <div class="card-header-right">
                                             <button class="btn btn-primary mr-2 mt-2" @click="openViewItineraryDialog()"><i class="ik ik-eye"></i>View Itinerary</button>
-                                             <button class="btn btn-primary mr-2 mt-2" @click="openDuplicateQuotatationDialog()"><i class="ik ik-copy"></i>Create Quotation</button>
-                                             <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click="openAdvanceGenrateRatesDialog()"><i class="ik ik-briefcase"></i>Advance</button>
+                                            <button class="btn btn-primary mr-2 mt-2" @click="openDuplicateQuotatationDialog()"><i class="ik ik-copy"></i>Create Quotation</button>
+                                            <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click="openAdvanceGenrateRatesDialog()"><i class="ik ik-briefcase"></i>Advance</button>
                                             <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click="updatePackage()"><i class="ik ik-briefcase"></i>Update Package</button>
                                         </div>
                                     </div>
@@ -249,7 +245,7 @@
                         </div>
                     </div>
                 </div>
-                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 140px);">
+                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 220px);">
                     <div style="margin-bottom: 10px;">
                         <div class="sidebar-breakdown" data-plugin="chat-sidebar">
                             <div class="sidebar-breakdown-info">
@@ -304,9 +300,26 @@
                         </div>
                     </div>
                 </aside>
-                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 70px);">
+                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 160px);">
+                    <div class="sidebar-breakdown-info">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Guests</div>
+                                    </div>
+                                    <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-primary mb-2 btn-block" href="#editLayoutItem" @click="generatePackageRate()"><i class="ik ik-briefcase"></i>Check Rate</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="sidebar-breakdown-info" style="color:#fff">
-                        <h6>Package : {{ itineraryBreakdown.packageNetRate }} </br>
+                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} </br>
                             Rate : {{ itineraryBreakdown.packagePerPersonRate }} / pax </h6>
                     </div>
                 </aside>
@@ -395,7 +408,8 @@
                 <footer class="footer">
                     <div class="w-100 clearfix">
                         <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
-                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter">
+                            <!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
                     </div>
                 </footer>
             </div>
@@ -607,10 +621,9 @@
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div id="itinerary-summary" class="modal-body">
-                        <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
-                            
-                       <!--  <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5> -->
-                        <h5>GUESTS: {{ getNumberOfGuests() }} </h5>
+                        <h5>TOUR: {{ itineraryData.title }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
+                        <!--  <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5> -->
+                        <!--  <h5>GUESTS: {{ getNumberOfGuests() }} </h5> -->
                         <p></p>
                         <h5 class="pt-2">ITINERARY</h5>
                         <div v-for="itinerary in itineraryList">
@@ -623,7 +636,6 @@
                             <ul class="itinerary-list-group">
                                 <li v-for="(activity,index) in itinerary.activityList">
                                     <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
-                                    
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
@@ -632,13 +644,14 @@
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
-                                <li v-for="notes in itinerary.noteItemList">
-                                    <i>Note: <span> {{ notes }}</span></i>
+                                <li >
+                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
                                 </li>
                             </ul>
+                            <p></p>
                             <ul class="itinerary-list-group">
                                 <li v-if="itinerary.hotelList.length > 0">
-                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}; </i></span>
                                 </li>
                             </ul>
                         </div>
@@ -669,8 +682,25 @@
                         </div>
                         <p></p>
                         <h5 class="pt-2">RATES</h5>
+                        <div v-if="itineraryAdvanceRateList.length > 0">
+                            <h5>Rate per Person</h5>
+                            <p></p>
+                            <ul>
+                                <li v-for="item in itineraryAdvanceRateList">
+                                    <div class="rate-wrapper">
+                                        <div class="guest-count"> {{ item.guestCount }} </div>
+                                        <div> - &#8369; {{ item.packagePerPersonRate }} </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div v-else>
+                            <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                            <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                        </div>
+                        <!-- <h5 class="pt-2">RATES</h5>
                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
-                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p> -->
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" @click="closeViewItineraryDialog()">Close</button>
@@ -760,7 +790,6 @@
                 </div>
             </div>
         </div>
-
         <div class="modal fade" id="duplicateQuotatationDialog" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
@@ -769,7 +798,6 @@
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     </div>
                     <div class="modal-body">
-                        
                         <div class="itinerary-header container">
                             <div class="row">
                                 <div class="col-md-12">
@@ -825,7 +853,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div> 
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
@@ -834,7 +862,6 @@
                 </div>
             </div>
         </div>
-
     </div>
     <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
     <script>
