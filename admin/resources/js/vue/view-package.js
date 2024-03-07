@@ -237,7 +237,6 @@ var app = createApp({
 
                     this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
-                        item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
 
                         if (item.isCheck && item.label == "activity") {
