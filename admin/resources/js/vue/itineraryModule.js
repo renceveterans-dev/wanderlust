@@ -8,7 +8,7 @@ const itineraryModule = (() => {
 
             	var App = app._instance;
                 App.data.placeAttractionList = response.data.data;
-                //console.log(App.data.placeAttractionList);
+                console.log(App.data.placeAttractionList);
                 App.ctx.setActivityList();
             }).catch((e) => {
                 console.log(e);
