@@ -291,6 +291,7 @@ app.component('itinerary-builder', {
 
         },
         removeItinerary(index) {
+            console.log(index);
             this.itineraryList.splice(index, 1);
             if (this.itineraryList <= 0) {
                 this.itineraryCount = 0;
@@ -302,7 +303,9 @@ app.component('itinerary-builder', {
                     itinerary.day = "Day " + itineraryId;
                 });
             }
-            this.$emit('on-change-itinerary', this.itineraryList);
+            var App = app._instance;
+            App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
+            this.$emit('on-change-itinerary', tempItineraryList);
         },
         getTransportationBudget(itinerary){
             return itinerary.transportationBudget;

@@ -2,12 +2,14 @@ const { createApp } = Vue
 
 var app = createApp({
     created() {
-        this.getTourPackageList(),
-            this.getTotalPageSize("Day Tour")
+        this.getTourPackageList();
+        this.getTotalPageSize("Day Tour");
     },
     mounted() {
-        this.getTourType(),
-            this.getTourCategory()
+        this.getTourType();
+        this.getTourCategory()
+
+        initializeDatePickers();
     },
     methods: {
         async getTourPackageList() {
@@ -97,6 +99,9 @@ var app = createApp({
                 });
             } 
         },
+         initializeDatePickers(){
+             initializeDatePickers();
+         },
         openTourPackageDialog(data) {
             this.currentTour = data;
             console.log(this.currentTour);
@@ -333,6 +338,7 @@ var app = createApp({
 
 
 $(document).ready(function() {
+
     //var select2-container  = document.querySelector('.select2-container');
     $(".select2-container").css("display", "block");
 
@@ -348,6 +354,14 @@ $(document).ready(function() {
         app._instance.data.currentTour.tourTypeId = select_val;
         console.log(app._instance.data.currentTour.tourTypeId);
 
+    });
+
+    $('#tourStartDate').datetimepicker({
+        format: 'MMMM D, YYYY'
+    });
+
+    $('#tourEndDate').datetimepicker({
+        format: 'MMMM D, YYYY'
     });
 
 
@@ -406,4 +420,61 @@ function closeDuplicateQuotatationDialog() {
 
 function openDuplicateQuotatationDialog() {
     $('#duplicateQuotatationDialog').modal('show');
+}
+
+function initializeDatePickers() {
+    $(document).ready(function() {
+        var App = app._instance;
+
+        /*$('#selectTourCategory').select2();
+
+        $(".select2-container").css("display", "block");
+
+        $("#selectTourCategory").on("select2:select", function(e) {
+            var select_val = $(e.currentTarget).find(':selected').val();
+            App.data.itineraryCategoryId = select_val;
+            console.log(App.data.itineraryCategoryId);
+        });
+*/
+        $('#tourStartDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
+        $('#tourEndDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
+
+        $('#flightArrivalDateTime').datetimepicker({
+            format: 'MMMM D, YYYY HH:mm A'
+        });
+
+        $('#flightDepartureDateTime').datetimepicker({
+            format: 'MMMM D, YYYY HH:mm A'
+        });
+
+
+        $('#pickupTime').datetimepicker({
+            format: 'hh:mm A'
+        });
+
+        $('#dropoffTime').datetimepicker({
+            format: 'hh:mm A'
+        });
+
+        $('#tourStartDate').on("input", function() { // or use "change" if you need
+            // DO SOMETHING
+            let value = $(this).val();
+
+            if (getTourEndDate() == "" || getTourEndDate() == null) {
+                $('#tourEndDate').val(value);
+            } else {
+                if (moment(getTourEndDate()).isBefore(getTourStartDate())) {
+                    $('#tourEndDate').val(value);
+                }
+            }
+
+        });
+
+    });
 }
