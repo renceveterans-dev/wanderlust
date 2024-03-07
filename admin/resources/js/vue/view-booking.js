@@ -797,6 +797,8 @@ var app = createApp({
             this.hotelAccommodationCount = 0;
             let temp = [];
             let filteredTourInclusionList = this.filteredByTourCategory(this.tourInclusionList);
+            console.log("filteredTourInclusionList");
+            console.log(filteredTourInclusionList);
             filteredTourInclusionList.forEach((inclusion) => {
 
                 if (Number(inclusion.isGeneral) == 1) {
@@ -821,6 +823,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
+                        //console.log("1. "+activity.title + "|"+activity.attractionId)
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
@@ -828,6 +831,8 @@ var app = createApp({
                                     this.itineraryInclusion.push(inclusion);
                                 }
                             }
+                        }else{
+                            // console.log("Undefined Id. "+activity.title + "")
                         }
                     });
 

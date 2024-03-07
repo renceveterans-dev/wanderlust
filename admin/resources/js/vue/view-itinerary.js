@@ -83,6 +83,7 @@ var app = createApp({
         },
         onChangeItineraryList(data) {
             this.itineraryList = data;
+            console.log(this.itineraryList);
             initPackageRate();
         },
         onSelectItinerary(data) {
