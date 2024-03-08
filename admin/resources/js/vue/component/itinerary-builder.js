@@ -303,8 +303,8 @@ app.component('itinerary-builder', {
                     itinerary.day = "Day " + itineraryId;
                 });
             }
-            var App = app._instance;
-            App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
+           
+            this.updateItineraryList();
             this.$emit('on-change-itinerary', tempItineraryList);
         },
         getTransportationBudget(itinerary){
@@ -539,7 +539,10 @@ app.component('itinerary-builder', {
             }else{
                 return {};
             }
-            
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
         },
         openSwitchItineraryDialog(index){
             this.selectedItineraryId = index;

@@ -204,6 +204,8 @@ var app = createApp({
                                 itineraryLocations.push(item.location);
                             }
                             itinerary.activityList.push(item);
+                            console.log("Push activity");
+                            console.log(item);
                             if(item.notes != "" && item.notes != null){
                                 itinerary.noteItemList.push(item.notes);
                             }
@@ -267,6 +269,7 @@ var app = createApp({
                         if (header.location == attraction.location) {
 
                             const activity = {};
+                            activity.id = attraction.id;
                             activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
@@ -313,19 +316,21 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
             });
-
         },
         generatePackageRate() {
 
@@ -372,19 +377,32 @@ var app = createApp({
 
                 itinerary.transportationList.forEach((transportation) => {
 
-                    if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                    try{
+                        if (this.getGuestCount() <= 12) {
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
-                        let item = {}
-                        item.title = transportationWiseRate[0].title;
-                        item.rate = transportationWiseRate[0].rate;
-                        item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                        item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                        breakdown.transportationList.push(item);
-                        breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+                            let item = {}
+                            item.title = transportationWiseRate[0].title;
+                            item.rate = transportationWiseRate[0].rate;
+                            item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
+                            item.vehicle_type = transportationWiseRate[0].vehicle_type;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
 
-                        itinerary.transportationBudget = breakdown.transportation;
-                    } else {
+                            itinerary.transportationBudget = breakdown.transportation;
+                        } else {
+                            let item = {}
+                            item.title = transportation.title;
+                            item.rate = transportation.rate;
+                            item.rate_per_hour = transportation.rate_per_hour;
+                            item.vehicle_type = transportation.vehicle_type;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
+
+                            itinerary.transportationBudget = breakdown.transportation;
+                        }
+                    }catch(e){
+                        console.log("E:"+e);
                         let item = {}
                         item.title = transportation.title;
                         item.rate = transportation.rate;
@@ -395,6 +413,8 @@ var app = createApp({
 
                         itinerary.transportationBudget = breakdown.transportation;
                     }
+
+                    
 
                 });
 
@@ -529,7 +549,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -1504,7 +1524,7 @@ async function doGeneratePackageRate() {
 
     console.log("calculating package rate .....");
     clearInterval(Timer);
-    App.ctx.generateTourInclusion();;
+    App.ctx.generateTourInclusion();
     App.ctx.generatePackageRate();
 
 }

@@ -304,6 +304,7 @@ var app = createApp({
 
                             const activity = {};
                             activity.id = attraction.id;
+                            activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
                             activity.entranceFee_local = attraction.entranceFee_local;
@@ -354,19 +355,21 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
             });
-
         },
         generatePackageRate() {
 
@@ -414,7 +417,7 @@ var app = createApp({
                 itinerary.transportationList.forEach((transportation) => {
 
                     if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
                         let item = {}
                         item.title = transportationWiseRate[0].title;
@@ -568,7 +571,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -912,6 +915,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
+                        console.log("activity: "+activity.title+"|"+activity.attractionId);
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
