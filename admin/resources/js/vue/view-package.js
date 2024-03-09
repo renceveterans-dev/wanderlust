@@ -1331,3 +1331,18 @@ async function doGeneratePackageRate() {
     App.ctx.generatePackageRate();
 
 }
+
+function openSwitchItineraryDialog() {
+    var App = app._instance;
+    var itineraryBuilder = App.ctx.$refs.itineraryBuilder;
+    App.data.selectedItineraryId = itineraryBuilder.selectedItineraryId;
+    
+    let selectedItinerary = App.data.itineraryList[App.data.selectedItineraryId];
+    let selectedItineraryStr = '<b>'+selectedItinerary.day+': '+selectedItinerary.tour + '</b>';
+    $('#switchItineraryDialog').modal('show');
+    $('#selectedItineraryForSwitch').html(selectedItineraryStr);
+}
+
+function closeSwitchItineraryDialog() {
+    $('#switchItineraryDialog').modal('hide');
+}
