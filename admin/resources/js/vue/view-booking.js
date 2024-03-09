@@ -244,6 +244,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -1274,6 +1275,11 @@ var app = createApp({
             App.ctx.$refs.itineraryBuilder.switchItinerary(this.newSelectedItineraryId);
             this.resetSelection();
             this.generatePackageRate();
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
         },
         generateCebuBreakdown(){
             let _guestCount = this.getGuestCount();

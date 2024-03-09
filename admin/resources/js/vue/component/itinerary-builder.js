@@ -304,7 +304,7 @@ app.component('itinerary-builder', {
                 });
             }
            
-            this.updateItineraryList();
+            this.updateMainItineraryList();
             this.$emit('on-change-itinerary', tempItineraryList);
         },
         getTransportationBudget(itinerary){
@@ -540,9 +540,13 @@ app.component('itinerary-builder', {
                 return {};
             }
         },
-        updateItineraryList(){
+        updateMainItineraryList(){
             var App = app._instance;
             App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
         },
         openSwitchItineraryDialog(index){
             this.selectedItineraryId = index;

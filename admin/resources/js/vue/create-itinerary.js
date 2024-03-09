@@ -152,6 +152,7 @@ var app = createApp({
                 }
 
             });
+
             closeHotelPickerDialog();
             this.resetSelection();
             initPackageRate();
@@ -221,6 +222,7 @@ var app = createApp({
 
                 }
             });
+
             this.resetSelection();
             closePlaceAttractionPickerDialog();
             initPackageRate();
@@ -240,6 +242,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -943,6 +946,11 @@ var app = createApp({
         redirect(id) {
             window.location.href = "view-itinerary.html?id=" + id;
         },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
+        }
     },
     data() {
         return {
@@ -1036,6 +1044,8 @@ var app = createApp({
 
     }
 });
+
+var App = app._instance;
 
 function getGuestCount() {
     var App = app._instance;
