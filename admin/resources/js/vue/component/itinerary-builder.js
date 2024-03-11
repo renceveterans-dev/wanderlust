@@ -3,16 +3,17 @@ app.component('itinerary-builder', {
     <div class="card-body" id="itinerary-list-body">\
         <div class="itinerary-box horizontal-scrollable">\
             <div v-if="itineraryList == 0" >\
-                <button type="button" class="btn btn-transparent btn-link" @click="addItinerary()"><i class="ik ik-plus"></i>Add Day</button>\
+                <button type="button" class="btn btn-transparent btn-link" @click="addItinerary(0)"><i class="ik ik-plus"></i>Add Day</button>\
                 <br>\
             </div>\
             <div v-else v-for="(itinerary, index) in itineraryList" id="itinerary-card" style="width: 400px;margin-left: 10px;">\
                 <div class="card task-board">\
                     <div class="card-header">\
                         <div class="card-header-right" style=" padding-right:10px;">\
-                            <button type="button" class="btn btn-transparent btn-link" @click="addActivity(itinerary)"><i class="ik ik-plus"></i>Add Activity</button> <button type="button" class="btn btn-transparent btn-link" @click="addItinerary()"><i class="ik ik-plus"></i>Add Day</button>\
+                            <button type="button" class="btn btn-transparent btn-link" @click="addActivity(itinerary)"><i class="ik ik-plus"></i>Add Activity</button> <button type="button" class="btn btn-transparent btn-link" @click="addItinerary(index)"><i class="ik ik-plus"></i>Add Day</button>\
                             <button type="button" class="btn btn-transparent btn-link" style="padding:0;" @click="removeItinerary(index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
                             <button type="button" class="btn btn-transparent btn-link" style="padding:0;" @click="openSwitchItineraryDialog(index)"><i class="ik ik-repeat"></i></button>\
+                            <button type="button" class="btn btn-transparent btn-link" style="padding:0;" @click="duplicateItinerary(index)"><i class="ik ik-copy"></i></button>\
                         </div>\
                         <h3 class="display-block itinerary-subtitle "><br><br>\
                             <span class="itinerary-subtitle-left"> {{ itinerary.day }}: </span>\
@@ -242,9 +243,10 @@ app.component('itinerary-builder', {
 
             this.$emit('on-change-itinerary-list', this.itineraryList);
         },
-        addItinerary() {
+        addItinerary(index) {
+            let position = index + 1;
             this.itineraryCount = this.itineraryList.length+1;
-            let itineraryId = this.itineraryCount;
+            let itineraryId = position + 1;
             let itinerary = {};
             itinerary.id = itineraryId;
             itinerary.day = "Day " + itineraryId;
@@ -286,7 +288,14 @@ app.component('itinerary-builder', {
                 }
             ],
 
-            this.itineraryList.push(itinerary);
+            //this.itineraryList.push(itinerary);
+            this.itineraryList.splice(position, 0, itinerary);
+            this.itineraryList.forEach((itinerary, index) => {
+                let id = index + 1;
+                itinerary.id = id;
+                itinerary.day = "Day " + id;
+            });
+            this.updateMainItineraryList();
             this.$emit('on-change-itinerary-list', this.itineraryList);
 
         },
@@ -303,8 +312,8 @@ app.component('itinerary-builder', {
                     itinerary.day = "Day " + itineraryId;
                 });
             }
-            var App = app._instance;
-            App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
+           
+            this.updateMainItineraryList();
             this.$emit('on-change-itinerary', tempItineraryList);
         },
         getTransportationBudget(itinerary){
@@ -539,7 +548,14 @@ app.component('itinerary-builder', {
             }else{
                 return {};
             }
-            
+        },
+        updateMainItineraryList(){
+            var App = app._instance;
+            App.data.itineraryList = App.ctx.$refs.itineraryBuilder.itineraryList;
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
         },
         openSwitchItineraryDialog(index){
             this.selectedItineraryId = index;
@@ -549,17 +565,41 @@ app.component('itinerary-builder', {
             let dayCount = 1;
             let oldPosition = this.selectedItineraryId;
             let tempItinerary = this.convertStringToJson(JSON.stringify(this.itineraryList));
+            //NEW IMPLEMENTATIONS
             var temp = tempItinerary[oldPosition];
+            tempItinerary.splice(oldPosition, 1);
+            tempItinerary.splice(newPosition, 0, temp);
+
+            //OLD IMPLEMENTATION
+            /* var temp = tempItinerary[oldPosition];
             tempItinerary[oldPosition] = tempItinerary[newPosition];
             tempItinerary[newPosition] = temp;
-            console.log(tempItinerary);
-            this.itineraryList = tempItinerary;
-            this.itineraryList.forEach((itinerary) => {
-                itinerary.day = "Day "+dayCount++;
+            console.log(tempItinerary);*/
+
+            tempItinerary.forEach((itinerary, index) => {
+                let id = index + 1;
+                itinerary.id = id;
+                itinerary.day = "Day " + id;
             });
-
+            this.itineraryList = tempItinerary;
+            this.updateMainItineraryList();
             this.$emit('on-change-itinerary-list', this.itineraryList);
-
+        },
+        duplicateItinerary(currentPosition){
+            let tempItinerary = this.convertStringToJson(JSON.stringify(this.itineraryList));
+            //CLEAN DATA
+            let temp = this.convertStringToJson(JSON.stringify(tempItinerary[currentPosition]));
+            let newPosition = currentPosition+1;
+            tempItinerary.splice(newPosition, 0, temp);
+            tempItinerary.forEach((itinerary, index) => {
+                let id = index + 1;
+                itinerary.id = id;
+                itinerary.day = "Day " + id;
+                 console.log(itinerary);
+            });
+            this.itineraryList = tempItinerary;
+            this.updateMainItineraryList();
+            this.$emit('on-change-itinerary-list', this.itineraryList);
 
         }
 

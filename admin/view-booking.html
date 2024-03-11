@@ -868,8 +868,8 @@
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">
-                                                <li v-for="notes in itinerary.noteItemList">
-                                                    <i>Note: <span> {{ notes }}</span></i>
+                                                <li v-if="itinerary.noteItemList.length > 0">
+                                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
                                                 </li>
                                             </ul>
                                             <ul class="itinerary-list-group">

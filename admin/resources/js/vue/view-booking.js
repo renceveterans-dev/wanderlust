@@ -66,7 +66,7 @@ var app = createApp({
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
-                    if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
+                    if (this.getGuestCount() >= 18) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
                 });
@@ -244,6 +244,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -269,6 +270,7 @@ var app = createApp({
                         if (header.location == attraction.location) {
 
                             const activity = {};
+                            activity.id = attraction.id;
                             activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
@@ -315,19 +317,23 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                    return transpo.vehicle_type == "Van";
+                } else 
+                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
-
             });
-
         },
         generatePackageRate() {
 
@@ -376,7 +382,7 @@ var app = createApp({
                 itinerary.transportationList.forEach((transportation) => {
 
                     if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
                         let item = {}
                         item.title = transportationWiseRate[0].title;
@@ -532,7 +538,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -965,7 +971,6 @@ var app = createApp({
             this.duplicateTitle = "";
             this.duplicateStartDate = this.itineraryStartDate;
             this.duplicateEndDate = this.itineraryEndDate;
-            this.duplicateGuestCount = this.itineraryGuestCount;
         },
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
@@ -1010,6 +1015,9 @@ var app = createApp({
             }).catch((e) => {
                 console.log(e);
             });
+        },
+        redirect(id) {
+            window.location.href = "view-itinerary.html?id=" + id;
         },
         proceedBook() {
 
@@ -1272,6 +1280,11 @@ var app = createApp({
             this.resetSelection();
             this.generatePackageRate();
         },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
+        },
         generateCebuBreakdown(){
             let _guestCount = this.getGuestCount();
             this.customBreakdown = [];
@@ -1395,7 +1408,7 @@ var app = createApp({
             itineraryHotelClassList: [],
             itineraryCount: 1,
             itineraryList: [],
-            transportationServiceLis: [],
+            transportationServiceList: [],
             transportationServiceList: [
                 { title: "Pickup from the hotel accommodation" },
                 { title: "Pickup from the airport" },
@@ -1787,9 +1800,9 @@ function setupStatementOfAccountBalance(){
     let balances = App.data.termsOfPaymentList;
 
     let reservation = balances[0].status == "Pending" ? 1000 : parseFloat(balances[0].amount.replace(/,/g, ''));
-    let partial_payment = balances[1].status == "Pending" ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
-    let full_payment = balances[2].status == "Pending" ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
-    let full_payment_2 = balances[2].status == "Pending" ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let partial_payment = balances[1].status == "Pending" && (balances[1].amount == 0 || balances[1].amount == "0") ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
+    let full_payment = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
 
     switch(balances.length){
         case 2:

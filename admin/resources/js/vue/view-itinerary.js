@@ -65,7 +65,7 @@ var app = createApp({
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
-                    if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
+                    if (this.getGuestCount() >= 18) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
                 });
@@ -197,7 +197,6 @@ var app = createApp({
 
                     this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
-                        item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
 
                         if (item.isCheck && item.label == "activity") {
@@ -205,6 +204,8 @@ var app = createApp({
                                 itineraryLocations.push(item.location);
                             }
                             itinerary.activityList.push(item);
+                            console.log("Push activity");
+                            console.log(item);
                             if(item.notes != "" && item.notes != null){
                                 itinerary.noteItemList.push(item.notes);
                             }
@@ -243,6 +244,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -268,6 +270,7 @@ var app = createApp({
                         if (header.location == attraction.location) {
 
                             const activity = {};
+                            activity.id = attraction.id;
                             activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
@@ -314,19 +317,24 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                    return transpo.vehicle_type == "Van";
+                } else 
+                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
             });
-
         },
         generatePackageRate() {
 
@@ -373,19 +381,32 @@ var app = createApp({
 
                 itinerary.transportationList.forEach((transportation) => {
 
-                    if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                    try{
+                        if (this.getGuestCount() <= 12) {
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
-                        let item = {}
-                        item.title = transportationWiseRate[0].title;
-                        item.rate = transportationWiseRate[0].rate;
-                        item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                        item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                        breakdown.transportationList.push(item);
-                        breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+                            let item = {}
+                            item.title = transportationWiseRate[0].title;
+                            item.rate = transportationWiseRate[0].rate;
+                            item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
+                            item.vehicle_type = transportationWiseRate[0].vehicle_type;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
 
-                        itinerary.transportationBudget = breakdown.transportation;
-                    } else {
+                            itinerary.transportationBudget = breakdown.transportation;
+                        } else {
+                            let item = {}
+                            item.title = transportation.title;
+                            item.rate = transportation.rate;
+                            item.rate_per_hour = transportation.rate_per_hour;
+                            item.vehicle_type = transportation.vehicle_type;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
+
+                            itinerary.transportationBudget = breakdown.transportation;
+                        }
+                    }catch(e){
+                        console.log("E:"+e);
                         let item = {}
                         item.title = transportation.title;
                         item.rate = transportation.rate;
@@ -396,6 +417,8 @@ var app = createApp({
 
                         itinerary.transportationBudget = breakdown.transportation;
                     }
+
+                    
 
                 });
 
@@ -530,7 +553,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -822,6 +845,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
+                        //console.log("activity : "+activity.title+"|"+activity.attractionId)
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
@@ -951,7 +975,6 @@ var app = createApp({
             this.duplicateTitle = "";
             this.duplicateStartDate = this.itineraryStartDate;
             this.duplicateEndDate = this.itineraryEndDate;
-            this.duplicateGuestCount = this.itineraryGuestCount;
         },
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
@@ -1137,6 +1160,11 @@ var app = createApp({
             App.ctx.$refs.itineraryBuilder.switchItinerary(this.newSelectedItineraryId);
             this.resetSelection();
             this.generatePackageRate();
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
         },
         viewPackage(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
@@ -1504,7 +1532,7 @@ async function doGeneratePackageRate() {
 
     console.log("calculating package rate .....");
     clearInterval(Timer);
-    App.ctx.generateTourInclusion();;
+    App.ctx.generateTourInclusion();
     App.ctx.generatePackageRate();
 
 }

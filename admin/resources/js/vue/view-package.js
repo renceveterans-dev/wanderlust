@@ -107,7 +107,7 @@ var app = createApp({
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
-                    if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
+                    if (this.getGuestCount() >= 18) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
                 });
@@ -237,7 +237,6 @@ var app = createApp({
 
                     this.itineraryActivityList.forEach((activity) => {
                         let item = this.convertStringToJson(JSON.stringify(activity));
-                        item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
 
                         if (item.isCheck && item.label == "activity") {
@@ -279,6 +278,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -305,6 +305,7 @@ var app = createApp({
 
                             const activity = {};
                             activity.id = attraction.id;
+                            activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
                             activity.entranceFee_local = attraction.entranceFee_local;
@@ -355,19 +356,24 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                    return transpo.vehicle_type == "Van";
+                } else 
+                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
             });
-
         },
         generatePackageRate() {
 
@@ -415,7 +421,7 @@ var app = createApp({
                 itinerary.transportationList.forEach((transportation) => {
 
                     if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
                         let item = {}
                         item.title = transportationWiseRate[0].title;
@@ -569,7 +575,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -685,7 +691,7 @@ var app = createApp({
             this.duplicateTitle = "";
             this.duplicateStartDate = this.itineraryStartDate;
             this.duplicateEndDate = this.itineraryEndDate;
-            this.duplicateGuestCount = this.itineraryGuestCount;
+
         },
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
@@ -913,6 +919,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
+                        console.log("activity: "+activity.title+"|"+activity.attractionId);
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
@@ -1024,6 +1031,18 @@ var app = createApp({
             }
             return isNextLine;
         },
+        proceedSwitch(){
+            var App = app._instance;
+            closeSwitchItineraryDialog();
+            App.ctx.$refs.itineraryBuilder.switchItinerary(this.newSelectedItineraryId);
+            this.resetSelection();
+            this.generatePackageRate();
+        },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
+        }
     },
     watch: {
         itineraryEditingEnable: function(newVal, oldval){
@@ -1327,4 +1346,19 @@ async function doGeneratePackageRate() {
     App.ctx.generateTourInclusion();;
     App.ctx.generatePackageRate();
 
+}
+
+function openSwitchItineraryDialog() {
+    var App = app._instance;
+    var itineraryBuilder = App.ctx.$refs.itineraryBuilder;
+    App.data.selectedItineraryId = itineraryBuilder.selectedItineraryId;
+    
+    let selectedItinerary = App.data.itineraryList[App.data.selectedItineraryId];
+    let selectedItineraryStr = '<b>'+selectedItinerary.day+': '+selectedItinerary.tour + '</b>';
+    $('#switchItineraryDialog').modal('show');
+    $('#selectedItineraryForSwitch').html(selectedItineraryStr);
+}
+
+function closeSwitchItineraryDialog() {
+    $('#switchItineraryDialog').modal('hide');
 }
