@@ -107,7 +107,7 @@ var app = createApp({
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
-                    if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
+                    if (this.getGuestCount() >= 18) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
                 });
@@ -367,6 +367,9 @@ var app = createApp({
                     return transpo.vehicle_type == "SUV";
                 } else
                 if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                    return transpo.vehicle_type == "Van";
+                } else 
+                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
@@ -688,7 +691,7 @@ var app = createApp({
             this.duplicateTitle = "";
             this.duplicateStartDate = this.itineraryStartDate;
             this.duplicateEndDate = this.itineraryEndDate;
-            this.duplicateGuestCount = this.itineraryGuestCount;
+
         },
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
