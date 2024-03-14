@@ -183,6 +183,25 @@ var app = createApp({
                 }
             });
         },
+        onSearch(event){
+            let searchParam = event.target.value;
+            this.filteredTourPackageList = this.tourPackageList.filter(tour => {
+                if(searchParam != ''){
+                    return tour.title.includes(searchParam);
+                }else{
+                    return true;
+                }
+            });
+        },
+        onNewGuestCountChange(item) {
+           let itemCount = parseInt(event.target.value);
+
+           console.log(getNewTourStartDate());
+
+        },
+        checkNewGuestCount(){
+
+        },
         viewTourPackage(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
             let base = window.location.origin;
@@ -305,15 +324,21 @@ var app = createApp({
                 return alert("Please enter guest count.");
             }
 
+            let duplcateItineraryList = this.selectedItineraryList;
+            duplcateItineraryList.forEach((itinerary) =>{
+                itinerary.date = null;
+                itinerary.startDate = "";
+                itinerary.endDate = "";
+            })
+
+
             let create = {};
-            create.title = this.duplicateTitle
-            create.startDate = getNewTourStartDate();
-            create.endDate = getNewTourEndDate();
+            create.title = this.newTitle;
             create.guestCount = this.getNewGuestCount();
             create.adult = this.newGuestCount.adult;
             create.child = this.newGuestCount.child;
             create.infant = this.newGuestCount.infant;
-            create.itineraryList = this.selectedItineraryList;
+            create.itineraryList = duplcateItineraryList;
             //save.packageNetRate = this.selectedItinerary.packageNetRate;
             //ssave.packagePerPersonRate = this.selectedItinerary.packagePerPersonRate;
             create.tourCategoryId = this.selectedItinerary.tourCategoryId;
@@ -326,17 +351,21 @@ var app = createApp({
                 data: data
             }).then((response) => {
                 console.log("Quotation successfully duplcated.");
-                closeCreateNewQuotatationDialog();
+                closeCreateNewQuotatationDialog() ;
                 showToastPosition('top-right');
                 let duplcatedId = response.data.data[0].id;
-                setTimeout(() => this.redirect(duplcatedId), 2000);
+                setTimeout(() => this.viewItinerary(response.data.data[0]), 2000);
 
             }).catch((e) => {
                 console.log(e);
             });
         },
-        redirect(id) {
-            window.location.href = "view-itinerary.html?id=" + id;
+        viewItinerary(item) {
+            let params = ['id=' + item.id, 'title=' + item.title].join('&');
+            let base = window.location.origin;
+            let pathname = window.location.pathname.replace("tour-package", "view-itinerary");
+            console.log(base + pathname + '?' + params);
+            window.open(base + pathname + '?' + params);
         },
     },
     data() {
@@ -376,7 +405,8 @@ var app = createApp({
                 child : 0,
                 infant: 0
             },
-            isTableLoaded: false
+            isTableLoaded: false,
+            searchParam: ""
 
         }
     },
@@ -445,16 +475,6 @@ function initializeDatePickers() {
     $(document).ready(function() {
         var App = app._instance;
 
-        /*$('#selectTourCategory').select2();
-
-        $(".select2-container").css("display", "block");
-
-        $("#selectTourCategory").on("select2:select", function(e) {
-            var select_val = $(e.currentTarget).find(':selected').val();
-            App.data.itineraryCategoryId = select_val;
-            console.log(App.data.itineraryCategoryId);
-        });*/
-
         $('#newStartDate').datetimepicker({
             format: 'MMMM D, YYYY'
         });
@@ -463,36 +483,25 @@ function initializeDatePickers() {
             format: 'MMMM D, YYYY'
         });
 
-
-        /*$('#flightArrivalDateTime').datetimepicker({
-            format: 'MMMM D, YYYY HH:mm A'
-        });
-
-        $('#flightDepartureDateTime').datetimepicker({
-            format: 'MMMM D, YYYY HH:mm A'
-        });
-
-
-        $('#pickupTime').datetimepicker({
-            format: 'hh:mm A'
-        });
-
-        $('#dropoffTime').datetimepicker({
-            format: 'hh:mm A'
-        });*/
-
         $('#newStartDate').on("input", function() { // or use "change" if you need
-            // DO SOMETHING
             let value = $(this).val();
+            App.data.newStartDate = value;
 
             if (getNewTourEndDate() == "" || getNewTourEndDate() == null) {
                 $('#newEndDate').val(value);
+                App.data.newEndDate = value;
             } else {
-                if (moment(getNewTourEndDate()).isBefore(getNewTourStartDate())) {
+                if (moment(new Date(getNewTourEndDate())).isBefore(getNewTourStartDate())) {
                     $('#newEndDate').val(value);
+                     App.data.newEndDate = value;
                 }
             }
 
+        });
+
+        $('#newEndDate').on("input", function() { // or use "change" if you need
+            let value = $(this).val();
+            App.data.newEndDate = value;
         });
 
     });

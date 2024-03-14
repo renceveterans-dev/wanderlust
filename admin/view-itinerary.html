@@ -62,7 +62,7 @@
                                             <li class="breadcrumb-item">
                                                 <a href="#">Home</a>
                                             </li>
-                                            <li class="breadcrumb-item active" aria-current="page">Packages</li>
+                                            <li class="breadcrumb-item active" aria-current="page">Quotation</li>
                                         </ol>
                                     </nav>
                                 </div>
@@ -786,7 +786,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Start Date:</div>
                                         </div>
-                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="tourStartDate" data-toggle="datetimepicker" data-target="#tourStartDate" placeholder="Enter Start date">
+                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="duplicateStartDate" data-toggle="datetimepicker" data-target="#duplicateStartDate" placeholder="Enter Start date">
                                     </div>
                                 </div>
                                 <div class="col-lg-12">
@@ -794,33 +794,33 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">End Date: </div>
                                         </div>
-                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="tourEndDate" data-toggle="datetimepicker" data-target="#tourEndDate" placeholder="Enter end date">
+                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="duplicateEndDate" data-toggle="datetimepicker" data-target="#duplicateEndDate" placeholder="Enter end date">
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="input-group mb-2 mr-sm-2">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Adult</div>
                                         </div>
-                                        <input id="adult" v-model="duplicateGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="adult" v-model="duplicateGuestCount.adult" type="number" class="form-control" min="0" :max="maxAdultCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="input-group mb-2 mr-sm-2">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
                                         <div class="input-group-prepend">
-                                            <div class="input-group-text">Child/Senior</div>
+                                            <div class="input-group-text">Child/SC</div>
                                         </div>
-                                        <input id="child" v-model="duplicateGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="child" v-model="duplicateGuestCount.child" type="number" class="form-control" min="0" :max="maxChildCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="input-group mb-2 mr-sm-2">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Infant</div>
                                         </div>
-                                        <input id="infant" v-model="duplicateGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="infant" v-model="duplicateGuestCount.infant" type="number" class="form-control" min="0" :max="maxInfantCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

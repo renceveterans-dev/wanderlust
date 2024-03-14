@@ -707,18 +707,26 @@ var app = createApp({
                 return alert("Please enter guest count.");
             }
 
+            let duplcateItineraryList = this.itineraryList;
+            duplcateItineraryList.forEach((itinerary) =>{
+                itinerary.date = null;
+                itinerary.startDate = "";
+                itinerary.endDate = "";
+            })
+
+
             let save = {};
             save.title = this.duplicateTitle
-            save.startDate = getDuplicateStartDate();
-            save.endDate = getDuplicateEndDate();
             save.guestCount = this.getDuplicateGuestCount();
             save.adult = this.duplicateGuestCount.adult;
             save.child = this.duplicateGuestCount.child;
             save.infant = this.duplicateGuestCount.infant;
-            save.itineraryList = this.itineraryList;
-            save.packageNetRate = this.packageNetRate;
-            save.packagePerPersonRate = this.packagePerPersonRate;
+            save.itineraryList = duplcateItineraryList;
+            //save.packageNetRate = this.packageNetRate;
+            //save.packagePerPersonRate = this.packagePerPersonRate;
             save.tourCategoryId = this.itineraryCategoryId;
+
+
 
             console.log(save);
 

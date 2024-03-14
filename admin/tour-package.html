@@ -102,7 +102,7 @@
                                                 <tbody>
                                                     <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
                                                     <tr v-for="item in filteredTourPackageList">
-                                                        <td>{{ item.title }}</td>
+                                                        <td width="40%">{{ item.title }}</td>
                                                         <td>{{ item.tourType }}</td>
                                                         <td>{{ item.tourCategory }}</td>
                                                         <!-- <td></td>
@@ -497,6 +497,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary mt-2" @click="viewTourPackage(selectedItinerary)">View</button>
                         <button class="btn btn-primary mr-2 mt-2" @click="openCreateNewQuotatationDialog()"><i class="ik ik-copy"></i>Create Quotation</button>
                     </div>
                 </div>
@@ -548,7 +549,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Adult</div>
                                         </div>
-                                        <input id="adult" v-model="newGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="adult" v-model="newGuestCount.adult" @input="onNewGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkNewGuestCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -556,7 +557,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Child/Senior</div>
                                         </div>
-                                        <input id="child" v-model="newGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="child" v-model="newGuestCount.child" @input="onNewGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkNewGuestCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -564,7 +565,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Infant</div>
                                         </div>
-                                        <input id="infant" v-model="newGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="infant" v-model="newGuestCount.infant" @input="onNewGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkNewGuestCount" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

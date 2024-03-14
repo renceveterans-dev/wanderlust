@@ -73,7 +73,21 @@
                                     <div class="card-header">
                                         <h3>Quotation Lists</h3>
                                         <div class="card-header-right">
-                                            <a class="btn btn-primary" href="create-itinerary.html"><i class="ik ik-eye"></i>New Quotation</a>
+                                            <div style="display: flex;width: 100%;">
+                                                <select style="width: 200px;" id="bookingFilter" v-model="tourCategoryId" @change="onTourCategoryChange" class="form-control" >
+                                                    <option v-for="tourCategory in  tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
+                                                </select>
+                                                <!-- <select style="width: 200px;margin-left: 10px;" id="bookingFilter" v-model="tourTypeId" @change="onTourTypeChange" class="form-control" >
+                                                    <option v-for="tourType in  tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
+                                                </select> -->
+                                                <div class="input-group" style="width: 65%;margin-left: 10px;">
+                                                    <input v-model="searchParam" @change="onSearch($event)"type="text" class="form-control" placeholder="Search">
+                                                    <span class="input-group-append">
+                                                        <label class="input-group-text"><i class="ik ik-search"></i></label>
+                                                    </span>
+                                                </div>
+                                                 <a class="btn btn-primary" style="margin-top:3px;margin-left: 10px;" href="create-itinerary.html" data-toggle="modal" data-target="#createPackageDialog"><i class="ik ik-plus"></i>New Quotation</a>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="card-block">
@@ -94,9 +108,9 @@
                                                 </thead>
                                                 <tbody>
                                                     <tr v-if="!isTableLoaded" ><td  class="text-center" colspan="100%" >Loading...</td></tr>
-                                                    <tr v-for="item in quotationList">
+                                                    <tr v-for="item in filteredQuotationList">
                                                         <td>{{ item.id }}</td>
-                                                        <td>{{ item.title }}</td>
+                                                        <td width="25%">{{ item.title }}</td>
                                                         <td>{{ getTourCategoryById(item.tourCategoryId) }}</td>
                                                         <td>{{ item.guestCount }} pax</td>
                                                         <td>{{ displayDate(item.startDate) }}</td>

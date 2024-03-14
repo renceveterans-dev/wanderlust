@@ -722,13 +722,13 @@ var app = createApp({
             this.packageNetRate = this.itineraryBreakdown.packageNetRate;
             this.packagePerPersonRate = this.itineraryBreakdown.packagePerPersonRate;
             //this.generateTourInclusion();
-            setTimeout(function () {
+            /*setTimeout(function () {
                 window.print();
                 var ival = setInterval(function() {
                     window.close();
                     clearInterval(ival);
                 }, 200);
-            }, 2000);
+            }, 2000);*/
         },
         generateAdvancePackageRate() {
 
