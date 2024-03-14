@@ -1499,11 +1499,11 @@ function initializeDatePickers() {
             let value = $(this).val();
             App.data.newStartDate = value;
 
-            if (getNewTourEndDate() == "" || getNewTourEndDate() == null) {
+            if (getDuplicateEndDate() == "" || getDuplicateEndDate() == null) {
                 $('#duplicateEndDate').val(value);
                 App.data.newEndDate = value;
             } else {
-                if (moment(new Date(getNewTourEndDate())).isBefore(getNewTourStartDate())) {
+                if (moment(new Date(getDuplicateEndDate())).isBefore(getDuplicateEndDate())) {
                     $('#duplicateEndDate').val(value);
                      App.data.newEndDate = value;
                 }

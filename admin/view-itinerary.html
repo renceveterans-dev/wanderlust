@@ -217,39 +217,9 @@
                         </div>
                     </div>
                 </div>
-                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 140px);">
+                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 220px);">
                     <div style="margin-bottom: 10px;">
                         <div class="sidebar-breakdown" data-plugin="chat-sidebar">
-                            <div class="sidebar-breakdown-info">
-                                <div class="row">
-                                                <div class="col-md-4">
-                                                    <div class="input-group mb-2 mr-sm-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Adult</div>
-                                                        </div>
-                                                        <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="input-group mb-2 mr-sm-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Child/Senior</div>
-                                                        </div>
-                                                        <input id="child" v-model="itineraryGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="input-group mb-2 mr-sm-2">
-                                                        <div class="input-group-prepend">
-                                                            <div class="input-group-text">Infant</div>
-                                                        </div>
-                                                        <input id="infant" v-model="itineraryGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
-                                                    </div>
-                                                </div>
-                                            </div>
-                            </div>
-
-
                             <div class="sidebar-breakdown-info">
                                 <h6>Breakdown</h6>
                             </div>
@@ -302,9 +272,26 @@
                         </div>
                     </div>
                 </aside>
-                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 70px);">
+                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 160px);">
+                    <div class="sidebar-breakdown-info">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Guests</div>
+                                    </div>
+                                    <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-primary mb-2 btn-block" href="#editLayoutItem" @click="generatePackageRate()"><i class="ik ik-briefcase"></i>Check Rate</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="sidebar-breakdown-info" style="color:#fff">
-                        <h6>Package : {{ itineraryBreakdown.packageNetRate }} </br>
+                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} </br>
                             Rate : {{ itineraryBreakdown.packagePerPersonRate }} / pax </h6>
                     </div>
                 </aside>
