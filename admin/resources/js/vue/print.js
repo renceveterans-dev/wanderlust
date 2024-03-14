@@ -1642,9 +1642,9 @@ function setupStatementOfAccountBalance(){
     let balances = App.data.termsOfPaymentList;
 
     let reservation = balances[0].status == "Pending" ? 1000 : parseFloat(balances[0].amount.replace(/,/g, ''));
-    let partial_payment = balances[1].status == "Pending" ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
-    let full_payment = balances[2].status == "Pending" ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
-    let full_payment_2 = balances[2].status == "Pending" ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let partial_payment = balances[1].status == "Pending" && (balances[1].amount == 0 || balances[1].amount == "0") ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
+    let full_payment = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
 
     switch(balances.length){
         case 2:

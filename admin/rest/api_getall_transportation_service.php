@@ -16,7 +16,7 @@
     $db = $database->openConnection();
 
 
-    $sql = 'SELECT ts.title, ts.description, ts.label, ts.source, ts.destination, ts.tourCategoryId, tsr.rate, tsr.rate_per_hour, vt.title as vehicle_type FROM transportation_service as ts LEFT JOIN transportation_service_rate as tsr ON ts.id = tsr.transportation_service_id LEFT JOIN vehicle_type as vt ON vt.id = tsr.vehicle_type_id WHERE ts.deleted = 0';
+    $sql = 'SELECT ts.id, tsr.id as "transportationId", ts.title, ts.description, ts.label, ts.source, ts.destination, ts.tourCategoryId, tsr.rate, tsr.rate_per_hour, vt.title as vehicle_type FROM transportation_service as ts LEFT JOIN transportation_service_rate as tsr ON ts.id = tsr.transportation_service_id LEFT JOIN vehicle_type as vt ON vt.id = tsr.vehicle_type_id WHERE ts.deleted = 0';
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();

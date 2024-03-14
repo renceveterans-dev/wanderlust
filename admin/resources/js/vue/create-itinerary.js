@@ -6,7 +6,6 @@ var app = createApp({
     },
     mounted() {
         this.initiliaze();
-
     },
     methods: {
 
@@ -62,7 +61,7 @@ var app = createApp({
                     if (this.getGuestCount() >= 15 && this.getGuestCount() <= 17) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "SUV");
                     } else
-                    if (this.getGuestCount() >= 18 && this.getGuestCount() <= 22) {
+                    if (this.getGuestCount() >= 18) {
                         return (transpo.vehicle_type == "Van" || transpo.vehicle_type == "Van");
                     }
                 });
@@ -152,6 +151,7 @@ var app = createApp({
                 }
 
             });
+
             closeHotelPickerDialog();
             this.resetSelection();
             initPackageRate();
@@ -195,7 +195,6 @@ var app = createApp({
                     this.itineraryActivityList.forEach((activity) => {
                         console.log(activity);
                         let item = this.convertStringToJson(JSON.stringify(activity));
-                        item.attractionId = item.id;
                         item.id = Math.floor(Math.random() * 1000000);
 
                         if (item.isCheck && item.label == "activity") {
@@ -222,6 +221,7 @@ var app = createApp({
 
                 }
             });
+
             this.resetSelection();
             closePlaceAttractionPickerDialog();
             initPackageRate();
@@ -241,6 +241,7 @@ var app = createApp({
 
             let temp = JSON.stringify(this.itineraryList);
             this.itineraryList = this.convertStringToJson(temp);
+            this.updateItineraryList();
         },
         setActivityList() {
 
@@ -267,6 +268,7 @@ var app = createApp({
 
                             const activity = {};
                             activity.id = attraction.id;
+                            activity.attractionId = attraction.id;
                             activity.title = attraction.title;
                             activity.description = attraction.description;
                             activity.entranceFee_local = attraction.entranceFee_local;
@@ -312,19 +314,24 @@ var app = createApp({
         },
         autoTransportationRateDetection(tour, guestCount) {
 
+            let tourId = tour.id;
+            let tourName = tour.title;
+
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && transpo.title == tour) {
+                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Car";
                 } else
-                if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
+                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "SUV";
                 } else
-                if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
+                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                    return transpo.vehicle_type == "Van";
+                } else 
+                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
                     return transpo.vehicle_type == "Van";
                 }
 
             });
-
         },
         generatePackageRate() {
 
@@ -373,7 +380,7 @@ var app = createApp({
                 itinerary.transportationList.forEach((transportation) => {
 
                     if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
+                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
                         let item = {}
                         item.title = transportationWiseRate[0].title;
@@ -529,7 +536,7 @@ var app = createApp({
 
                     itinerary.transportationList.forEach((transportation) => {
                         if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
                             let item = {}
                             item.title = transportationWiseRate[0].title;
@@ -941,6 +948,11 @@ var app = createApp({
         redirect(id) {
             window.location.href = "view-itinerary.html?id=" + id;
         },
+        updateItineraryList(){
+            var App = app._instance;
+            App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
+            console.log("itinerary Updated.");
+        }
     },
     data() {
         return {
@@ -1034,6 +1046,8 @@ var app = createApp({
 
     }
 });
+
+var App = app._instance;
 
 function getGuestCount() {
     var App = app._instance;

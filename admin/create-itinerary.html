@@ -606,15 +606,15 @@
                             </ul>
                             <ul class="itinerary-list-group">
                                 <li v-for="dropoff in itinerary.dropOffLocationList">
-                                    <span>ge{{ dropoff.title }}</span>
+                                    <span>{{ dropoff.title }}</span>
                                 </li>
                             </ul>
                             <ul class="itinerary-list-group">
-                                <li v-for="notes in itinerary.noteItemList">
-                                    <i>Note: <span> {{ notes }}</span></i>
+                                <li v-if="itinerary.noteItemList.length > 0">
+                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
                                 </li>
                             </ul>
-                             <p></p>
+                            <p></p>
                             <ul class="itinerary-list-group">
                                 <li v-if="itinerary.hotelList.length > 0">
                                     Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
