@@ -62,7 +62,7 @@
                                             <li class="breadcrumb-item">
                                                 <a href="#">Home</a>
                                             </li>
-                                            <li class="breadcrumb-item active" aria-current="page">Packages</li>
+                                            <li class="breadcrumb-item active" aria-current="page">Bookings</li>
                                         </ol>
                                     </nav>
                                 </div>
@@ -338,6 +338,12 @@
                                                 <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#breakdown-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Breakdown</a>
                                             </li>
                                             <li class="nav-item">
+                                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#guests-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Guests</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#remarks-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Remarks</a>
+                                            </li>
+                                            <li class="nav-item">
                                                 <a class="nav-link" id="pills-setting-tab" data-toggle="pill" href="#reports-tab" role="tab" aria-controls="pills-setting" aria-selected="false">Reports</a>
                                             </li>
                                         </ul>
@@ -451,8 +457,27 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="tab-pane fade" id="guests-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div class="card-body">
+                                                    <div class="mb-2">
+                                                        <div class=""><label>List of Guets(s)</label></div>
+                                                    </div>
+                                                    <textarea v-model="itineraryGuestList" type="text" class="form-control" placeholder="Enter Guests Lists" row="30" style="height:300px;"></textarea>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="remarks-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div class="card-body">
+                                                    <div class="mb-2">
+                                                        <div class=""><label>Booking Remarks</label></div>
+                                                    </div>
+                                                    <textarea v-model="itineraryRemarks" type="text" class="form-control" placeholder="Enter remarks" row="30" style="height:300px;"></textarea>
+                                                    
+                                                </div>
+                                            </div>
                                             <div class="tab-pane fade" id="reports-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
                                                 <div class="card-body">
+                                                    
                                                 </div>
                                             </div>
                                         </div>

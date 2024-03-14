@@ -35,6 +35,8 @@
     $guestName = isset($_REQUEST['guestName']) ? $_REQUEST['guestName'] : '';
     $guestEmail = isset($_REQUEST['guestEmail']) ? $_REQUEST['guestEmail'] : '';
     $guestPhone = isset($_REQUEST['guestPhone']) ? $_REQUEST['guestPhone'] : '';
+    $guestList = isset($_REQUEST['guestList']) ? $_REQUEST['guestList'] : '';
+    $remarks = isset($_REQUEST['remarks']) ? $_REQUEST['remarks'] : '';
     $status = isset($_REQUEST['status']) ? $_REQUEST['status'] : '';    
 
     $startDate = isset($_REQUEST['startDate']) ? $_REQUEST['startDate'] : 5;
@@ -80,6 +82,9 @@
     $data['guestName'] = $guestName;
     $data['guestEmail'] = $guestEmail;
     $data['guestPhone'] = $guestPhone;
+
+    $data['guestList'] = $guestList;
+    $data['remarks'] = $remarks;
 
     $data['flightArrival'] = @date("Y-m-d H:i:s", strtotime($flightArrival));
     $data['flightDeparture'] = @date("Y-m-d H:i:s", strtotime($flightDeparture));

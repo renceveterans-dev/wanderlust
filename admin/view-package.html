@@ -213,7 +213,7 @@
                                         </div>
                                         <br>
                                     </div>
-                                    <itinerary-builder v-else :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
+                                    <itinerary-builder v-else ref="itineraryBuilder" :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
                                     </itinerary-builder>
                                     <div class="card-footer">
                                         <h5>Rates</h5>
@@ -828,28 +828,28 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="col-md-12">
                                     <div class="input-group mb-2 mr-sm-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Adult</div>
                                         </div>
-                                        <input id="adult" v-model="duplicateGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="adult" v-model="duplicateGuestCount.adult" type="number" class="form-control" min="0" placeholder="Enter guests count">
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-12">
                                     <div class="input-group mb-2 mr-sm-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Child/Senior</div>
                                         </div>
-                                        <input id="child" v-model="duplicateGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="child" v-model="duplicateGuestCount.child" type="number" class="form-control" min="0"  placeholder="Enter guests count">
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-12">
                                     <div class="input-group mb-2 mr-sm-2">
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Infant</div>
                                         </div>
-                                        <input id="infant" v-model="duplicateGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                        <input id="infant" v-model="duplicateGuestCount.infant"  type="number" class="form-control" min="0" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

@@ -228,7 +228,7 @@
                         </div>
                     </div>
                 </aside> -->
-                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 140px);">
+                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 220px);">
                     <div style="margin-bottom: 10px;">
                         <div class="sidebar-breakdown" data-plugin="chat-sidebar">
                             <div class="sidebar-breakdown-info">
@@ -283,9 +283,26 @@
                         </div>
                     </div>
                 </aside>
-                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 70px);">
+                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 160px);">
+                    <div class="sidebar-breakdown-info">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Guests</div>
+                                    </div>
+                                    <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-primary mb-2 btn-block" href="#editLayoutItem" @click="generatePackageRate()"><i class="ik ik-briefcase"></i>Check Rate</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="sidebar-breakdown-info" style="color:#fff">
-                        <h6>Package : {{ itineraryBreakdown.packageNetRate }} </br>
+                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} </br>
                             Rate : {{ itineraryBreakdown.packagePerPersonRate }} / pax </h6>
                     </div>
                 </aside>
@@ -590,7 +607,7 @@
                             
                         <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} <h5>
                         <h5>GUESTS: {{ getNumberOfGuests() }} <h5>
-                        <br>
+                        <p></p>
                         <h5>ITINERARY</h5>
                         <div v-for="itinerary in itineraryList">
                             <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
@@ -622,7 +639,7 @@
                             </ul>
                         </div>
                         <p>** END OF TOUR</p>
-                        <br>
+                        <p></p>
                         <h5>INCLUSION</h5>
                         <div>
                             <ul class="itinerary-list-group">
@@ -631,6 +648,7 @@
                                 </li>
                             </ul>
                         </div>
+                         <p></p>
                         <h5>EXCLUSION</h5>
                         <div>
                             <ul class="itinerary-list-group">
@@ -645,7 +663,7 @@
                                 </li>
                             </ul>
                         </div>
-
+                         <p></p>
                         <h5>RATES</h5>
                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
