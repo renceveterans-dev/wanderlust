@@ -952,7 +952,7 @@ var app = createApp({
             var App = app._instance;
             App.ctx.$refs.itineraryBuilder.itineraryList = App.data.itineraryList;
             console.log("itinerary Updated.");
-        }
+        },
     },
     data() {
         return {

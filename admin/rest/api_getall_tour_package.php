@@ -2,7 +2,7 @@
     set_time_limit(0);
     ini_set('allow_url_fopen',1);
     ini_set('display_errors',1);
-    header('Content-Type: multipart/form-data; charset=UTF-8');
+    header('Content-Type: application/json');
     header('Access-Control-Allow-Origin:*');
     date_default_timezone_set("Asia/Manila");
 

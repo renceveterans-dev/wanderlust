@@ -22,6 +22,7 @@ var app = createApp({
             }).then((response) => {
                 console.log(response.data.data);
                 this.quotationList = response.data.data;
+                this.filteredQuotationList = response.data.data;
                 this.isTableLoaded = true;
             }).catch((e) => {
                 console.log(e);
@@ -66,6 +67,32 @@ var app = createApp({
                 });
             } 
         },
+        /*onTourTypeChange(item) {
+            console.log(item);
+            this.filteredQuotationList = this.quotationList.filter(tour => {
+                if(this.tourTypeId && this.tourCategoryId){
+                    return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
+                }else{
+                    return tour.tourTypeId == this.tourTypeId;
+                }
+            });
+        },*/
+        onTourCategoryChange(item) {
+            //console.log(item);
+            this.filteredQuotationList = this.quotationList.filter(tour => {
+                return tour.tourCategoryId == this.tourCategoryId+"";
+            });
+        },
+        onSearch(event){
+            let searchParam = event.target.value;
+            this.filteredQuotationList = this.quotationList.filter(tour => {
+                if(searchParam != ''){
+                    return tour.title.includes(searchParam);
+                }else{
+                    return true;
+                }
+            });
+        },
         getTourTypeById(id) {
             let description = "";
             let tourTypeArr = [];
@@ -108,8 +135,11 @@ var app = createApp({
             page: "Tour Quotation",
             pageTitle: "Tour Quotation",
             quotationList: [],
+            filteredQuotationList: [],
             tourCategoryList: [],
             tourTypeList: [],
+            tourCategoryId: null,
+            tourTypeId: null,
             id: 0,
             isTableLoaded: false
         }
@@ -119,13 +149,6 @@ var app = createApp({
     }
 });
 
-
-
-$(document).ready(function() {
-    //var select2-container  = document.querySelector('.select2-container');
-
-
-});
 
 function closeUpdateAttractionDialog() {
     $('#updateAttractionDialog').modal('hide');

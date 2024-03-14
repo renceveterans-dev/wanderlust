@@ -199,6 +199,9 @@ const itineraryModule = (() => {
                 App.data.itineraryAdvanceRateList = App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.termsOfPaymentList = App.ctx.convertStringToJson(itinerary.termsOfPaymentList);
                 App.data.itineraryCount = App.ctx.itineraryList.length;
+
+                App.data.itineraryGuestList = itinerary.guestList;
+                App.data.itineraryRemarks = itinerary.remarks;
                
                 setTourCategoryId(itinerary.tourCategoryId);
                 setTourStartDate(itinerary.startDate);

@@ -1156,6 +1156,8 @@ var app = createApp({
                 book.guestName = this.itineraryGuestName;
                 book.guestEmail = this.itineraryEmail;
                 book.guestPhone = this.itineraryPhone;
+                book.guestList = this.itineraryGuestList;
+                book.remarks = this.itineraryRemarks;
                 book.termsOfPaymentList = this.termsOfPaymentList;
                 book.tourCategoryId = this.itineraryCategoryId;
 
@@ -1378,6 +1380,8 @@ var app = createApp({
             itineraryBreakdown: [],
             itineraryActivityList: [],
             itineraryCategoryId: 1,
+            itineraryGuestList: "",
+            itineraryRemarks: "",
             duplicateTitle: "",
             duplicateStartDate: null,
             duplicateEndDate: null,

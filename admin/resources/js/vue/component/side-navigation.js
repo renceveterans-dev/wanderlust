@@ -32,10 +32,7 @@ app.component('side-navigation', {
                         <div class="nav-item has-sub active open">\
                             <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Packages</span> <span class="badge badge-danger">150+</span></a>\
                             <div class="submenu-content">\
-                                <a href="bookings.html" class="menu-item" :class="isActive(`bookings.html`)">Bookings</a>\
-                                <a href="create-itinerary.html" class="menu-item" :class="isActive(`create-itinerary.html`)">Create Itinerary</a>\
-                                <a href="tour-quotation.html" class="menu-item" :class="isActive(`tour-quotation.html`)">Quotations</a>\
-                                <a href="tour-package.html" class="menu-item" :class="isActive(`tour-package.html`)">Tour Packages</a>\
+                                <a v-for="item in packageNavigationList" :href="item.mainPage" class="menu-item" :class="isActive(item.pages)">{{ item.title }}</a>\
                             </div>\
                         </div>\
                         <div class="nav-item has-sub active open">\
@@ -63,6 +60,32 @@ app.component('side-navigation', {
             searchPlacesResults: null,
             location: null,
             showPlacesResults: false,
+            packageNavigationList : [
+                {
+                    id: 1,
+                    title: "Create Itinerary",
+                    mainPage: "create-itinerary.html",
+                    pages : ["create-itinerary.html"]
+                },
+                {
+                    id: 2,
+                    title: "Bookings",
+                    mainPage: "bookings.html",
+                    pages : ["bookings.html", "view-booking.html"]
+                },
+                {
+                    id: 3,
+                    title: "Quotations",
+                    mainPage: "tour-quotation.html",
+                    pages : ["tour-quotation.html", "view-itinerary.html"]
+                },
+                {
+                    id: 4,
+                    title: "Tour Packages",
+                    mainPage: "tour-package.html",
+                    pages : ["tour-package.html", "view-package.html"]
+                },
+            ]
         }
     },
     methods: {
@@ -100,8 +123,8 @@ app.component('side-navigation', {
             var filename = location.pathname.substring(location.pathname.lastIndexOf('/')+1);
             return filename;
         },
-        isActive(filename){
-            if(this.getCurrentFilename() == filename){
+        isActive(pages){
+            if(pages.includes(this.getCurrentFilename())){
                 return 'active';
             }else{
                  return '';
