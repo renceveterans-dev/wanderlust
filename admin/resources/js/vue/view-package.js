@@ -794,6 +794,7 @@ var app = createApp({
             let package = {};
             package.id = this.id;
             package.title = this.packageTitle;
+            document.title = this.packageTitle + ' | View Package';
             package.description = this.packageDescription;
             package.tourCategoryId = this.itineraryCategoryId;
             package.tourTypeId = this.itineraryTourTypeId;
