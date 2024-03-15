@@ -829,7 +829,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
-                        //console.log("1. "+activity.title + "|"+activity.attractionId)
+                        console.log("1. "+activity.title + "|"+activity.attractionId)
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
