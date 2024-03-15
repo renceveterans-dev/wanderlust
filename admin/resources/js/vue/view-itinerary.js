@@ -945,6 +945,7 @@ var app = createApp({
             let update = {};
             update.id = this.id;
             update.title = this.itineraryTitle;
+            document.title = this.itineraryTitle + ' | View Quotation';
             update.endDate = getTourEndDate();
             update.startDate = getTourStartDate();
             update.guestCount = this.getGuestCount();
@@ -973,8 +974,10 @@ var app = createApp({
             openDuplicateQuotatationDialog();
 
             this.duplicateTitle = this.itineraryTitle+'- Copy';
-            setDuplicateStartDate(this.itineraryStartDate);
-            setDuplicateEndDate(this.itineraryEndDate);
+            this.duplicateStartDate = getTourEndDate();
+            this.duplicateEndDate = getTourEndDate();
+            setDuplicateStartDate(this.duplicateStartDate);
+            setDuplicateEndDate(this.duplicateEndDate);
             this.duplicateGuestCount = this.itineraryGuestCount;
         },
         closeDuplicateQuotatationDialog() {
@@ -1424,11 +1427,13 @@ function openPlaceAttractionPickerDialog() {
 }
 
 function setDuplicateStartDate(value) {
-    $("#duplicateStartDate").val(moment(value).format('MMMM D, YYYY'));
+    $("#duplicateStartDate").val(moment(new Date(value)).format('MMMM D, YYYY'));
+    console.log("Duplicaed Start date set.");
 }
 
 function setDuplicateEndDate(value) {
-    $("#duplicateEndDate").val(moment(value).format('MMMM D, YYYY'));
+    $("#duplicateEndDate").val(moment(new Date(value)).format('MMMM D, YYYY'));
+    console.log("Duplicaed End date set.");
 }
 
 function getDuplicateStartDate() {
@@ -1463,16 +1468,6 @@ function initializeDatePickers() {
     $(document).ready(function() {
         var App = app._instance;
 
-        /*$('#selectTourCategory').select2();
-
-        $(".select2-container").css("display", "block");
-
-        $("#selectTourCategory").on("select2:select", function(e) {
-            var select_val = $(e.currentTarget).find(':selected').val();
-            App.data.itineraryCategoryId = select_val;
-            console.log(App.data.itineraryCategoryId);
-        });
-*/
         $('#tourStartDate').datetimepicker({
             format: 'MMMM D, YYYY'
         });
@@ -1484,28 +1479,39 @@ function initializeDatePickers() {
         $('#tourStartDate').on("input", function() { // or use "change" if you need
             // DO SOMETHING
             let value = $(this).val();
+            this.itineraryStartDate = value;
+            setTourStartDate(this.itineraryStartDate);
 
             if (getTourEndDate() == "" || getTourEndDate() == null) {
-                $('#tourEndDate').val(value);
+                this.itineraryEndDate = value;
+                setTourEndDate(this.itineraryEndtDate);
             } else {
                 if (moment(getTourEndDate()).isBefore(getTourStartDate())) {
-                    $('#tourEndDate').val(value);
+                    this.itineraryEndDate = value;
+                     setTourEndDate(this.itineraryEndtDate);
                 }
             }
 
         });
 
+        $('#tourEndDate').on("input", function() { // or use "change" if you need
+            let value = $(this).val();
+            this.itineraryEndDate = value;
+            setTourEndDate(this.itineraryEndtDate);
+        });
+
         $('#duplicateStartDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
-            App.data.newStartDate = value;
+            this.duplicateStartDate = value;
+            setDuplicateStartDate(this.duplicateStartDate);
 
             if (getDuplicateEndDate() == "" || getDuplicateEndDate() == null) {
-                $('#duplicateEndDate').val(value);
-                App.data.newEndDate = value;
+                this.duplicateEndDate = value;
+                setDuplicateEndDate(this.duplicateEndDate);
             } else {
                 if (moment(new Date(getDuplicateEndDate())).isBefore(getDuplicateEndDate())) {
-                    $('#duplicateEndDate').val(value);
-                     App.data.newEndDate = value;
+                    this.duplicateEndDate = value;
+                    setDuplicateEndDate(this.duplicateEndDate);
                 }
             }
 
@@ -1513,7 +1519,8 @@ function initializeDatePickers() {
 
         $('#duplicateEndDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
-            App.data.newEndDate = value;
+            this.duplicateEndDate = value;
+            setDuplicateEndDate(this.duplicateEndDate);
         });
 
     });
