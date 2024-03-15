@@ -306,15 +306,23 @@ app.component('itinerary-builder', {
                 this.itineraryCount = 0;
             } else {
                 this.itineraryCount = 1;
-                this.itineraryList.forEach((itinerary) => {
+                this.itineraryList.forEach((itinerary, index) => {
                     let itineraryId = this.itineraryCount++;
                     itinerary.id = itineraryId;
                     itinerary.day = "Day " + itineraryId;
+                    itinerary.date = this.setItineraryDate(index);
                 });
             }
            
             this.updateMainItineraryList();
             this.$emit('on-change-itinerary', tempItineraryList);
+        },
+        setItineraryDate(index) {
+            if (getTourStartDate() != "") {
+                return moment(getTourStartDate()).add('days', index).format('MMMM D, YYYY');
+            } else {
+                return "";
+            }
         },
         getTransportationBudget(itinerary){
             return itinerary.transportationBudget;
