@@ -681,17 +681,13 @@
                                 </li>
                             </ul>
                         </div>
-                        <p></p>
-                        <h5 class="pt-2">RATES</h5>
+                                                <p></p>
+                        <h5>RATES</h5>
                         <div v-if="itineraryAdvanceRateList.length > 0">
                             <h5>Rate per Person</h5>
-                            <p></p>
                             <ul>
-                                <li v-for="item in itineraryAdvanceRateList">
-                                    <div class="rate-wrapper">
-                                        <div class="guest-count"> {{ item.guestCount }} </div>
-                                        <div> - &#8369; {{ item.packagePerPersonRate }} </div>
-                                    </div>
+                                <li v-for="item in itineraryAdvanceRateList" class="rate-wrapper">
+                                        <div><span style="padding-right:20px; "> {{ item.guestCount }} </span> - &#8369; {{ item.packagePerPersonRate }} /pax</div>
                                 </li>
                             </ul>
                         </div>

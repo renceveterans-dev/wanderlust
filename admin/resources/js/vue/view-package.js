@@ -611,6 +611,7 @@ var app = createApp({
                     breakdown.others = 0;
 
                     itinerary.transportationList.forEach((transportation) => {
+
                         if (guestCount <= 12) {
                             let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
@@ -676,8 +677,6 @@ var app = createApp({
                     breakdown.hotel += parseFloat(itinerary.hotelRate*guestCount);
                     breakdown.agencyFee = breakdown.agencyFee + agencyFee;
                     breakdown.total = breakdown.hotel + breakdown.transportation + breakdown.entranceFee + breakdown.tollFee + breakdown.parking + breakdown.guideFee + breakdown.driverFee + breakdown.agencyFee + breakdown.others;
-
-
 
                     itineraryAdvance.breakdownList.push(breakdown);
 
@@ -820,6 +819,39 @@ var app = createApp({
 
                 console.log(response);
                 showToastPosition('top-right');
+            }).catch((e) => {
+                console.log(e);
+            });
+        },
+        updatePackage2() {
+
+            let package = {};
+            package.id = this.id;
+            package.title = this.packageTitle;
+            document.title = this.packageTitle + ' | View Package';
+            package.description = this.packageDescription;
+            package.tourCategoryId = this.itineraryCategoryId;
+            package.tourTypeId = this.itineraryTourTypeId;
+            package.label = this.packageLabel;
+            package.cancellation = this.packageCancellation;
+            package.duration = this.packageDuration;
+            package.cover = this.packageCoverUrl;
+            package.page = this.packagePageName;
+            package.url = this.packageUrl;
+            package.itineraryInclusion = this.itineraryInclusion;
+            package.itineraryList = this.itineraryList;
+            package.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
+            package.published = this.published;
+
+            let data = JSON.stringify(package);
+            console.log("updating package . . . .");
+            console.log(package);
+            axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_package.php', {
+                method: 'POST',
+                mode: 'no-cors',
+                data: data
+            }).then((response) => {
+                console.log("package updated.");
             }).catch((e) => {
                 console.log(e);
             });
@@ -1387,9 +1419,10 @@ async function doGeneratePackageRate() {
 
     console.log("calculating package rate .....");
     clearInterval(Timer);
-    App.ctx.generateTourInclusion();;
+    App.ctx.generateTourInclusion();
     App.ctx.generatePackageRate();
-
+    App.ctx.generateAdvancePackageRate();
+    App.ctx.updatePackage2();
 }
 
 function openSwitchItineraryDialog() {
