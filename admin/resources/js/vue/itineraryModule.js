@@ -129,7 +129,7 @@ const itineraryModule = (() => {
                 console.log(itinerary);
                 App.data.itineraryData = itinerary;
                 App.data.pageTitle = "View Quotation - '" + itinerary.title + "'";
-                document.title = itinerary.title + ' | View Quotation';
+                setPageTitle(itinerary.title);
                 App.data.itineraryTitle = itinerary.title;
                 App.data.itineraryStartDate = itinerary.startDate;
                 App.data.itineraryEndDate = itinerary.endDate;
@@ -175,7 +175,7 @@ const itineraryModule = (() => {
                 App.data.itineraryData = itinerary;
 
                 App.data.itineraryTitle = itinerary.title;
-                document.title = itinerary.title + ' | View Booking';
+                setPageTitle(itinerary.title);
                 App.data.itineraryDescription = itinerary.description;
                 App.data.itineraryStartDate = itinerary.startDate;
                 App.data.itineraryEndDate = itinerary.endDate;
@@ -198,6 +198,7 @@ const itineraryModule = (() => {
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
                 App.data.itineraryAdvanceRateList = App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.termsOfPaymentList = App.ctx.convertStringToJson(itinerary.termsOfPaymentList);
+
                 App.data.itineraryCount = App.ctx.itineraryList.length;
 
                 App.data.itineraryGuestList = itinerary.guestList;
@@ -214,6 +215,9 @@ const itineraryModule = (() => {
                 App.data.packageItemList = App.ctx.convertStringToJson(itinerary.packageItemList);
                 App.data.packageRateTotalAmount = App.ctx.packageItemList.packageRateTotalAmount;
                 setupStatementOfAccountBalance(App.data.packageRateTotalAmount);
+
+                App.data.packageIncome = App.ctx.convertStringToJson(itinerary.packageIncome);
+                App.data.transactionReportList = App.ctx.convertStringToJson(itinerary.reports);
                 console.log(itinerary);
                 console.log(itinerary);
 
@@ -315,3 +319,9 @@ const itineraryModule = (() => {
 		 getAllTransportationServices: getAllTransportationServices,
 	}
 })();
+
+
+function setPageTitle(value) {
+    $(".header-subtitle").html(value);
+    document.title = value;
+}

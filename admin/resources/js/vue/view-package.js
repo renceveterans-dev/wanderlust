@@ -611,19 +611,34 @@ var app = createApp({
                     breakdown.others = 0;
 
                     itinerary.transportationList.forEach((transportation) => {
-                        if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
-                            let item = {}
-                            item.title = transportationWiseRate[0].title;
-                            item.rate = transportationWiseRate[0].rate;
-                            item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                            item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                            breakdown.transportationList.push(item);
-                            breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+                         try{
 
-                            itinerary.transportationBudget = breakdown.transportation;
-                        } else {
+                            if (guestCount <= 12) {
+                                let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
+
+                                let item = {}
+                                item.title = transportationWiseRate[0].title;
+                                item.rate = transportationWiseRate[0].rate;
+                                item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
+                                item.vehicle_type = transportationWiseRate[0].vehicle_type;
+                                breakdown.transportationList.push(item);
+                                breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+
+                                itinerary.transportationBudget = breakdown.transportation;
+                            } else {
+                                let item = {}
+                                item.title = transportation.title;
+                                item.rate = transportation.rate;
+                                item.rate_per_hour = transportation.rate_per_hour;
+                                item.vehicle_type = transportation.vehicle_type;
+                                breakdown.transportationList.push(item);
+                                breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
+
+                                itinerary.transportationBudget = breakdown.transportation;
+                            }
+                        }catch(e){
+                            console.log("E:"+e);
                             let item = {}
                             item.title = transportation.title;
                             item.rate = transportation.rate;
@@ -676,8 +691,6 @@ var app = createApp({
                     breakdown.hotel += parseFloat(itinerary.hotelRate*guestCount);
                     breakdown.agencyFee = breakdown.agencyFee + agencyFee;
                     breakdown.total = breakdown.hotel + breakdown.transportation + breakdown.entranceFee + breakdown.tollFee + breakdown.parking + breakdown.guideFee + breakdown.driverFee + breakdown.agencyFee + breakdown.others;
-
-
 
                     itineraryAdvance.breakdownList.push(breakdown);
 
@@ -755,6 +768,8 @@ var app = createApp({
             let save = {};
             save.title = this.duplicateTitle
             save.guestCount = this.getDuplicateGuestCount();
+            save.startDate = getDuplicateStartDate();
+            save.endDate = getDuplicateEndDate();
             save.adult = this.duplicateGuestCount.adult;
             save.child = this.duplicateGuestCount.child;
             save.infant = this.duplicateGuestCount.infant;
@@ -820,6 +835,39 @@ var app = createApp({
 
                 console.log(response);
                 showToastPosition('top-right');
+            }).catch((e) => {
+                console.log(e);
+            });
+        },
+        updatePackage2() {
+
+            let package = {};
+            package.id = this.id;
+            package.title = this.packageTitle;
+            document.title = this.packageTitle + ' | View Package';
+            package.description = this.packageDescription;
+            package.tourCategoryId = this.itineraryCategoryId;
+            package.tourTypeId = this.itineraryTourTypeId;
+            package.label = this.packageLabel;
+            package.cancellation = this.packageCancellation;
+            package.duration = this.packageDuration;
+            package.cover = this.packageCoverUrl;
+            package.page = this.packagePageName;
+            package.url = this.packageUrl;
+            package.itineraryInclusion = this.itineraryInclusion;
+            package.itineraryList = this.itineraryList;
+            package.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
+            package.published = this.published;
+
+            let data = JSON.stringify(package);
+            console.log("updating package . . . .");
+            console.log(package);
+            axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_package.php', {
+                method: 'POST',
+                mode: 'no-cors',
+                data: data
+            }).then((response) => {
+                console.log("package updated.");
             }).catch((e) => {
                 console.log(e);
             });
@@ -1325,6 +1373,14 @@ function initializeDatePickers() {
             format: 'MMMM D, YYYY'
         });
 
+        $('#duplicateStartDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
+        $('#duplicateEndDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
         $('#tourStartDate').on("input", function() { // or use "change" if you need
             // DO SOMETHING
             let value = $(this).val();
@@ -1332,7 +1388,21 @@ function initializeDatePickers() {
             if (getTourEndDate() == "" || getTourEndDate() == null) {
                 $('#tourEndDate').val(value);
             } else {
-                if (moment(getTourEndDate()).isBefore(getTourStartDate())) {
+                if (moment(new Date(getTourEndDate())).isBefore(getTourStartDate())) {
+                    $('#tourEndDate').val(value);
+                }
+            }
+
+        });
+
+        $('#duplicateStartDate').on("input", function() { // or use "change" if you need
+            // DO SOMETHING
+            let value = $(this).val();
+
+            if (getDuplicateEndDate() == "" || getDuplicateEndDate() == null) {
+                $('#tourEndDate').val(value);
+            } else {
+                if (moment(new Date(getDuplicateEndDate())).isBefore(getDuplicateEndDate())) {
                     $('#tourEndDate').val(value);
                 }
             }
@@ -1387,9 +1457,10 @@ async function doGeneratePackageRate() {
 
     console.log("calculating package rate .....");
     clearInterval(Timer);
-    App.ctx.generateTourInclusion();;
+    App.ctx.generateTourInclusion();
     App.ctx.generatePackageRate();
-
+    App.ctx.generateAdvancePackageRate();
+    App.ctx.updatePackage2();
 }
 
 function openSwitchItineraryDialog() {

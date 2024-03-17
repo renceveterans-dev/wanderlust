@@ -57,6 +57,9 @@
     $termsOfPaymentList = isset($_REQUEST['termsOfPaymentList']) ? $_REQUEST['termsOfPaymentList'] : 0;
     $tourCategoryId = isset($_REQUEST['tourCategoryId']) ? $_REQUEST['tourCategoryId'] : 0;
 
+    $packageIncome = isset($_REQUEST['packageIncome']) ? $_REQUEST['packageIncome'] : 0;
+    $reports = isset($_REQUEST['reports']) ? $_REQUEST['reports'] : "";
+
     $messageArr = array();
     $database = new Connection();
     $db = $database->openConnection();
@@ -98,6 +101,8 @@
     $data['itineraryAdvanceRateList'] = stripslashes(json_encode($itineraryAdvanceRateList, true));
     $data['termsOfPaymentList'] =  stripslashes(json_encode($termsOfPaymentList, true));
     $data['packageItemList'] =  stripslashes(json_encode($packageItemList, true));
+    $data['reports'] =  stripslashes(json_encode($reports, true));
+    $data['packageIncome'] = (float) $packageIncome;
     $data['packageRate'] = (double) $packageRate;
     $data['packagePerPersonRate'] = (double) $packagePerPersonRate;
     $data['tourCategoryId'] = (int) $tourCategoryId;
