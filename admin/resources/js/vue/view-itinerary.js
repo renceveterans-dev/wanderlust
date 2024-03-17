@@ -1361,7 +1361,7 @@ function copyItineraryToClipboard() {
 }
 
 function setTourStartDate(value) {
-    if (!moment(value).isBefore('January 1, 2000')) {
+    if (!moment(new Date(value)).isBefore('January 1, 2000')) {
         $("#tourStartDate").val(moment(value).format('MMMM D, YYYY'));
     }else{
         $("#tourStartDate").val("");
@@ -1369,7 +1369,7 @@ function setTourStartDate(value) {
 }
 
 function setTourEndDate(value) {
-    if (!moment(value).isBefore('January 1, 2000')) {
+    if (!moment(new Date(value)).isBefore('January 1, 2000')) {
         $("#tourEndDate").val(moment(value).format('MMMM D, YYYY'));
     }else{
         $("#tourEndDate").val("");
@@ -1483,22 +1483,24 @@ function initializeDatePickers() {
             setTourStartDate(this.itineraryStartDate);
 
             if (getTourEndDate() == "" || getTourEndDate() == null) {
-                this.itineraryEndDate = value;
-                setTourEndDate(this.itineraryEndtDate);
+                this.itineraryEndDate =  this.itineraryStartDate;
+                setTourEndDate(this.itineraryEndDate);
             } else {
                 if (moment(getTourEndDate()).isBefore(getTourStartDate())) {
-                    this.itineraryEndDate = value;
-                     setTourEndDate(this.itineraryEndtDate);
+                    this.itineraryEndDate =  this.itineraryStartDate;
+                     setTourEndDate(this.itineraryEndDate);
                 }
             }
 
         });
 
-        $('#tourEndDate').on("input", function() { // or use "change" if you need
+        /*$('#tourEndDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
+            
             this.itineraryEndDate = value;
-            setTourEndDate(this.itineraryEndtDate);
-        });
+            console.log(this.itineraryEndDate);
+            //setTourEndDate(this.itineraryEndtDate);
+        });*/
 
         $('#duplicateStartDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
@@ -1517,11 +1519,11 @@ function initializeDatePickers() {
 
         });
 
-        $('#duplicateEndDate').on("input", function() { // or use "change" if you need
+        /*$('#duplicateEndDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
             this.duplicateEndDate = value;
             setDuplicateEndDate(this.duplicateEndDate);
-        });
+        });*/
 
     });
 }

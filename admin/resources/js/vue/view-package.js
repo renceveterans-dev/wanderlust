@@ -754,6 +754,8 @@ var app = createApp({
             let save = {};
             save.title = this.duplicateTitle
             save.guestCount = this.getDuplicateGuestCount();
+            save.startDate = getDuplicateStartDate();
+            save.endDate = getDuplicateEndDate();
             save.adult = this.duplicateGuestCount.adult;
             save.child = this.duplicateGuestCount.child;
             save.infant = this.duplicateGuestCount.infant;
@@ -1357,6 +1359,14 @@ function initializeDatePickers() {
             format: 'MMMM D, YYYY'
         });
 
+        $('#duplicateStartDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
+        $('#duplicateEndDate').datetimepicker({
+            format: 'MMMM D, YYYY'
+        });
+
         $('#tourStartDate').on("input", function() { // or use "change" if you need
             // DO SOMETHING
             let value = $(this).val();
@@ -1364,7 +1374,21 @@ function initializeDatePickers() {
             if (getTourEndDate() == "" || getTourEndDate() == null) {
                 $('#tourEndDate').val(value);
             } else {
-                if (moment(getTourEndDate()).isBefore(getTourStartDate())) {
+                if (moment(new Date(getTourEndDate())).isBefore(getTourStartDate())) {
+                    $('#tourEndDate').val(value);
+                }
+            }
+
+        });
+
+        $('#duplicateStartDate').on("input", function() { // or use "change" if you need
+            // DO SOMETHING
+            let value = $(this).val();
+
+            if (getDuplicateEndDate() == "" || getDuplicateEndDate() == null) {
+                $('#tourEndDate').val(value);
+            } else {
+                if (moment(new Date(getDuplicateEndDate())).isBefore(getDuplicateEndDate())) {
                     $('#tourEndDate').val(value);
                 }
             }
