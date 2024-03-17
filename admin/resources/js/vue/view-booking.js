@@ -1160,6 +1160,8 @@ var app = createApp({
                 book.remarks = this.itineraryRemarks;
                 book.termsOfPaymentList = this.termsOfPaymentList;
                 book.tourCategoryId = this.itineraryCategoryId;
+                book.reports = this.transactionReportList;
+                book.packageIncome = this.packageIncome;
 
                 book.status = "Active";
                 console.log(book);
@@ -1342,7 +1344,22 @@ var app = createApp({
                 cebuBreakdown.entrance.subtotal += parseFloat(temp.subTotal)
             });
             this.customBreakdown.push(cebuBreakdown);
-        }
+        },
+        addTransactionItem(){
+            let item = {};
+            item.bookingId = this.id;
+            item.title = "";
+            item.amount = 0;
+            item.description = "";
+            item.label = "";
+            item.paymentType = "";
+            item.type = "";
+            item.category = "";
+            item.remarks = "";
+            item.subtotal = 0;
+            this.transactionReportList.push(item);
+
+        },
     },
 
     watch: {
@@ -1389,6 +1406,7 @@ var app = createApp({
             packageNetRate: 0,
             packagePerPersonRate: 0,
             packageRateTotalAmount: 0,
+            packageIncome: 0,
             itineraryElementList: [],
             filteredItineraryElementList: [],
             tourInclusionList: [],
@@ -1454,7 +1472,8 @@ var app = createApp({
             hotelAccommodationCount: 0,
             transportationBreakdown: [],
             entranceFeesBreakdown: [],
-            customBreakdown: []
+            customBreakdown: [],
+            transactionReportList: []
         }
     },
     components: {
@@ -1789,6 +1808,34 @@ function initPackageItems(){
                 packageRateAmount = packageRateAmount +  parseFloat(subTotalAmount);
                 app._instance.data.packageRateTotalAmount = packageRateAmount;
                 app._instance.data.packageItemList.packageRateTotalAmount = packageRateAmount;
+            }
+           
+        });
+        
+        setupStatementOfAccountBalance();
+         
+    });
+
+
+    $("#reports-items-body").on("click keyup",function(e){
+        var packageIncome = 0; 
+        // if(e.type == "keyup"){
+
+        //     var parentRow = e.target.parentElement.parentElement;
+        //     var row = parentRow.id;
+        //     var rate = parentRow.getElementsByClassName("rate")[0];
+        //     var quantity = parentRow.getElementsByClassName("quantity")[0];
+        //     var subtotal = parentRow.getElementsByClassName("subtotal")[0];
+        //     let subtotalAmount = parseFloat(quantity.value) * parseFloat(rate.value);
+        //     app._instance.data.packageItemList.particulars[row].subtotal = subtotalAmount;
+        // }
+
+        $('#reports-items-body').children('tr.report-item').each(function () {
+
+            let amount = $(this).find(".amount").val();
+            if(!isNaN(amount)){
+                packageIncome = packageIncome +  parseFloat(amount);
+                app._instance.data.packageIncome = packageIncome;
             }
            
         });

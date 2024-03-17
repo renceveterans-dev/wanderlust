@@ -463,7 +463,6 @@
                                                         <div class=""><label>List of Guets(s)</label></div>
                                                     </div>
                                                     <textarea v-model="itineraryGuestList" type="text" class="form-control" placeholder="Enter Guests Lists" row="30" style="height:300px;"></textarea>
-                                                    
                                                 </div>
                                             </div>
                                             <div class="tab-pane fade" id="remarks-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
@@ -472,12 +471,79 @@
                                                         <div class=""><label>Booking Remarks</label></div>
                                                     </div>
                                                     <textarea v-model="itineraryRemarks" type="text" class="form-control" placeholder="Enter remarks" row="30" style="height:300px;"></textarea>
-                                                    
                                                 </div>
                                             </div>
                                             <div class="tab-pane fade" id="reports-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div class="card-header pb-0" style="position: relative;">
+                                                    <label>Transaction Reports</label>
+                                                    <div class="card-header-right">
+                                                        <button type="button" class="btn btn-transparent btn-link" @click="addTransactionItem()"><i class="ik ik-plus"></i>Add Item</button>
+                                                    </div>
+                                                </div>
                                                 <div class="card-body">
-                                                    
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover mb-0">
+                                                            <tbody id="reports-items-body">
+                                                                <tr v-for="(item, index) in transactionReportList" class="report-item">
+                                                                    <td class="w-50p">
+                                                                        <input v-model="item.title" type="text" class="form-control required" min="0" placeholder="Item" >
+                                                                    </td>
+                                                                    <td >
+                                                                        <select v-model="item.paymentType">
+                                                                            <option value="Gcash">Gcash</option>
+                                                                            <option value="Maya">Maya</option>
+                                                                            <option value="BDO">BDO</option>
+                                                                            <option value="BPI">BPI</option>
+                                                                            <option value="CIMB">CIMB</option>
+                                                                            <option value="Palawan">Palawan</option>
+                                                                            <option value="Cebuana">Cebuana</option>
+                                                                            <option value="MLhuiller">MLuiller</option>
+                                                                            <option value="Others">Others</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <select v-model="item.category">
+                                                                            <option value="Reservation">Reservation</option>
+                                                                            <option value="Partial Payment">Partial Payment</option>
+                                                                            <option value="Full Payment">Full Payment</option>
+                                                                            <option value="Hotel">Hotel</option>
+                                                                            <option value="Operation">Operation</option>
+                                                                            <option value="Reinbursement">Reinbursement</option>
+                                                                            <option value="Transportation">Transportation</option>
+                                                                            <option value="Refund">Refund</option>
+                                                                            <option value="Others">Others</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input v-model="item.created" autocomplete="off" type="date" class="form-control" placeholder="Enter Start date">
+                                                                    </td>
+                                                                    <td width="25%" style="text-align: right;">
+                                                                        <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right amount" placeholder="Amount">
+                                                                    </td>
+                                                                    <td class="action-buttons">
+                                                                        <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                        <td>
+                                                            <strong> Sales</strong>
+                                                        </td>
+                                                        <td>
+                                                        </td>
+                                                        <td>
+                                                        </td>
+                                                        <td>
+                                                        </td>
+                                                        <td>
+                                                            Php
+                                                        </td>
+                                                        <td>
+                                                            <strong> {{ packageIncome }} </strong>
+                                                        </td>
+                                                    </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -895,7 +961,7 @@
                                             <p></p>
                                             <ul class="itinerary-list-group">
                                                 <li v-if="itinerary.noteItemList.length > 0">
-                                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
+                                                    <i>Note: <span v-for="notes in itinerary.noteItemList"> {{ notes }}</span></i>
                                                 </li>
                                             </ul>
                                             <p></p>

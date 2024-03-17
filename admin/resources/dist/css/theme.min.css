@@ -212,3 +212,7 @@ body {
 .ps__rail-x {
 	display: none !important;
 }
+
+.header-subtitle {
+	margin: 0;
+}
