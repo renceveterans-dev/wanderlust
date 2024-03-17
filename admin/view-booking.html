@@ -486,7 +486,7 @@
                                                             <tbody id="reports-items-body">
                                                                 <tr v-for="(item, index) in transactionReportList" class="report-item">
                                                                     <td class="w-50p">
-                                                                        <input v-model="item.title" type="text" class="form-control required" min="0" placeholder="Item" >
+                                                                        <input v-model="item.title" type="text" class="form-control required" min="0" placeholder="Item">
                                                                     </td>
                                                                     <td >
                                                                         <select v-model="item.paymentType">
@@ -521,7 +521,7 @@
                                                                         <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right amount" placeholder="Amount">
                                                                     </td>
                                                                     <td class="action-buttons">
-                                                                        <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                                        <button type="button" class="btn btn-transparent btn-link" @click="removeTransactionItem($event, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>

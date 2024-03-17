@@ -1360,6 +1360,10 @@ var app = createApp({
             this.transactionReportList.push(item);
 
         },
+        removeTransactionItem(event, index){
+            this.transactionReportList.splice(index, 1);
+            $(event.target).click();
+        }
     },
 
     watch: {
