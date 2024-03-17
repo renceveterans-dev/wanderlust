@@ -1494,13 +1494,12 @@ function initializeDatePickers() {
 
         });
 
-        /*$('#tourEndDate').on("input", function() { // or use "change" if you need
+        $('#tourEndDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
-            
             this.itineraryEndDate = value;
-            console.log(this.itineraryEndDate);
+            //console.log(this.itineraryEndDate);
             //setTourEndDate(this.itineraryEndtDate);
-        });*/
+        });
 
         $('#duplicateStartDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
@@ -1519,11 +1518,11 @@ function initializeDatePickers() {
 
         });
 
-        /*$('#duplicateEndDate').on("input", function() { // or use "change" if you need
+        $('#duplicateEndDate').on("input", function() { // or use "change" if you need
             let value = $(this).val();
             this.duplicateEndDate = value;
-            setDuplicateEndDate(this.duplicateEndDate);
-        });*/
+            //setDuplicateEndDate(this.duplicateEndDate);
+        });
 
     });
 }
