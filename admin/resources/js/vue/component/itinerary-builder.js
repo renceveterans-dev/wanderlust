@@ -114,7 +114,7 @@ app.component('itinerary-builder', {
                                             <input v-else v-model="guideFee.guideFee" type="text" class="form-control" placeholder="Enter Guide Fee">\
                                         </div>\
                                         <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editGuideFee($event,guideFee, index)" class="ik ik-edit f-16 text-primary"></i></button>\
-                                        <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeHotel(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                                        <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeGuideFee($event, itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
                                 </li>\
                             </ol>\
                         </div>\
@@ -131,7 +131,7 @@ app.component('itinerary-builder', {
                                             <input v-else v-model="driverFee.driverFee" type="text" class="form-control" placeholder="Enter Driver Fee">\
                                         </div>\
                                         <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editDriverFee($event,driverFee, index)" class="ik ik-edit f-16 text-primary"></i></button>\
-                                        <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeHotel(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                                        <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeDriverFee($event, itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
                                 </li>\
                             </ol>\
                         </div>\
@@ -306,15 +306,23 @@ app.component('itinerary-builder', {
                 this.itineraryCount = 0;
             } else {
                 this.itineraryCount = 1;
-                this.itineraryList.forEach((itinerary) => {
+                this.itineraryList.forEach((itinerary, index) => {
                     let itineraryId = this.itineraryCount++;
                     itinerary.id = itineraryId;
                     itinerary.day = "Day " + itineraryId;
+                    itinerary.date = this.setItineraryDate(index);
                 });
             }
            
             this.updateMainItineraryList();
             this.$emit('on-change-itinerary', tempItineraryList);
+        },
+        setItineraryDate(index) {
+            if (getTourStartDate() != "") {
+                return moment(getTourStartDate()).add('days', index).format('MMMM D, YYYY');
+            } else {
+                return "";
+            }
         },
         getTransportationBudget(itinerary){
             return itinerary.transportationBudget;
@@ -447,6 +455,16 @@ app.component('itinerary-builder', {
                 driver.isEdit =false;
                 icon.className = "ik ik-edit f-16 text-primary";
             }
+            this.$emit('on-change-itinerary-list', this.itineraryList);
+        },
+        removeDriverFee(event, itinerary, index){
+            console.log(itinerary.driverFeeList);
+            itinerary.driverFeeList[0].driverFee = 0;
+            this.$emit('on-change-itinerary-list', this.itineraryList);
+        },
+        removeGuideFee(event, itinerary, index){
+            console.log(itinerary.guideFeeList);
+            itinerary.guideFeeList[0].guideFee = 0;
             this.$emit('on-change-itinerary-list', this.itineraryList);
         },
         getGuideFeeBudget(itinerary){

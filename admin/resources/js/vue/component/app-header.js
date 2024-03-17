@@ -14,7 +14,10 @@ app.component('app-header', {
                         </div>\
                         <button type="button" id="navbar-fullscreen" class="nav-link"><i class="ik ik-maximize"></i></button>\
                     </div>\
+                    <div class="top-menu d-flex">\
+                    </div>\
                     <div class="top-menu d-flex align-items-center">\
+                        <h6 class="header-subtitle"></h6>\
                         <div class="dropdown">\
                             <a class="nav-link dropdown-toggle" href="#" id="notiDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ik ik-bell"></i><span class="badge bg-danger">3</span></a>\
                             <div class="dropdown-menu dropdown-menu-right notification-dropdown" aria-labelledby="notiDropdown">\
@@ -84,6 +87,8 @@ app.component('app-header', {
                 </div>\
             </div>\
         </header>\
+        <div>\
+        </div>\
     ',
 
     props: {

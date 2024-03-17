@@ -2,7 +2,7 @@ const { createApp } = Vue
 
 var app = createApp({
     created() {
-      
+
     },
     mounted() {
         this.initiliaze();
@@ -36,7 +36,7 @@ var app = createApp({
 
 
                 let itinerary = response.data.data;
-                console.log(itinerary );
+                console.log(itinerary);
                 this.itineraryTitle = itinerary.title;
                 this.itineraryDescription = itinerary.description;
                 this.itineraryStartDate = itinerary.startDate;
@@ -63,8 +63,8 @@ var app = createApp({
                 this.itineraryCount = this.itineraryList.length;
 
                 this.packageItemList = this.convertStringToJson(itinerary.packageItemList);
-                this.packageRateTotalAmount =  this.packageItemList.packageRateTotalAmount;
-               
+                this.packageRateTotalAmount = this.packageItemList.packageRateTotalAmount;
+
                 setTourStartDate(itinerary.startDate);
                 console.log(itinerary.startDate);
                 setTourEndDate(itinerary.endDate);
@@ -72,14 +72,22 @@ var app = createApp({
                 setPickupTime(itinerary.pickupTime);
                 console.log(itinerary.pickupTime);
                 setDropoffTime(itinerary.dropoffTime);
-                 console.log(itinerary.dropoffTime);
-                 setFlightDepartureDateTime(itinerary.flightDeparture);
-                 setFlightArrivalDateTime(itinerary.flightArrival);
+                console.log(itinerary.dropoffTime);
+                setFlightDepartureDateTime(itinerary.flightDeparture);
+                setFlightArrivalDateTime(itinerary.flightArrival);
                 setupStatementOfAccountBalance(this.packageRateTotalAmount);
 
-                
-                this.generatePackageRate();
+
+                //this.generatePackageRate();
                 //this.generateTourInclusion();
+
+                setTimeout(function () {
+                    window.print();
+                    var ival = setInterval(function() {
+                        window.close();
+                        clearInterval(ival);
+                    }, 200);
+                }, 2000);
 
             }).catch((e) => {
                 console.log(e);
@@ -144,8 +152,8 @@ var app = createApp({
                 console.log(e);
             });
         },
-        getGuestCount(){
-            return parseInt(this.itineraryGuestCount.adult) +  parseInt(this.itineraryGuestCount.child) +  parseInt(this.itineraryGuestCount.infant);
+        getGuestCount() {
+            return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
         },
         getFilteredTransportationServiceList() {
 
@@ -167,14 +175,14 @@ var app = createApp({
             return filteredTransportationServiceList;
 
         },
-        filteredByTourCategory(transportationList){
+        filteredByTourCategory(transportationList) {
             let filteredByTourCategoryList = transportationList.filter(item => {
-                    if (this.itineraryCategoryId == 3) {
-                        return item.tourCategoryId == "1" || item.tourCategoryId == "2";
-                    } else {
-                        return item.tourCategoryId == this.itineraryCategoryId+"";
-                    }
-                });
+                if (this.itineraryCategoryId == 3) {
+                    return item.tourCategoryId == "1" || item.tourCategoryId == "2";
+                } else {
+                    return item.tourCategoryId == this.itineraryCategoryId + "";
+                }
+            });
             return filteredByTourCategoryList;
         },
         convertStringToJson(value) {
@@ -213,34 +221,34 @@ var app = createApp({
 
             this.itineraryList.push(itinerary);
         },
-        isTourTitleEditing(itinerary){
+        isTourTitleEditing(itinerary) {
 
-            return "title"+itinerary.id == this.isEditId  && this.isEdit;
+            return "title" + itinerary.id == this.isEditId && this.isEdit;
 
-           /* if(itinerary.id == this.editTourTitleId &&  itinerary.isEdit){
-                return true;
-            }else{
-                return false;
-            }*/
+            /* if(itinerary.id == this.editTourTitleId &&  itinerary.isEdit){
+                 return true;
+             }else{
+                 return false;
+             }*/
 
         },
-        editTourTitle(event, itinerary, index){
+        editTourTitle(event, itinerary, index) {
             var button = event.target;
             var icon = button;
 
 
             if (!this.isEdit) {
-                this.isEditId = "title"+itinerary.id;
+                this.isEditId = "title" + itinerary.id;
                 itinerary.isEdit = true;
                 this.isEdit = true;
                 icon.className = "ik ik-check f-16 text-success";
             } else {
                 this.isEditId = null;
                 this.isEdit = false;
-                 itinerary.isEdit =false;
+                itinerary.isEdit = false;
                 icon.className = "ik ik-edit f-16 text-primary";
             }
-            
+
         },
         saveGuestCount() {
             if (this.getGuestCount() > 0) {
@@ -251,20 +259,20 @@ var app = createApp({
         onGuestCountChange(event) {
             console.log(event.target.value);
             let itemCount = parseInt(event.target.value);
-            if(event.target.id == "adult"){
-                this.maxAdultCount = MAX_GUEST_COUNT -  this.getGuestCount() +itemCount;
-                this.maxChildCount = MAX_GUEST_COUNT -  this.getGuestCount();
-                this.maxInfantCount = MAX_GUEST_COUNT -  this.getGuestCount();
+            if (event.target.id == "adult") {
+                this.maxAdultCount = MAX_GUEST_COUNT - this.getGuestCount() + itemCount;
+                this.maxChildCount = MAX_GUEST_COUNT - this.getGuestCount();
+                this.maxInfantCount = MAX_GUEST_COUNT - this.getGuestCount();
             }
-            if(event.target.id == "child"){
-                this.maxChildCount = MAX_GUEST_COUNT -  this.getGuestCount() +itemCount;
-                this.maxAdultCount = MAX_GUEST_COUNT -  this.getGuestCount();
-                this.maxInfantCount =  MAX_GUEST_COUNT -  this.getGuestCount();
+            if (event.target.id == "child") {
+                this.maxChildCount = MAX_GUEST_COUNT - this.getGuestCount() + itemCount;
+                this.maxAdultCount = MAX_GUEST_COUNT - this.getGuestCount();
+                this.maxInfantCount = MAX_GUEST_COUNT - this.getGuestCount();
             }
-            if(event.target.id == "infant"){
-                this.maxInfantCount = MAX_GUEST_COUNT -  this.getGuestCount() +itemCount;
-                this.maxAdultCount = MAX_GUEST_COUNT -  this.getGuestCount();
-                this.maxChildCount = MAX_GUEST_COUNT -  this.getGuestCount();
+            if (event.target.id == "infant") {
+                this.maxInfantCount = MAX_GUEST_COUNT - this.getGuestCount() + itemCount;
+                this.maxAdultCount = MAX_GUEST_COUNT - this.getGuestCount();
+                this.maxChildCount = MAX_GUEST_COUNT - this.getGuestCount();
             }
             this.itineraryList.forEach((itinerary) => {
                 itinerary.guestCount = this.getGuestCount();
@@ -591,11 +599,11 @@ var app = createApp({
             return this.transportationServiceList.filter(transpo => {
 
                 if (guestCount <= 3 && transpo.title == tour) {
-                      console.log("car");
+                    console.log("car");
                     return transpo.vehicle_type == "Car";
                 } else
                 if (guestCount > 3 && guestCount < 6 && transpo.title == tour) {
-                      console.log("SUV");
+                    console.log("SUV");
                     return transpo.vehicle_type == "SUV";
                 } else
                 if (guestCount >= 6 && guestCount <= 12 && transpo.title == tour) {
@@ -607,7 +615,7 @@ var app = createApp({
 
         },
         generatePackageRate() {
-            
+
             var guideFeeRate = GUIDE_FEE_RATE;
             var driverFeeRate = DRIVER_ALLOWANCE;
             var agencyFee = AGENCY_FEE;
@@ -646,7 +654,7 @@ var app = createApp({
                 breakdown.others = 0;
 
                 itinerary.transportationList.forEach((transportation) => {
-                   if(this.getGuestCount() <= 12 ){
+                    if (this.getGuestCount() <= 12) {
                         let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, this.getGuestCount());
 
                         let item = {}
@@ -656,9 +664,9 @@ var app = createApp({
                         item.vehicle_type = transportationWiseRate[0].vehicle_type;
                         breakdown.transportationList.push(item);
                         breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
-                        
+
                         itinerary.transportationBudget = breakdown.transportation;
-                    }else{
+                    } else {
                         let item = {}
                         item.title = transportation.title;
                         item.rate = transportation.rate;
@@ -666,7 +674,7 @@ var app = createApp({
                         item.vehicle_type = transportation.vehicle_type;
                         breakdown.transportationList.push(item);
                         breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
-                        
+
                         itinerary.transportationBudget = breakdown.transportation;
                     }
                 });
@@ -716,19 +724,12 @@ var app = createApp({
             });
 
 
-            this.itineraryBreakdown.packageNetRate =  Math.round(this.itineraryBreakdown.total);
+            this.itineraryBreakdown.packageNetRate = Math.round(this.itineraryBreakdown.total);
             this.itineraryBreakdown.packagePerPersonRate = Math.round(this.itineraryBreakdown.packageNetRate / this.getGuestCount());
 
             this.packageNetRate = this.itineraryBreakdown.packageNetRate;
             this.packagePerPersonRate = this.itineraryBreakdown.packagePerPersonRate;
             //this.generateTourInclusion();
-            /*setTimeout(function () {
-                window.print();
-                var ival = setInterval(function() {
-                    window.close();
-                    clearInterval(ival);
-                }, 200);
-            }, 2000);*/
         },
         generateAdvancePackageRate() {
 
@@ -782,7 +783,7 @@ var app = createApp({
                     breakdown.others = 0;
 
                     itinerary.transportationList.forEach((transportation) => {
-                        if(guestCount <= 12 ){
+                        if (guestCount <= 12) {
                             let transportationWiseRate = this.autoTransportationRateDetection(transportation.title, guestCount);
 
                             let item = {}
@@ -792,9 +793,9 @@ var app = createApp({
                             item.vehicle_type = transportationWiseRate[0].vehicle_type;
                             breakdown.transportationList.push(item);
                             breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
-                            
+
                             itinerary.transportationBudget = breakdown.transportation;
-                        }else{
+                        } else {
                             let item = {}
                             item.title = transportation.title;
                             item.rate = transportation.rate;
@@ -802,7 +803,7 @@ var app = createApp({
                             item.vehicle_type = transportation.vehicle_type;
                             breakdown.transportationList.push(item);
                             breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
-                            
+
                             itinerary.transportationBudget = breakdown.transportation;
                         }
                     });
@@ -883,7 +884,7 @@ var app = createApp({
             save.guestCount = this.getGuestCount();
             save.pickUpLocationList = this.pickUpLocationList;
             save.dropOffLocationList = this.dropOffLocationList;
-            save.itineraryAdvanceRateList =  this.itineraryAdvanceRateList;
+            save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
             save.noteItemList = this.noteItemList;
             save.itineraryList = this.itineraryList;
             save.packageNetRate = this.packageNetRate;
@@ -921,7 +922,7 @@ var app = createApp({
             update.startDate = getTourEndDate();
             update.guestCount = this.getGuestCount();
             update.itineraryList = this.itineraryList;
-            update.itineraryAdvanceRateList =  this.itineraryAdvanceRateList;
+            update.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
             update.packageNetRate = this.packageNetRate;
             update.packagePerPersonRate = this.packagePerPersonRate;
 
@@ -1085,9 +1086,9 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
-                        if(activity.attractionId){
+                        if (activity.attractionId) {
                             if (inclusion.attractionId == activity.attractionId) {
-                                if(!temp.includes(inclusion.title)){
+                                if (!temp.includes(inclusion.title)) {
                                     temp.push(inclusion.title);
                                     this.itineraryInclusion.push(inclusion);
                                 }
@@ -1100,28 +1101,28 @@ var app = createApp({
 
 
             this.itineraryList.forEach((itinerary) => {
-                if(itinerary.hotelBudget > 0){
+                if (itinerary.hotelBudget > 0) {
                     this.hotelAccommodationCount++;
                 }
             });
 
-            if(this.hotelAccommodationCount > 0){
+            if (this.hotelAccommodationCount > 0) {
                 let hotelInclusion = {};
                 hotelInclusion.id = '2';
-                hotelInclusion.title = this.hotelAccommodationCount +" Night(s) Hotel Accommodation";
-                hotelInclusion.description = this.hotelAccommodationCount +" Night(s) Hotel Accommodation";
+                hotelInclusion.title = this.hotelAccommodationCount + " Night(s) Hotel Accommodation";
+                hotelInclusion.description = this.hotelAccommodationCount + " Night(s) Hotel Accommodation";
                 hotelInclusion.label = '';
                 hotelInclusion.isGeneral = '0';
                 hotelInclusion.attractionId = '0';
                 hotelInclusion.orderBy = '0;'
 
-                if(!temp.includes(hotelInclusion.title)){
+                if (!temp.includes(hotelInclusion.title)) {
                     temp.push(hotelInclusion.title);
                     this.itineraryInclusion.push(hotelInclusion);
                     console.log(this.itineraryInclusion);
                 }
             }
-            
+
         },
         getDatePickersInitialized() {
             initializeDatePickers();
@@ -1151,15 +1152,15 @@ var app = createApp({
         displayPerPersonRate() {
             return displayAmount(this.packagePerPersonRate);
         },
-        displayBookingReference(number){
+        displayBookingReference(number) {
             number = number.toString();
 
-            while(number.length < 4) {
+            while (number.length < 4) {
                 number = "0" + number;
             }
 
-            let str = (MD5.generate(number)+"").substring(0,7).toUpperCase();
-             return str;
+            let str = (MD5.generate(number) + "").substring(0, 7).toUpperCase();
+            return str;
         },
         copyItineraryToClipboard() {
             copyItineraryToClipboard()
@@ -1168,11 +1169,11 @@ var app = createApp({
 
             console.log("Update booking..");
             this.validateBookingDetails();
-            if(this.isBookingValidated){
+            if (this.isBookingValidated) {
                 let book = {};
 
                 book.id = this.id,
-                book.title = this.itineraryTitle;
+                    book.title = this.itineraryTitle;
                 book.description = this.itineraryTitle;
                 book.label = this.itineraryTitle;
                 book.tourCategoryId = 0;
@@ -1195,7 +1196,7 @@ var app = createApp({
                 book.packageItemList = this.packageItemList;
                 book.packageNetRate = this.packageNetRate;
                 book.packagePerPersonRate = this.packagePerPersonRate;
-                book.itineraryAdvanceRateList =  this.itineraryAdvanceRateList;
+                book.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
                 book.guestCount = this.getGuestCount();
                 book.adult = this.itineraryGuestCount.adult;
                 book.child = this.itineraryGuestCount.child;
@@ -1210,7 +1211,7 @@ var app = createApp({
 
                 console.log(book);
 
-               let data = JSON.stringify(book);
+                let data = JSON.stringify(book);
                 axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_booking.php', {
                     method: 'POST',
                     mode: 'no-cors',
@@ -1223,7 +1224,7 @@ var app = createApp({
 
                 }).catch((e) => {
                     console.log(e);
-                });     
+                });
             }
         },
         validateBookingDetails() {
@@ -1231,7 +1232,7 @@ var app = createApp({
             this.isBookingValidated = valid;
             console.log(valid);
         },
-        addParticular(){
+        addParticular() {
             let item = {};
             item.particular = "";
             item.rate = 1;
@@ -1241,46 +1242,46 @@ var app = createApp({
             this.newPackageItemLoaded = false;
 
         },
-        removeParticular(event, index){
+        removeParticular(event, index) {
 
             this.packageItemList.particulars.splice(index, 1);
-             $(event.target).click();
+            $(event.target).click();
         },
-        enableItineraryEditing(){
-           if(this.itineraryEditingEnable){
+        enableItineraryEditing() {
+            if (this.itineraryEditingEnable) {
                 this.itineraryEditingEnable = false;
-           }else{
+            } else {
                 this.itineraryEditingEnable = true;
-           }
+            }
         },
-        initPackageItem(){
-              initPackageItems();
+        initPackageItem() {
+            initPackageItems();
         },
-        getTotalPackageAmount(){
-           return this.packageRateTotalAmount;
+        getTotalPackageAmount() {
+            return this.packageRateTotalAmount;
         },
-        isPaid(item){
-            if(item.status == "Paid"){
+        isPaid(item) {
+            if (item.status == "Paid") {
                 return "paid-status"
-            }else{
+            } else {
 
             }
         },
-        isItineraryNextLine(activityList, index){
+        isItineraryNextLine(activityList, index) {
             let isNextLine = false;
-            if(index < activityList.length-1){
+            if (index < activityList.length - 1) {
                 let current = activityList[index];
-                let next  = activityList[index+1];
-                if(current.label == "activity" && next.label != "activity"){
-                    isNextLine = true;       
+                let next = activityList[index + 1];
+                if (current.label == "activity" && next.label != "activity") {
+                    isNextLine = true;
                 }
             }
             return isNextLine;
         },
-        printBooking(){
-           window.location.href = "statement-of-account-print.html?id=" + id;
+        printBooking() {
+            window.location.href = "statement-of-account-print.html?id=" + id;
         },
-        getCurrentDate(){
+        getCurrentDate() {
             return getCurrentDate();
         }
     },
@@ -1343,14 +1344,14 @@ var app = createApp({
             ],
             isEdit: false,
             isEditId: null,
-            maxAdultCount : MAX_GUEST_COUNT,
-            maxChildCount : MAX_GUEST_COUNT,
-            maxInfantCount : MAX_GUEST_COUNT,
-            packageItemList : {
-                particulars : [],
+            maxAdultCount: MAX_GUEST_COUNT,
+            maxChildCount: MAX_GUEST_COUNT,
+            maxInfantCount: MAX_GUEST_COUNT,
+            packageItemList: {
+                particulars: [],
                 packageRateTotalAmount: 0
             },
-            termsOfPaymentList : [],
+            termsOfPaymentList: [],
             itineraryEditingEnable: false,
             flightArrival: null,
             flightDeparture: null,
@@ -1361,34 +1362,34 @@ var app = createApp({
             isBookingValidated: false,
             newPackageItemLoaded: false
 
-       }
+        }
     },
     components: {
 
     }
 });
 
-function displayAmount(amount){
+function displayAmount(amount) {
     return amount.toLocaleString("en-US");
 }
 
-function validateBookingDetails(){
+function validateBookingDetails() {
     let isValid = true;
-    $('.required').each(function(index,data) {
+    $('.required').each(function(index, data) {
         var element = $(this);
         var value = element.val();
 
-        element.keydown(function(){
-             if (element.hasClass("is-invalid")) {
-                 element.removeClass("is-invalid");
-             }
+        element.keydown(function() {
+            if (element.hasClass("is-invalid")) {
+                element.removeClass("is-invalid");
+            }
         });
 
-        if(value == null || value == "" || value == "0000-00-00 00:00:00"){
+        if (value == null || value == "" || value == "0000-00-00 00:00:00") {
             element.addClass("is-invalid");
             var scroll = element.offset().top - 180;
-            console.log( scroll);
-            window.scrollTo({ top: scroll, behavior: 'smooth'});
+            console.log(scroll);
+            window.scrollTo({ top: scroll, behavior: 'smooth' });
             isValid = false;
             return false;
         }
@@ -1441,38 +1442,38 @@ function openDuplicateQuotatationDialog() {
 }
 
 
-function setPickupTime(value){
-     $("#pickupTime").html(moment(value, "HH:mm:ss").format('hh:mm A'));
+function setPickupTime(value) {
+    $("#pickupTime").html(moment(value, "HH:mm:ss").format('hh:mm A'));
 }
 
-function setDropoffTime(value){
-     $("#dropoffTime").html(moment(value, "HH:mm:ss").format('hh:mm A'));
+function setDropoffTime(value) {
+    $("#dropoffTime").html(moment(value, "HH:mm:ss").format('hh:mm A'));
 }
 
-function setFlightDepartureDateTime(value){
+function setFlightDepartureDateTime(value) {
     if (!moment(value).isBefore('January 1, 2000')) {
         $("#flightDepartureDateTime").html(moment(value).format('MMMM D, YYYY HH:mm A'));
-    }else{
+    } else {
         $("#flightDepartureDateTime").html("");
     }
-    
+
 }
 
-function setFlightArrivalDateTime(value){
+function setFlightArrivalDateTime(value) {
     if (!moment(value).isBefore('January 1, 2000')) {
         $("#flightArrivalDateTime").html(moment(value).format('MMMM D, YYYY HH:mm A'));
-    }else{
-         $("#flightArrivalDateTime").html("");
+    } else {
+        $("#flightArrivalDateTime").html("");
     }
-    
+
 }
 
 
-function getPickupTime(){
+function getPickupTime() {
     return $("#pickupTime").val();
 }
 
-function getDropoffTime(){
+function getDropoffTime() {
     return $("#dropoffTime").val();
 }
 
@@ -1596,19 +1597,19 @@ function initializeDatePickers() {
         });
 
         window.addEventListener("beforeprint", (event) => {
-          document.title = App.data.itineraryGuestName + ' - Statement of Account(SOA)';
+            document.title = App.data.itineraryGuestName + ' - Statement of Account(SOA)';
         });
 
     });
 }
 
-function initPackageItems(){
+function initPackageItems() {
 
     console.log("package items loading..");
 
-    $("#package-items-body").on("click keyup",function(e){
-        var packageRateAmount = 0; 
-        if(e.type == "keyup"){
+    $("#package-items-body").on("click keyup", function(e) {
+        var packageRateAmount = 0;
+        if (e.type == "keyup") {
 
             var parentRow = e.target.parentElement.parentElement;
             var row = parentRow.id;
@@ -1619,34 +1620,34 @@ function initPackageItems(){
             app._instance.data.packageItemList.particulars[row].subtotal = subtotalAmount;
         }
 
-        $('#package-items-body').children('tr.package-item').each(function () {
+        $('#package-items-body').children('tr.package-item').each(function() {
 
             let subTotalAmount = $(this).find(".subtotal").val();
-            if(!isNaN(subTotalAmount)){
-                packageRateAmount = packageRateAmount +  parseFloat(subTotalAmount);
+            if (!isNaN(subTotalAmount)) {
+                packageRateAmount = packageRateAmount + parseFloat(subTotalAmount);
                 app._instance.data.packageRateTotalAmount = packageRateAmount;
                 app._instance.data.packageItemList.packageRateTotalAmount = packageRateAmount;
             }
-           
+
         });
-        
+
         setupStatementOfAccountBalance();
-         
+
     });
 }
 
 
-function setupStatementOfAccountBalance(){
+function setupStatementOfAccountBalance() {
     var App = app._instance;
     var packageRateAmount = App.data.packageRateTotalAmount;
     let balances = App.data.termsOfPaymentList;
 
     let reservation = balances[0].status == "Pending" ? 1000 : parseFloat(balances[0].amount.replace(/,/g, ''));
-    let partial_payment = balances[1].status == "Pending" && (balances[1].amount == 0 || balances[1].amount == "0") ? (packageRateAmount/2) : parseFloat(balances[1].amount.replace(/,/g, ''));
+    let partial_payment = balances[1].status == "Pending" && (balances[1].amount == 0 || balances[1].amount == "0") ? (packageRateAmount / 2) : parseFloat(balances[1].amount.replace(/,/g, ''));
     let full_payment = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
-    let full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+    let full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
 
-    switch(balances.length){
+    switch (balances.length) {
         case 2:
             App.data.termsOfPaymentList[0].amount = displayAmount(reservation);
             App.data.termsOfPaymentList[1].amount = displayAmount(full_payment_2);
