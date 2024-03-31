@@ -308,7 +308,7 @@
                                     <div class="input-group-prepend">
                                         <div class="input-group-text">Guests</div>
                                     </div>
-                                    <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                    <input id="adult" v-model="packageGuestCount" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
                                 </div>
                             </div>
                         </div>
@@ -622,6 +622,7 @@
                     </div>
                     <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ itineraryData.title }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
+                        <h5 v-if="itineraryCategoryId == tourCategory.BORACAY_TOUR">HOTEL: {{ generateTourHotelName() }} </h5>
                         <!--  <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5> -->
                         <!--  <h5>GUESTS: {{ getNumberOfGuests() }} </h5> -->
                         <p></p>

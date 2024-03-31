@@ -406,54 +406,99 @@
                                             </div>
                                             <div class="tab-pane fade" id="breakdown-tab" role="tabpanel" aria-labelledby="pills-profile-tab">
                                                 <div>
-                                                    <div class="card-header">
-                                                        Main Breakdown
-                                                    </div>
-                                                    <div class="card-body breakdown-list">
-                                                        <ul>
-                                                            <li v-for="breakdown in itineraryBreakdown.breakdownList">
-                                                                <p>{{ breakdown.day + ': '+ breakdown.tour }} </p>
-                                                                <div class="breakdown-transportation">
-                                                                    <p>Transportation: {{ breakdown.transportation }}</p>
-                                                                    <ul class="itinerary-list-group">
-                                                                        <li v-for="(transpo, index) in breakdown.transportationList">
-                                                                            {{ transpo.rate + ' - ' + transpo.vehicle_type }}
-                                                                        </li>
-                                                                    </ul>
-                                                                    <p>Entrances: {{ breakdown.entranceFee }}</p>
-                                                                    <ul class="itinerary-list-group">
-                                                                        <li v-for="activity in breakdown.entranceFeeList">
-                                                                            {{ activity.code + ' - '+ activity.rate }}
-                                                                        </li>
-                                                                    </ul>
-                                                                    <p>Hotel: {{ breakdown.hotel }}</p>
-                                                                    <ul v-if="breakdown.hotelList.length > 0" class="itinerary-list-group">
-                                                                        <li v-for="hotel in breakdown.hotelList">
-                                                                            <!-- <span>{{ hotel.name + ' - '+ hotel.rate }}</span> -->
-                                                                        </li>
-                                                                    </ul>
-                                                                    <p>Parking: {{ breakdown.parking }} </p>
-                                                                    <p v-if="breakdown.tollFee > 0">Toll Fee: {{ breakdown.tollFee }} </p>
-                                                                    <p>Driver Allowance: {{ breakdown.driverFee }} </p>
-                                                                    <p>Tour Guide: {{ breakdown.guideFee }} </p>
-                                                                    <p>Agency Fee: {{ breakdown.agencyFee }} </p>
-                                                                    <p>Subtotal: {{ breakdown.total }} </p>
-                                                                </div>
-                                                                </br>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="sidebar-breakdown-info">
-                                                        <p>Transportation: {{ itineraryBreakdown.transportation }} </p>
-                                                        <p>Parking: {{ itineraryBreakdown.parking }} </p>
-                                                        <p>Entrances: {{ itineraryBreakdown.entranceFee }} </p>
-                                                        <p>Hotel: {{ itineraryBreakdown.hotel }} </p>
-                                                        <p>Tour Guide : {{ itineraryBreakdown.guideFee }} </p>
-                                                        <p>Driver Allowance : {{ itineraryBreakdown.driverFee }} </p>
-                                                        <p>Agency Fee : {{ itineraryBreakdown.agencyFee }} </p>
-                                                        <p>Total : {{ itineraryBreakdown.total }} </p>
-                                                        <p>Package Net : {{ itineraryBreakdown.packageNetRate }} </p>
-                                                        <p>Rate Per Person : {{ itineraryBreakdown.packagePerPersonRate }} </p>
+                                                    <ul class="nav nav-pills custom-pills" id="pills-tab" role="tablist">
+                                                        <li class="nav-item">
+                                                            <a class="nav-link active" id="pills-breakdown-tab" data-toggle="pill" href="#mainBreakdown-tab" role="tab" aria-controls="pills-timeline" aria-selected="true">Main Breakdown</a>
+                                                        </li>
+                                                        <li class="nav-item">
+                                                            <a class="nav-link" id="pills-breakdown-tab" data-toggle="pill" href="#cebuBreakdown-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Cebu </a>
+                                                        </li>
+                                                    </ul>
+                                                    <div class="tab-content" id="pills-tabContent">
+                                                        <div class="tab-pane fade show active" id="mainBreakdown-tab" role="tabpanel" aria-labelledby="pills-timeline-tab">
+                                                            <div class="card-header">
+                                                                <label>Main Breakdown</label>
+                                                            </div>
+                                                            <div class="card-body breakdown-list">
+                                                                <ul>
+                                                                    <li v-for="breakdown in itineraryBreakdown.breakdownList">
+                                                                        <p>{{ breakdown.day + ': '+ breakdown.tour }} </p>
+                                                                        <div class="breakdown-transportation">
+                                                                            <p>Transportation: {{ breakdown.transportation }}</p>
+                                                                            <ul class="itinerary-list-group">
+                                                                                <li v-for="(transpo, index) in breakdown.transportationList">
+                                                                                    {{ transpo.rate + ' - ' + transpo.vehicle_type }}
+                                                                                </li>
+                                                                            </ul>
+                                                                            <p>Entrances: {{ breakdown.entranceFee }}</p>
+                                                                            <ul class="itinerary-list-group">
+                                                                                <li v-for="activity in breakdown.entranceFeeList">
+                                                                                    {{ activity.code + ' - '+ activity.rate }}
+                                                                                </li>
+                                                                            </ul>
+                                                                            <p>Hotel: {{ breakdown.hotel }}</p>
+                                                                            <ul v-if="breakdown.hotelList.length > 0" class="itinerary-list-group">
+                                                                                <li v-for="hotel in breakdown.hotelList">
+                                                                                    <!-- <span>{{ hotel.name + ' - '+ hotel.rate }}</span> -->
+                                                                                </li>
+                                                                            </ul>
+                                                                            <p>Parking: {{ breakdown.parking }} </p>
+                                                                            <p v-if="breakdown.tollFee > 0">Toll Fee: {{ breakdown.tollFee }} </p>
+                                                                            <p>Driver Allowance: {{ breakdown.driverFee }} </p>
+                                                                            <p>Tour Guide: {{ breakdown.guideFee }} </p>
+                                                                            <p>Agency Fee: {{ breakdown.agencyFee }} </p>
+                                                                            <p>Subtotal: {{ breakdown.total }} </p>
+                                                                        </div>
+                                                                        </br>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                            <div class="sidebar-breakdown-info">
+                                                                <p>Transportation: {{ itineraryBreakdown.transportation }} </p>
+                                                                <p>Parking: {{ itineraryBreakdown.parking }} </p>
+                                                                <p>Entrances: {{ itineraryBreakdown.entranceFee }} </p>
+                                                                <p>Hotel: {{ itineraryBreakdown.hotel }} </p>
+                                                                <p>Tour Guide : {{ itineraryBreakdown.guideFee }} </p>
+                                                                <p>Driver Allowance : {{ itineraryBreakdown.driverFee }} </p>
+                                                                <p>Agency Fee : {{ itineraryBreakdown.agencyFee }} </p>
+                                                                <p>Total : {{ itineraryBreakdown.total }} </p>
+                                                                <p>Package Net : {{ itineraryBreakdown.packageNetRate }} </p>
+                                                                <p>Rate Per Person : {{ itineraryBreakdown.packagePerPersonRate }} </p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane fade show active" id="cebuBreakdown-tab" role="tabpanel" aria-labelledby="pills-timeline-tab">
+                                                            <div class="card-header">
+                                                                <label>Cebu</label>
+                                                            </div>
+                                                            <div class="card-body breakdown-list">
+                                                                <div>Transportation</div>
+                                                                <ul>
+                                                                    <li v-for="item in customBreakdown[0].transportation.transportationList">
+                                                                        {{ item.title }}
+                                                                    </li>
+                                                                </ul>
+                                                                <p>Transportation: {{ customBreakdown[0].transportation.subtotal }}</p>
+                                                                <p></p>
+                                                                <p></p>
+                                                                <div>Entrances</div>
+                                                                <ul>
+                                                                    <li v-for="breakdown in customBreakdown[0].entrance.entrancesList">
+                                                                        {{ breakdown.day }}
+                                                                        <ul>
+                                                                            <li v-for="item in breakdown.entranceFeeList">
+                                                                                {{ item.title }}
+                                                                            </li>
+                                                                        </ul>
+                                                                        <div>Entrances: {{ breakdown.entranceFee }} </div>
+                                                                        <div>Parking: {{ breakdown.parking }} </div>
+                                                                        <div>Subotal: {{ breakdown.subtotal }} </div>
+                                                                    </li>
+                                                                </ul>
+                                                                <div>Final Expense: {{ customBreakdown[0].finalExpense }} </div>
+                                                            </div>
+                                                            <div class="sidebar-breakdown-info">
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -486,9 +531,9 @@
                                                             <tbody id="reports-items-body">
                                                                 <tr v-for="(item, index) in transactionReportList" class="report-item">
                                                                     <td class="w-50p">
-                                                                        <input v-model="item.title" type="text" class="form-control required" min="0" placeholder="Item" >
+                                                                        <input v-model="item.title" type="text" class="form-control required" min="0" placeholder="Item">
                                                                     </td>
-                                                                    <td >
+                                                                    <td>
                                                                         <select v-model="item.paymentType">
                                                                             <option value="Gcash">Gcash</option>
                                                                             <option value="Maya">Maya</option>
@@ -521,26 +566,26 @@
                                                                         <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right amount" placeholder="Amount">
                                                                     </td>
                                                                     <td class="action-buttons">
-                                                                        <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                                        <button type="button" class="btn btn-transparent btn-link" @click="removeTransactionItem($event, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                        <td>
-                                                            <strong> Sales</strong>
-                                                        </td>
-                                                        <td>
-                                                        </td>
-                                                        <td>
-                                                        </td>
-                                                        <td>
-                                                        </td>
-                                                        <td>
-                                                            Php
-                                                        </td>
-                                                        <td>
-                                                            <strong> {{ packageIncome }} </strong>
-                                                        </td>
-                                                    </tr>
+                                                                    <td>
+                                                                        <strong> Sales</strong>
+                                                                    </td>
+                                                                    <td>
+                                                                    </td>
+                                                                    <td>
+                                                                    </td>
+                                                                    <td>
+                                                                    </td>
+                                                                    <td>
+                                                                        Php
+                                                                    </td>
+                                                                    <td>
+                                                                        <strong> {{ packageIncome }} </strong>
+                                                                    </td>
+                                                                </tr>
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -937,68 +982,69 @@
                     </div>
                     <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
-                        <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} <h5>
-                                <h5>GUESTS: {{ getNumberOfGuests() }} <h5>
-                                        <br>
-                                        <h5>ITINERARY</h5>
-                                        <div v-for="itinerary in itineraryList">
-                                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="pickup in itinerary.pickUpLocationList">
-                                                    <span>{{ pickup.title }}</span>
-                                                </li>
-                                            </ul>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="(activity,index) in itinerary.activityList">
-                                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
-                                                </li>
-                                            </ul>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="dropoff in itinerary.dropOffLocationList">
-                                                    <span>{{ dropoff.title }}</span>
-                                                </li>
-                                            </ul>
-                                            <p></p>
-                                            <ul class="itinerary-list-group">
-                                                <li v-if="itinerary.noteItemList.length > 0">
-                                                    <i>Note: <span v-for="notes in itinerary.noteItemList"> {{ notes }}</span></i>
-                                                </li>
-                                            </ul>
-                                            <p></p>
-                                            <ul class="itinerary-list-group">
-                                                <li v-if="itinerary.hotelList.length > 0">
-                                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <p>** END OF TOUR</p>
-                                        <br>
-                                        <h5>INCLUSION</h5>
-                                        <div>
-                                            <ul class="itinerary-list-group">
-                                                <li v-for="inclusion in itineraryInclusion">
-                                                    <span>✅ {{ inclusion.title }}</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <p></p>
-                                        <h5>EXCLUSION</h5>
-                                        <div>
-                                            <ul class="itinerary-list-group">
-                                                <li>
-                                                    <span>🚫 Optional Tours</span>
-                                                </li>
-                                                <li>
-                                                    <span>🚫 Airfare</span>
-                                                </li>
-                                                <li>
-                                                    <span>🚫 Meals</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h5>RATES</h5>
-                                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
-                                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                        <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5>
+                        <h5>GUESTS: {{ getNumberOfGuests() }} </h5>
+                        <h5 v-if="itineraryCategoryId == tourCategory.BORACAY_TOUR">HOTEL: {{ generateTourHotelName() }} </h5>
+                        <br>
+                        <h5>ITINERARY</h5>
+                        <div v-for="itinerary in itineraryList">
+                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
+                            <ul class="itinerary-list-group">
+                                <li v-for="pickup in itinerary.pickUpLocationList">
+                                    <span>{{ pickup.title }}</span>
+                                </li>
+                            </ul>
+                            <ul class="itinerary-list-group">
+                                <li v-for="(activity,index) in itinerary.activityList">
+                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                </li>
+                            </ul>
+                            <ul class="itinerary-list-group">
+                                <li v-for="dropoff in itinerary.dropOffLocationList">
+                                    <span>{{ dropoff.title }}</span>
+                                </li>
+                            </ul>
+                            <p></p>
+                            <ul class="itinerary-list-group">
+                                <li v-if="itinerary.noteItemList.length > 0">
+                                    <i>Note: <span v-for="notes in itinerary.noteItemList"> {{ notes }}</span></i>
+                                </li>
+                            </ul>
+                            <p></p>
+                            <ul class="itinerary-list-group">
+                                <li v-if="itinerary.hotelList.length > 0">
+                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p>** END OF TOUR</p>
+                        <br>
+                        <h5>INCLUSION</h5>
+                        <div>
+                            <ul class="itinerary-list-group">
+                                <li v-for="inclusion in itineraryInclusion">
+                                    <span>✅ {{ inclusion.title }}</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p></p>
+                        <h5>EXCLUSION</h5>
+                        <div>
+                            <ul class="itinerary-list-group">
+                                <li>
+                                    <span>🚫 Optional Tours</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Airfare</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Meals</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <h5>RATES</h5>
+                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" @click="closeViewItineraryDialog()">Close</button>

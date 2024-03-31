@@ -149,6 +149,20 @@
                                         @on-select-itinerary="onSelectItinerary">
                                     </itinerary-builder>
                                     <div class="card-footer">
+                                        <h5>Airfare Rate/Price</h5>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Arrival Flight</div>
+                                            </div>
+                                            <input v-model="flightArrivalRate" type="number" class="form-control" placeholder="Enter the flight arrival rates or price">
+                                        </div>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Departure Flight</div>
+                                            </div>
+                                            <input v-model="flightDepartureRate" type="number" class="form-control" placeholder="Enter the flight departire rates or price">
+                                        </div>
+                                        <br>
                                         <h5>Rates</h5>
                                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
                                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
@@ -607,6 +621,8 @@
                             
                         <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} <h5>
                         <h5>GUESTS: {{ getNumberOfGuests() }} <h5>
+                        <h5 v-if="itineraryCategoryId == tourCategory.BORACAY_TOUR">HOTEL: {{ generateTourHotelName() }} </h5>
+
                         <p></p>
                         <h5>ITINERARY</h5>
                         <div v-for="itinerary in itineraryList">
@@ -664,7 +680,8 @@
                                 </li>
                             </ul>
                         </div>
-                         <p></p>
+                        <p></p>
+                        <h5>AIRFARE</h5>
                         <h5>RATES</h5>
                         <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>

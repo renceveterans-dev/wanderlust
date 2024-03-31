@@ -427,6 +427,8 @@
                     </div>
                     <div id="itinerary-summary" class="modal-body">
                         <h5>TOUR: {{ getSelectedPackageTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>
+                        <h5 v-if="selectedItinerary.tourCategoryId == tourCategory.BORACAY_TOUR">HOTEL: {{  getSelectedPackageHotel() }} <h5>
+                       
                         <p></p>
                         <h5>ITINERARY</h5>
                         <div v-for="itinerary in selectedItineraryList">
