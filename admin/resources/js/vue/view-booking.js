@@ -321,17 +321,33 @@ var app = createApp({
             let tourName = tour.title;
 
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Car";
-                } else
-                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "SUV";
-                } else
-                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
-                } else 
-                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
+                if(transpo.title.includes("Boat")){
+                    //console.log("HAS BOAT");
+                    if (guestCount <= 4 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount >= 5 && guestCount <= 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 7 && guestCount <= 10 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount >= 11 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
+                }else{
+                    if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
                 }
             });
         },
@@ -380,30 +396,49 @@ var app = createApp({
 
 
                 itinerary.transportationList.forEach((transportation) => {
+                    try{
+                        if (this.getGuestCount() <= 12) {
+                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
 
-                    if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
+                            let item = {}
+                            item.title = transportationWiseRate[0].title;
+                            item.rate = transportationWiseRate[0].rate;
+                            item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
+                            item.vehicle_type = transportationWiseRate[0].vehicle_type;
+                            item.categoryId = transportationWiseRate[0].tourCategoryId;
+                            item.label = transportationWiseRate[0].label;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
 
-                        let item = {}
-                        item.title = transportationWiseRate[0].title;
-                        item.rate = transportationWiseRate[0].rate;
-                        item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                        item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                        breakdown.transportationList.push(item);
-                        breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+                            itinerary.transportationBudget = breakdown.transportation;
+                        } else {
+                            let item = {}
+                            item.title = transportation.title;
+                            item.rate = transportation.rate;
+                            item.rate_per_hour = transportation.rate_per_hour;
+                            item.vehicle_type = transportation.vehicle_type;
+                            item.categoryId = transportation.tourCategoryId;
+                            item.label = transportation.label;
+                            breakdown.transportationList.push(item);
+                            breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
 
-                        itinerary.transportationBudget = breakdown.transportation;
-                    } else {
-                        let item = {}
+                            itinerary.transportationBudget = breakdown.transportation;
+                        }
+                    }catch(e){
+                        console.log(e);
+                         let item = {}
                         item.title = transportation.title;
                         item.rate = transportation.rate;
                         item.rate_per_hour = transportation.rate_per_hour;
                         item.vehicle_type = transportation.vehicle_type;
+                        item.categoryId = transportation.tourCategoryId;
+                        item.label = transportation.label;
                         breakdown.transportationList.push(item);
                         breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
 
                         itinerary.transportationBudget = breakdown.transportation;
                     }
+
 
                 });
 
@@ -416,6 +451,7 @@ var app = createApp({
                         item.parking = activity.parkingFee;
                         item.others = activity.environmentalFee;
                         item.code = activity.code;
+                        item.categoryId = activity.tourCategoryId;
                         breakdown.entranceFeeList.push(item);
 
                         if (activity.title == "10,000 Roses Cafe and Restaurant") {
@@ -481,6 +517,8 @@ var app = createApp({
             console.log("breakdown Generated");
             console.log(this.itineraryBreakdown);
 
+            this.generateCebuBreakdown();
+
         },
         generateAdvancePackageRate() {
 
@@ -537,32 +575,52 @@ var app = createApp({
                     itinerary.date = this.setItineraryDate(index);
 
                     itinerary.transportationList.forEach((transportation) => {
-                        if (guestCount <= 12) {
-                            let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
+                        try{
+                            if (guestCount <= 12) {
+                                let transportationWiseRate = this.autoTransportationRateDetection(transportation, guestCount);
 
-                            let item = {}
-                            item.title = transportationWiseRate[0].title;
-                            item.rate = transportationWiseRate[0].rate;
-                            item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                            item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                            breakdown.transportationList.push(item);
-                            breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
+                                let item = {}
+                                item.title = transportationWiseRate[0].title;
+                                item.rate = transportationWiseRate[0].rate;
+                                item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
+                                item.vehicle_type = transportationWiseRate[0].vehicle_type;
+                                item.categoryId = transportationWiseRate[0].tourCategoryId;
+                                item.label = transportationWiseRate[0].label;
+                                breakdown.transportationList.push(item);
+                                breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
 
-                            itinerary.transportationBudget = breakdown.transportation;
+                                itinerary.transportationBudget = breakdown.transportation;
 
-                            console.log(itinerary.transportationBudget +"|"+item.vehicle_type );
-                        } else {
+                                console.log(itinerary.transportationBudget +"|"+item.vehicle_type );
+                            } else {
+                                let item = {}
+                                item.title = transportation.title;
+                                item.rate = transportation.rate;
+                                item.rate_per_hour = transportation.rate_per_hour;
+                                item.vehicle_type = transportation.vehicle_type;
+                                item.categoryId = transportation.tourCategoryId;
+                                item.label = transportation.label;
+                                breakdown.transportationList.push(item);
+                                breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
+
+                                itinerary.transportationBudget = breakdown.transportation;
+                                console.log(itinerary.transportationBudget +"|"+item.vehicle_type );
+                            }
+                        }catch(e){
+                            console.log(e);
                             let item = {}
                             item.title = transportation.title;
                             item.rate = transportation.rate;
                             item.rate_per_hour = transportation.rate_per_hour;
                             item.vehicle_type = transportation.vehicle_type;
+                            item.categoryId = transportation.tourCategoryId;
+                            item.label = transportation.label;
                             breakdown.transportationList.push(item);
                             breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
 
                             itinerary.transportationBudget = breakdown.transportation;
-                            console.log(itinerary.transportationBudget +"|"+item.vehicle_type );
                         }
+                        
                     });
 
                     console.log(itinerary.transportationBudget)
@@ -577,6 +635,7 @@ var app = createApp({
                             item.parking = activity.parkingFee;
                             item.others = activity.environmentalFee;
                             item.code = activity.code;
+                            item.categoryId = activity.tourCategoryId;
                             breakdown.entranceFeeList.push(item);
 
                             if (activity.title == "10,000 Roses Cafe and Restaurant") {
@@ -755,6 +814,15 @@ var app = createApp({
             }
             return tourTitle;
         },
+        generateTourHotelName() {
+            let hotelName = "";
+            this.itineraryList.forEach((itinerary) =>{
+                if(itinerary.hotelClass.hotelListStr != null && itinerary.hotelClass.hotelListStr != ""){
+                    hotelName = itinerary.hotelClass.hotelListStr;
+                }
+            });
+            return hotelName;
+        },
         diplayHotel(itinerary, hotel, index) {
             if (index != (itinerary.hotelList.length - 1)) {
                 return hotel.title + ", ";
@@ -829,7 +897,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
-                        console.log("1. "+activity.title + "|"+activity.attractionId)
+                       // console.log("1. "+activity.title + "|"+activity.attractionId)
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
@@ -1290,60 +1358,75 @@ var app = createApp({
             console.log("itinerary Updated.");
         },
         generateCebuBreakdown(){
+            let CEBU_ID = 1;
             let _guestCount = this.getGuestCount();
+            let breakdownList = this.itineraryBreakdown.breakdownList;
             this.customBreakdown = [];
+
 
             let cebuBreakdown = {};
             cebuBreakdown.title = "Cebu Partner"
             cebuBreakdown.transportation = {};
-            cebuBreakdown.transportation.transportationDetailList = [];
-            cebuBreakdown.transportation.driverAllowance = 500;
+            cebuBreakdown.transportation.transportationList = [];
             cebuBreakdown.transportation.subtotal = 0;
-            cebuBreakdown.finalExpense = 0;
 
-            cebuBreakdown.entrance = [];
-            cebuBreakdown.entrance.entranceDetailList = [];
+            cebuBreakdown.entrance = {};
+            cebuBreakdown.entrance.entrancesList = [];
             cebuBreakdown.entrance.subtotal = 0;
 
-            this.itineraryBreakdown.breakdownList.forEach((breakdown,  index) => {
-                if(breakdown.transportationList.length > 0){
-                    let temp = {};
-                    temp.transportationList = [];
-                    temp.transportation = 0;
-                    breakdown.transportationList.forEach((transportation) => {
-                        let transTemp = transportation;
-                        transTemp.description = transportation.title + ': '+ transportation.rate;
-                        temp.transportationList.push(transTemp);
-                        temp.transportation =+ parseFloat(transportation.rate);
-                    });
-                    temp.title = breakdown.day + " | "+breakdown.tour;
-                    cebuBreakdown.transportation.transportationDetailList.push(temp);
-                    cebuBreakdown.transportation.subtotal += parseFloat(temp.transportation);
+            cebuBreakdown.finalExpense = 0;
+
+            breakdownList.forEach((breakdown,  index) => {
+                console.log(breakdown);
+                let count = index +1;
+                let breakdownItem = {};
+                let _entranceFeeList = breakdown.entranceFeeList;
+                let _transportationList = breakdown.transportationList;
+
+                breakdownItem.day = "Day "+(count)+" | "+breakdown.tour;
+                breakdownItem.entranceFeeList = [];
+                breakdownItem.entranceFee = 0;
+                breakdownItem.parking = 0;
+                breakdownItem.subtotal = 0;
+
+                _entranceFeeList.forEach((activity) => {
+                    if(activity.categoryId == CEBU_ID){
+                        let activityItem = {};
+                        activityItem.title = activity.code +": Php"+activity.rate+" x"+_guestCount;
+                        if(activity.rate != "0" || activity.rate != 0){
+                            breakdownItem.entranceFeeList.push(activityItem);
+                        }
+                        breakdownItem.entranceFee += parseFloat(activity.rate)*_guestCount;
+                        breakdownItem.parking += parseFloat(activity.parking);
+                    }
+                });
+
+                breakdownItem.subtotal = breakdownItem.entranceFee + breakdownItem.parking ;
+                cebuBreakdown.entrance.subtotal += breakdownItem.subtotal;
+
+                
+                _transportationList.forEach((trans) => {
+                    if(trans.categoryId == CEBU_ID){
+                        let transItem = {};
+                        transItem.title = breakdownItem.day +": "+ trans.rate;
+                        cebuBreakdown.transportation.transportationList.push(transItem);
+
+                        cebuBreakdown.transportation.subtotal += parseFloat(trans.rate);
+                    }
+                });
+
+                if(breakdownItem.subtotal != 0){
+                    cebuBreakdown.entrance.entrancesList.push(breakdownItem);
                 }
-                if(index == (this.itineraryBreakdown.breakdownList.length-1)){
-                     cebuBreakdown.transportation.subtotal += cebuBreakdown.transportation.driverAllowance;
-                }
+
             });
 
-            this.itineraryBreakdown.breakdownList.forEach((breakdown) => {
-                let temp = {};
-                temp.entranceFeeList = [];
-                temp.entranceFee = 0;
-                temp.parkingFee = 0;
-                breakdown.entranceFeeList.forEach((activity) => {
-                    let activityTemp = activity;
-                    activityTemp.description = activity.code + ' '+ _guestCount+'x'
-                    temp.entranceFeeList.push(activityTemp)
-                    temp.entranceFee += parseFloat(activity.rate) * _guestCount;
-                    temp.parkingFee += parseFloat(activity.parking);
-                });
-                temp.title = breakdown.day + " | "+breakdown.tour;
-                temp.guideFee = breakdown.guideFee;
-                temp.subTotal = parseFloat(temp.parkingFee) + parseFloat(temp.entranceFee) + parseFloat(temp.guideFee);
-                cebuBreakdown.entrance.entranceDetailList.push(temp);
-                cebuBreakdown.entrance.subtotal += parseFloat(temp.subTotal)
-            });
+            cebuBreakdown.finalExpense = cebuBreakdown.transportation.subtotal + cebuBreakdown.entrance.subtotal;
+
             this.customBreakdown.push(cebuBreakdown);
+
+            return this.customBreakdown[0];
+
         },
         addTransactionItem(){
             let item = {};
@@ -1476,8 +1559,22 @@ var app = createApp({
             hotelAccommodationCount: 0,
             transportationBreakdown: [],
             entranceFeesBreakdown: [],
-            customBreakdown: [],
-            transactionReportList: []
+            customBreakdown: [
+                {
+                    title: "Cebu Partner",
+                    entrance : {
+                        entrancesList: [],
+                        subtotal:0,
+                    },
+                    transportation: {
+                        transportationList: [],
+                        subtotal:0,
+                    },
+                    finalExpense: 0
+                }
+            ],
+            transactionReportList: [],
+            tourCategory: TOUR_CATEGORY
         }
     },
     components: {
@@ -1863,10 +1960,18 @@ function setupStatementOfAccountBalance(){
         case 2:
             App.data.termsOfPaymentList[0].amount = displayAmount(reservation);
             App.data.termsOfPaymentList[1].amount = displayAmount(full_payment_2);
+            break;
         case 3:
             App.data.termsOfPaymentList[0].amount = displayAmount(reservation);
             App.data.termsOfPaymentList[1].amount = displayAmount(partial_payment);
             App.data.termsOfPaymentList[2].amount = displayAmount(full_payment);
+            break;
+        case 4:
+            App.data.termsOfPaymentList[0].amount = displayAmount(balances[0].amount);
+            App.data.termsOfPaymentList[1].amount = displayAmount(balances[1].amount);
+            App.data.termsOfPaymentList[2].amount = displayAmount(balances[2].amount);
+            App.data.termsOfPaymentList[3].amount = displayAmount(balances[3].amount);
+            break;
 
     }
 }

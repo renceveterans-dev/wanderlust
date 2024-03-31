@@ -214,14 +214,14 @@ const itineraryModule = (() => {
 
                 App.data.packageItemList = App.ctx.convertStringToJson(itinerary.packageItemList);
                 App.data.packageRateTotalAmount = App.ctx.packageItemList.packageRateTotalAmount;
-                setupStatementOfAccountBalance(App.data.packageRateTotalAmount);
+                
 
                 App.data.packageIncome = App.ctx.convertStringToJson(itinerary.packageIncome);
                 App.data.transactionReportList = App.ctx.convertStringToJson(itinerary.reports);
                 console.log(itinerary);
                 console.log(itinerary);
 
-
+                setupStatementOfAccountBalance(App.data.packageRateTotalAmount);
 
                 
             }).catch((e) => {

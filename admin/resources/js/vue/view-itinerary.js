@@ -321,17 +321,34 @@ var app = createApp({
             let tourName = tour.title;
 
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Car";
-                } else
-                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "SUV";
-                } else
-                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
-                } else 
-                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
+                
+                if(transpo.title.includes("Boat")){
+                    //console.log("HAS BOAT");
+                    if (guestCount <= 4 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount >= 5 && guestCount <= 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 7 && guestCount <= 10 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount >= 11 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
+                }else{
+                    if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
                 }
 
             });
@@ -772,6 +789,15 @@ var app = createApp({
                 tourTitle = tourLength + "D" + " " + this.getTourCategoryById(this.itineraryCategoryId);
             }
             return tourTitle;
+        },
+        generateTourHotelName() {
+            let hotelName = "";
+            this.itineraryList.forEach((itinerary) =>{
+                if(itinerary.hotelClass.hotelListStr != null && itinerary.hotelClass.hotelListStr != ""){
+                    hotelName = itinerary.hotelClass.hotelListStr;
+                }
+            });
+            return hotelName;
         },
         diplayHotel(itinerary, hotel, index) {
             if (index != (itinerary.hotelList.length - 1)) {
@@ -1282,7 +1308,8 @@ var app = createApp({
             itineraryEditingEnable: true,
             hotelAccommodationCount: 0,
             selectedItineraryId: null,
-            newSelectedItineraryId: null
+            newSelectedItineraryId: null,
+            tourCategory: TOUR_CATEGORY
 
         }
     },
