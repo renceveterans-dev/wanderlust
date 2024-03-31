@@ -24,7 +24,7 @@ var app = createApp({
             itineraryModule.getTourCategoryList();
             itineraryModule.getTourTypeList();
 
-             this.getPackageDetails();
+            this.getPackageDetails();
             initializeDatePickers();
             initPackageRate();
         },
@@ -58,14 +58,13 @@ var app = createApp({
                 this.itineraryCategoryId = itinerary.tourCategoryId;
                 this.published = itinerary.published;
 
-                console.log(this.itineraryCategoryId);
-
             }).catch((e) => {
                 console.log(e);
             });
         },
         getGuestCount() {
-            return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
+            //return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
+            return this.packageGuestCount;
         },
         getDuplicateGuestCount() {
             return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
@@ -213,6 +212,8 @@ var app = createApp({
             this.selectedHotelClass = hotelClass;
             this.selectedHotelBudget = parseFloat(hotelClass.rate);
             this.itineraryHotelBudget = this.getGuestCount() * this.selectedHotelBudget;
+            console.log("Guests Count: "+this.getGuestCount());
+            console.log("hotelBugdet:"+this.selectedHotelBudget);
 
         },
         confirmActivity() {
@@ -360,19 +361,34 @@ var app = createApp({
             let tourName = tour.title;
 
             return this.transportationServiceList.filter(transpo => {
-                if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Car";
-                } else
-                if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "SUV";
-                } else
-                if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
-                } else 
-                if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
-                    return transpo.vehicle_type == "Van";
+                if(transpo.title.includes("Boat")){
+                    //console.log("HAS BOAT");
+                    if (guestCount <= 4 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount >= 5 && guestCount <= 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 7 && guestCount <= 10 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount >= 11 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
+                }else{
+                    if (guestCount <= 3 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Car";
+                    } else
+                    if (guestCount > 3 && guestCount < 6 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "SUV";
+                    } else
+                    if (guestCount >= 6 && guestCount <= 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    } else 
+                    if (guestCount > 12 && (transpo.id == tourId || transpo.title == tourName)) {
+                        return transpo.vehicle_type == "Van";
+                    }
                 }
-
             });
         },
         generatePackageRate() {
@@ -457,30 +473,6 @@ var app = createApp({
                         itinerary.transportationBudget = breakdown.transportation;
                     }
 
-/*                    if (this.getGuestCount() <= 12) {
-                        let transportationWiseRate = this.autoTransportationRateDetection(transportation, this.getGuestCount());
-
-                        let item = {}
-                        item.title = transportationWiseRate[0].title;
-                        item.rate = transportationWiseRate[0].rate;
-                        item.rate_per_hour = transportationWiseRate[0].rate_per_hour;
-                        item.vehicle_type = transportationWiseRate[0].vehicle_type;
-                        breakdown.transportationList.push(item);
-                        breakdown.transportation = breakdown.transportation + parseFloat(transportationWiseRate[0].rate);
-
-                        itinerary.transportationBudget = breakdown.transportation;
-                    } else {
-                        let item = {}
-                        item.title = transportation.title;
-                        item.rate = transportation.rate;
-                        item.rate_per_hour = transportation.rate_per_hour;
-                        item.vehicle_type = transportation.vehicle_type;
-                        breakdown.transportationList.push(item);
-                        breakdown.transportation = breakdown.transportation + parseFloat(transportation.rate);
-
-                        itinerary.transportationBudget = breakdown.transportation;
-                    }*/
-
                 });
 
                 itinerary.activityList.forEach((activity) => {
@@ -521,7 +513,7 @@ var app = createApp({
                 });
 
 
-                breakdown.hotel += parseFloat(itinerary.hotelBudget);
+                breakdown.hotel += parseFloat(itinerary.hotelRate*this.getGuestCount());
                 breakdown.agencyFee = breakdown.agencyFee + agencyFee;
                 breakdown.total = breakdown.hotel + breakdown.transportation + breakdown.entranceFee + breakdown.tollFee + breakdown.parking + breakdown.guideFee + breakdown.driverFee + breakdown.agencyFee + breakdown.others;
                 breakdown.tour = itinerary.tour;
@@ -729,7 +721,7 @@ var app = createApp({
                 advanceRate.breakdown = itineraryAdvance.breakdownList;
 
                 this.itineraryAdvanceRateList.push(advanceRate);
-                console.log(advanceRate);
+                //console.log(advanceRate);
             }
 
             closeAdvanceGenrateRatesDialog();
@@ -939,6 +931,15 @@ var app = createApp({
             }
             return tourTitle;
         },
+        generateTourHotelName() {
+            let hotelName = "";
+            this.itineraryList.forEach((itinerary) =>{
+                if(itinerary.hotelClass.hotelListStr != null && itinerary.hotelClass.hotelListStr != ""){
+                    hotelName = itinerary.hotelClass.hotelListStr;
+                }
+            });
+            return hotelName;
+        },
         diplayHotel(itinerary, hotel, index) {
             if (index != (itinerary.hotelList.length - 1)) {
                 return hotel.title + ", ";
@@ -1011,7 +1012,7 @@ var app = createApp({
 
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
-                        console.log("activity: "+activity.title+"|"+activity.attractionId);
+                        //console.log("activity: "+activity.title+"|"+activity.attractionId);
                         if(activity.attractionId){
                             if (inclusion.attractionId == activity.attractionId) {
                                 if(!temp.includes(inclusion.title)){
@@ -1045,7 +1046,7 @@ var app = createApp({
                 if(!temp.includes(hotelInclusion.title)){
                     temp.push(hotelInclusion.title);
                     this.itineraryInclusion.push(hotelInclusion);
-                    console.log(this.itineraryInclusion);
+                    //console.log(this.itineraryInclusion);
                 }
             }
             
@@ -1163,7 +1164,8 @@ var app = createApp({
             itineraryGuestCount: {
                 adult: 2,
                 child: 0,
-                infant: 0
+                infant: 0,
+                total: 0
             },
             itineraryGuestCountMin: 2,
             itineraryGuestCountMax: 12,
@@ -1216,6 +1218,7 @@ var app = createApp({
             },
             isEdit: false,
             isEditId: null,
+            packageGuestCount: 2,
             maxAdultCount: MAX_GUEST_COUNT,
             maxChildCount: MAX_GUEST_COUNT,
             maxInfantCount: MAX_GUEST_COUNT,
@@ -1229,8 +1232,8 @@ var app = createApp({
             itineraryCategoryId: 0,
             itineraryTourTypeId: 0,
             published: false,
-            hotelAccommodationCount: 0
-
+            hotelAccommodationCount: 0,
+            tourCategory: TOUR_CATEGORY
         }
     },
 });
@@ -1458,9 +1461,9 @@ async function doGeneratePackageRate() {
     console.log("calculating package rate .....");
     clearInterval(Timer);
     App.ctx.generateTourInclusion();
-    App.ctx.generatePackageRate();
+    //App.ctx.generatePackageRate();
     App.ctx.generateAdvancePackageRate();
-    App.ctx.updatePackage2();
+    //App.ctx.updatePackage2();
 }
 
 function openSwitchItineraryDialog() {

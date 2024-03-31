@@ -113,7 +113,8 @@ var app = createApp({
         		this.selectedPickUpLocationList = this.convertStringToJson(item.pickUpLocationList);
         		this.selectedPickUpLocationList = this.convertStringToJson(item.dropOffLocationList);
                 this.selectedItineraryInclusion = this.convertStringToJson(item.itineraryInclusion);
-                this.selectedItineraryAdvanceRateList = this.convertStringToJson(item.itineraryAdvanceRateList);
+                //console.log(item.itineraryAdvanceRateList);
+                this.selectedItineraryAdvanceRateList = this.convertStringToJson(item.itineraryAdvanceRateList)
         },
         async updateTourPackage() {
             console.log(this.currentTour);
@@ -279,7 +280,13 @@ var app = createApp({
             return this.selectedItinerary.packagePerPersonRate.toLocaleString("en-US");
         },
         convertStringToJson(value) {
-            return JSON.parse(value.replace("\\", ""));
+            try{
+                 return JSON.parse(value.replace("\\", ""));
+             }catch(e){
+                console.log(e);
+                return {};
+             }
+           
         },
         isItineraryNextLine(activityList, index){
             let isNextLine = false;
@@ -294,6 +301,15 @@ var app = createApp({
         },
         getSelectedPackageTitle(){
             return this.selectedItinerary.title;
+        },
+        getSelectedPackageHotel() {
+            let hotelName = "";
+            this.selectedItineraryList.forEach((itinerary) =>{
+                if(itinerary.hotelClass.hotelListStr != null && itinerary.hotelClass.hotelListStr != ""){
+                    hotelName = itinerary.hotelClass.hotelListStr;
+                }
+            });
+            return hotelName;
         },
         openCreateNewQuotatationDialog() {
             closePreviewPackageDialog();
@@ -408,8 +424,8 @@ var app = createApp({
                 infant: 0
             },
             isTableLoaded: false,
-            searchParam: ""
-
+            searchParam: "",
+            tourCategory: TOUR_CATEGORY
         }
     },
     components: {

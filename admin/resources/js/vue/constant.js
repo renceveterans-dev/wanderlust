@@ -18,6 +18,14 @@ var ALERT_DANGER = "error";
 var ALERT_SUCCESS_BG = '#f96868';
 var ALERT_DANGER_BG = '#f2a654';
 
+//CATEGORY 
+const TOUR_CATEGORY = {
+	CEBU_TOUR : 1,
+	BOHOL_TOUR : 2,
+	CEBU_BOHOL_TOUR : 3,
+	BORACAY_TOUR : 4
+}
+
 const TERMS_OF_PAYMENT_LIST = [
     {
         title: "Reservation/Downpayment (Php1,000 reservation)",
