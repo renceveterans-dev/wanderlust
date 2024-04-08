@@ -188,8 +188,24 @@
                                     <itinerary-builder v-else ref="itineraryBuilder" :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
                                     </itinerary-builder> 
                                     <div class="card-footer">
+                                        <h5>Airfare</h5>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Arrival Flight</div>
+                                            </div>
+                                            <input v-model="flightArrivalRate" type="number" class="form-control" placeholder="Enter the flight arrival rates or price">
+                                        </div>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Departure Flight</div>
+                                            </div>
+                                            <input v-model="flightDepartureRate" type="number" class="form-control" placeholder="Enter the flight departire rates or price">
+                                        </div>
                                         <h5>Rates</h5>
-                                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                                            <span><br>Rate: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                                            <span v-if="isAirfareAvailable()"><br>Rate: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with Airfare)</span>
+                                        </p>
                                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                                         <div v-if="itineraryAdvanceRateList.length > 0">
                                             <h5>Rate per Person</h5>
@@ -656,8 +672,10 @@
                         </div>
                         <p></p>
                         <h5 class="pt-2">RATES</h5>
-                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
-                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                            <span><br>Rate: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                            <span v-if="isAirfareAvailable()"><br>Rate: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with Airfare)</span>
+                        </p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-default" @click="closeViewItineraryDialog()">Close</button>

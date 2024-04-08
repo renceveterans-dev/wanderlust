@@ -1274,6 +1274,18 @@ var app = createApp({
             this.packageItemList.particulars.splice(index, 1);
              $(event.target).click();
         },
+        addPTermsOFPaymentItem(){
+            let item = {};
+            item.title = "";
+            item.status = 1;
+            item.date = null;
+            item.amount = 0;
+            this.termsOfPaymentList.push(item);
+        },
+        removeTermsOFPaymentItem(event, index){
+            this.termsOfPaymentList.splice(index, 1);
+        },
+
         enableItineraryEditing(){
            if(this.itineraryEditingEnable){
                 this.itineraryEditingEnable = false;
@@ -1446,6 +1458,17 @@ var app = createApp({
         removeTransactionItem(event, index){
             this.transactionReportList.splice(index, 1);
             $(event.target).click();
+        },
+        isAirfareAvailable(){
+            if(this.flightArrivalRate > 0 && this.flightDepartureRate > 0){
+                return true;
+            }else{
+                return false
+            }              
+        },
+        displayPerPersonRateWithAirfare(){
+            let totalWithAirfare = this.itineraryBreakdown.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate;
+            return totalWithAirfare.toLocaleString();
         }
     },
 
@@ -1574,7 +1597,9 @@ var app = createApp({
                 }
             ],
             transactionReportList: [],
-            tourCategory: TOUR_CATEGORY
+            tourCategory: TOUR_CATEGORY,
+            flightArrivalRate: 0,
+            flightDepartureRate: 0
         }
     },
     components: {

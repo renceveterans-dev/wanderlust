@@ -300,6 +300,11 @@
                                     </div>
                                     <div class="card-header pb-0" style="position: relative;">
                                         <h6>Statement of Account</h6>
+                                        <div class="card-header-right">
+                                            <button type="button" class="btn btn-transparent btn-link" @click="addPTermsOFPaymentItem"><i class="ik ik-plus"></i>Add Payment Term Item</button>
+                                        </div>
+
+                                        
                                     </div>
                                     <div class="card-body">
                                         <div class="table-responsive">
@@ -322,7 +327,7 @@
                                                             <input v-model="item.amount" autocomplete="off" type="text" class="form-control text-right" placeholder="Amount">
                                                         </td>
                                                         <td class="action-buttons">
-                                                            <button type="button" class="btn btn-transparent btn-link"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                            <button type="button" class="btn btn-transparent btn-link" @click="removeTermsOFPaymentItem($event, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
                                                         </td>
                                                     </tr>
                                                 </tbody>

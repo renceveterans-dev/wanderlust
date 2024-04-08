@@ -1000,7 +1000,7 @@ var app = createApp({
             openDuplicateQuotatationDialog();
 
             this.duplicateTitle = this.itineraryTitle+'- Copy';
-            this.duplicateStartDate = getTourEndDate();
+            this.duplicateStartDate = getTourStartDate();
             this.duplicateEndDate = getTourEndDate();
             setDuplicateStartDate(this.duplicateStartDate);
             setDuplicateEndDate(this.duplicateEndDate);
@@ -1216,6 +1216,17 @@ var app = createApp({
             let pathname = window.location.pathname.replace("view-itinerary", "view-booking");
             console.log(base + pathname + '?' + params);
             window.open(base + pathname + '?' + params);
+        },
+        isAirfareAvailable(){
+            if(this.flightArrivalRate > 0 && this.flightDepartureRate > 0){
+                return true;
+            }else{
+                return false
+            }              
+        },
+        displayPerPersonRateWithAirfare(){
+            let totalWithAirfare = this.itineraryBreakdown.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate;
+            return totalWithAirfare.toLocaleString();
         }
     },
     watch: {
@@ -1309,7 +1320,9 @@ var app = createApp({
             hotelAccommodationCount: 0,
             selectedItineraryId: null,
             newSelectedItineraryId: null,
-            tourCategory: TOUR_CATEGORY
+            tourCategory: TOUR_CATEGORY,
+            flightArrivalRate: 0,
+            flightDepartureRate: 0
 
         }
     },

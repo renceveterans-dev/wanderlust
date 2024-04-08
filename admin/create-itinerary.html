@@ -149,7 +149,7 @@
                                         @on-select-itinerary="onSelectItinerary">
                                     </itinerary-builder>
                                     <div class="card-footer">
-                                        <h5>Airfare Rate/Price</h5>
+                                        <h5>Airfare</h5>
                                         <div class="input-group mb-2">
                                             <div class="input-group-prepend">
                                                 <div style="width: 150px;" class="input-group-text">Arrival Flight</div>
@@ -164,7 +164,10 @@
                                         </div>
                                         <br>
                                         <h5>Rates</h5>
-                                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                                            <span><br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                                            <span v-if="isAirfareAvailable()"><br>Rate Per person: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with airfare)</span>
+                                        </p>
                                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                                         <div v-if="itineraryAdvanceRateList.length > 0">
                                             <h5>Rate per Person</h5>
@@ -316,8 +319,9 @@
                         </div>
                     </div>
                     <div class="sidebar-breakdown-info" style="color:#fff">
-                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} </br>
-                            Rate : {{ itineraryBreakdown.packagePerPersonRate }} / pax </h6>
+                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} 
+                            <span></br>Rate : &#8369; {{ itineraryBreakdown.packagePerPersonRate }} / pax</span>
+                        </h6>
                     </div>
                 </aside>
                 <div class="chat-panel" hidden>
@@ -683,7 +687,10 @@
                         <p></p>
                         <h5>AIRFARE</h5>
                         <h5>RATES</h5>
-                        <p>Total Package: &#8369; {{ displayPackageRate() }} <br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</p>
+                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                            <span><br>Rate: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                            <span v-if="isAirfareAvailable()"><br>Rate: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with Airfare)</span>
+                        </p>
                         <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
                     </div>
                     <div class="modal-footer">
