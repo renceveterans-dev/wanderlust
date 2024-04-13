@@ -6,6 +6,10 @@ var app = createApp({
     },
     mounted() {
         this.initiliaze();
+        window.addEventListener('beforeunload', evt => {
+            evt.preventDefault();
+            evt.returnValue = true
+        });
     },
     methods: {
 

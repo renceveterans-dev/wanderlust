@@ -6,7 +6,10 @@ var app = createApp({
     },
     mounted() {
         this.initiliaze();
-
+        window.addEventListener('beforeunload', evt => {
+            evt.preventDefault();
+            evt.returnValue = true
+        });
     },
     methods: {
         initiliaze() {
@@ -1469,6 +1472,12 @@ var app = createApp({
         displayPerPersonRateWithAirfare(){
             let totalWithAirfare = this.itineraryBreakdown.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate;
             return totalWithAirfare.toLocaleString();
+        },
+        saveChanges(){
+            this.updateBooking();
+        },
+        openSaveChangesDialog(){
+            openSaveChangesDialog();
         }
     },
 
@@ -1754,6 +1763,14 @@ function openGuestCountDialog(currentAction) {
     var App = app._instance;
     App.data.currentAction = currentAction;
     $('#guestCountDialog').modal('show');
+}
+
+function openSaveChangesDialog() {
+    $('#saveChangesDialog').modal('show');
+}
+
+function closeSaveChangesDialog() {
+    $('#saveChangesDialog').modal('hide');
 }
 
 function closeGuestCountDialog() {
