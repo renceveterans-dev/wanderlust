@@ -139,3 +139,13 @@ app.component('app-header', {
         }
     }
 });
+
+window.addEventListener("beforeunload", (event) => {
+  // on the navigation type checking refresh or close tab/browser for logout
+  console.log("performance.navigation.type " + performance.navigation.type);
+
+  if (performance.navigation.type != 1) {
+     openSaveChangesDialog();
+  }
+  return false;
+});

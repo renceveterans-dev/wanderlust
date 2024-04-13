@@ -6,6 +6,10 @@ var app = createApp({
     },
     mounted() {
         this.initiliaze();
+        window.addEventListener('beforeunload', evt => {
+            evt.preventDefault();
+            evt.returnValue = true
+        });
     },
     methods: {
 
@@ -989,6 +993,20 @@ var app = createApp({
 /*            if(this.selectedHotelClass.id = hotelClass.id){
                 return "hotel-selected"
             }*/
+        },
+        diaplayPackageRateWithAirfare(){
+            return (this.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate).toLocaleString("en-US");;
+        },
+        isAirfareAvailable(){
+            if(this.flightArrivalRate > 0 && this.flightDepartureRate > 0){
+                return true;
+            }else{
+                return false
+            }              
+        },
+        displayPerPersonRateWithAirfare(){
+            let totalWithAirfare = this.itineraryBreakdown.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate;
+            return totalWithAirfare.toLocaleString();
         }
     },
     data() {
@@ -1077,7 +1095,9 @@ var app = createApp({
             hotelAccommodationCount: 0,
             selectedItineraryId: null,
             newSelectedItineraryId: null,
-            tourCategory: TOUR_CATEGORY
+            tourCategory: TOUR_CATEGORY,
+            flightArrivalRate: 0,
+            flightDepartureRate: 0
         }
     },
     components: {

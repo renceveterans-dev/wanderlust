@@ -451,7 +451,11 @@
                             </ul>
                             <ul class="itinerary-list-group">
                                 <li v-if="itinerary.noteItemList.length > 0">
-                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
+                                    <i>Note:
+                                        <span v-for="notes in itinerary.noteItemList" >    {{ notes }}
+                                            <span v-if="itinerary.noteItemList.length > 1">, </span>
+                                        </span>
+                                    </i>
                                 </li>
                             </ul>
                             <p></p>
