@@ -6,7 +6,10 @@ var app = createApp({
     },
     mounted() {
         this.initiliaze();
-
+        window.addEventListener('beforeunload', evt => {
+            evt.preventDefault();
+            evt.returnValue = true
+        });
     },
     methods: {
         initiliaze() {
@@ -1000,7 +1003,7 @@ var app = createApp({
             openDuplicateQuotatationDialog();
 
             this.duplicateTitle = this.itineraryTitle+'- Copy';
-            this.duplicateStartDate = getTourEndDate();
+            this.duplicateStartDate = getTourStartDate();
             this.duplicateEndDate = getTourEndDate();
             setDuplicateStartDate(this.duplicateStartDate);
             setDuplicateEndDate(this.duplicateEndDate);
@@ -1216,6 +1219,23 @@ var app = createApp({
             let pathname = window.location.pathname.replace("view-itinerary", "view-booking");
             console.log(base + pathname + '?' + params);
             window.open(base + pathname + '?' + params);
+        },
+        isAirfareAvailable(){
+            if(this.flightArrivalRate > 0 && this.flightDepartureRate > 0){
+                return true;
+            }else{
+                return false
+            }              
+        },
+        displayPerPersonRateWithAirfare(){
+            let totalWithAirfare = this.itineraryBreakdown.packagePerPersonRate + this.flightArrivalRate + this.flightDepartureRate;
+            return totalWithAirfare.toLocaleString();
+        },
+        saveChanges(){
+            this.updateQuotation();
+        },
+        openSaveChangesDialog(){
+            openSaveChangesDialog();
         }
     },
     watch: {
@@ -1309,7 +1329,9 @@ var app = createApp({
             hotelAccommodationCount: 0,
             selectedItineraryId: null,
             newSelectedItineraryId: null,
-            tourCategory: TOUR_CATEGORY
+            tourCategory: TOUR_CATEGORY,
+            flightArrivalRate: 0,
+            flightDepartureRate: 0
 
         }
     },
@@ -1409,6 +1431,15 @@ function getTourStartDate() {
 
 function getTourEndDate() {
     return $("#tourEndDate").val();
+}
+
+
+function openSaveChangesDialog() {
+    $('#saveChangesDialog').modal('show');
+}
+
+function closeSaveChangesDialog() {
+    $('#saveChangesDialog').modal('hide');
 }
 
 function openHotelPickerDialog() {
