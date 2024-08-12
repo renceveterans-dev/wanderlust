@@ -50,7 +50,7 @@
 
      @media screen {
             body {
-                //pointer-events: none;
+                /*pointer-events: none;*/
             }
      }
 </style>
@@ -240,6 +240,9 @@
                                     <h6><b>Billing Arrangment</b></h6>
                                     <p>All payments must be settled on or before the option date in cash, remiitance or n form of online payment such bank transfer or E-wallets </p>
                                     <p>Bank Details are as follows. </p>
+                                    <p>Account Name : WanderlustPH - Travel Services</br>
+                                        Bank Account : Union Bank</br>
+                                        Account Number : 000620013266 </p>
                                     <p>Account Name : Laurence R. Vegerano</br>
                                         Bank Account : Banco De Oro</br>
                                         Account Number : 0101-6003-5740 </p>
@@ -257,68 +260,97 @@
                                     </br>
                                     </br>
                                     <h6><b>Terms and Condition</b></h6>
-                                    <p>The following terms and conditions apply to all tours organized by WanderlustPH Travel Deals. Please read and understand the following terms and conditions:</p>
-                                    <p>Making a Booking</p>
-                                    <ol>
-                                        <li>
-                                            Booking refers to the reservation of a tour package from WanderlustPH Travel Deals for a scheduled date/s.</li>
-                                        <li>
-                                            By making a booking, the customer agrees to be bound by the terms and conditions set by WanderlustPH Travel Deals.</li>
-                                        <li>
-                                            A booking is confirmed by WanderlustPH Travel Deals if the customer pays the reservation fee of Php 1000 if the tour is at least 1 week before the tour. If the scheduled tour is bound within the week of reservation, the customer must pay at least 50% of the tour. Sending the picture/screenshot of the receipt is a must.</li>
-                                        <li>
-                                            The customer is responsible for providing correct details for the tour. The customer must contact and notify WanderlustPH Travel Deals immediately for any changes, revisions, corrections, and updates with the booking details.</li>
-                                        <li>
-                                            The booking process will take one day to process and Statement of Account (SOA) with Official Itinerary will be sent to the customer once the reservation fee is placed.</li>
-                                        <li>
-                                            A booking confirmation can be requested from WanderlustPH Travel Deals, free of charge, for documentation purposes and acknowledgement of the customer’s initial payment.</li>
-                                        <li>
-                                            Inability to pay the down payment automatically forfeits the booking of the customer.</li>
-                                        <li>
-                                            The customer will be liable or responsible for any arrangements not made with WanderlustPH Travel Deals.</li>
-                                    </ol>
-                                    <p>Deposits and Payment</p>
-                                    <ol>
-                                        <li>
-                                            The payment is divided into three segments; the Reservation Fee (P1000) which is deductible the whole net package; The Partial Payment (50% of the total package) which shall be paid 5-7 days before the tour; and, the Full Payment refers to the remaining balance of the tour and shall be paid upon the meet on the tour with the by WanderlustPH Travel Deals team.</li>
-                                        <li>
-                                            For Boracay Tours:The customer is required to pay at least 25% of the total amount due for the Reservation fee; The Partial payment (50% of the total package) shall be paid 2-3 months before the tour and, The Full payment shall be paid 10-15 days before the tour date.</li>
-                                        <li>
-                                            Down payment should be paid before the scheduled tour.</li>
-                                        <li>
-                                            Paying the down payment means that the customer agrees with and accept the terms and conditions indicated by WanderlustPH Travel Deals.</li>
-                                        <li>
-                                            Only bookings with a reservation fee are considered as confirmed bookings.</li>
-                                        <li>
-                                            Payment can be accepted through bank deposits (BPI and BDO), money remittance centers (e.g. M Lhuillier, Cebuana Lhuillier, Palawan Padala) and E-wallets (e.g. Gcash, Paymaya). Please pay with the accredited payment options only.</li>
-                                        <li>
-                                            Proof of payment should be sent to WanderlustPH Travel Deals via Facebook (www.facebook.com/wanderlustphtraveldeals) or via e-mail (wanderlustph.traveldeals@gmail.com)</li>
-                                        <li>
-                                            The remaining balance of the total amount due shall be paid to the driver or tour guide before the actual tour commences.</li>
-                                    </ol>
-                                    <p>Package Details and Prices</p>
-                                    <ol>
-                                        <li>
-                                            Tour package details posted in the Facebook page and website of WanderlustPH Travel Deals will include all the inclusions and exclusions of the package. The customer has the responsibility to read the details carefully to avoid any confusion.</li>
-                                        <li>
-                                            Prices posted in the Facebook page WanderlustPH Travel Deals and the website may increase without further notice. Any confirmed bookings made before the prices were adjusted will not be subject to any price changes.</li>
-                                        <li>
-                                            A booking is confirmed when a down payment is received. Prices of the tour packages are subject to change until a down payment has been paid.</li>
-                                        <li>
-                                            Senior Citizen can avail Senior’s Discount and shall present or send an ID.
-                                            Infants(2 years old below) are free of charge and will not be included to the number of guests.
-                                            Kids (3-7 yrs. old) can also avail a discount of </li>
-                                        <li>
-                                            Itineraries posted in the Facebook page and website of WanderlustPH Travel Deals are intended to provide the customer a general idea of the scheduled tour. Factors such as safety concerns, prevailing conditions, or unforeseen circumstances, over which WanderlustPH Travel Deals has no control, may result in itinerary amendments of the actual tour. WanderlustPH Travel Deals reserves the right to change any part of the itinerary in the interest of customer’s comfort and safety.
-                                            WanderlustPH Travel Deals reserves the right to correct any pricing errors on the Facebook page, the website, and/or confirmed bookings made under an incorrect price. The customer has an option to keep the booking at the correct price or cancel the booking.</li>
-                                        <li>
-                                            WanderlustPH Travel Deals reserves the right to not disclose the breakdown of the costs of the tour packages for business discretion and privacy reasons.</li>
-                                        <li>
-                                            If the tour package includes accommodation, the standard hotel check-in is 2:00pm and standard hotel check-out is 12:00pm (can vary depending on hotel policy).</li>
-                                        <li>
-                                            The accommodation for the tour package is not reserved until the customer has paid the down payment.</li>
-                                    </ol>
-                                    <br>
+
+                                    <!--MT PINATUBO-->
+                                    <div v-if="itineraryCategoryId == 10">
+                                        <p>The following terms and conditions apply to all tours organized by WanderlustPH Travel Deals. Please read and understand the following terms and conditions:</p>
+                                        <p>How to Book</p>
+                                        <ol>
+                                            <li> Reservation is P500 per head to secure slots on the tour event date</li>
+                                            <li> Kindly send the Receipt or Screenshot of payment on our official Facebook Page : WanderlustPH - Travel Deals or emai: wanderlustph.traveldeals@gmail.com for payment confirmation and validation.</li>
+                                            <li> Full payment or remaining balance will be collected upon meet up on the day of tour date.</li>
+                                        </ol>
+                                        <p>Tour Policies</p>
+                                        <ol>
+                                            <li> Confirmed booking including voluntary Cancellation shall be made 5 days prior to confimed dates otherwise downpayment will be forfeited</li>
+                                            <li> Cancellation fee will be charge with the rate same as the event rate if the cancellation was made on the day of the trip or cancellation was made 1 day prior to tour date.</li>
+                                            <li> Reservation/Downpayment is refundable for the instances the event is been cancelled or rescheduled</li>
+                                            <li> Reservation is non-refndable but transferable</li>
+                                            <li> 100% Refund for the reservation/full payment if the organinzer, WanderlustPH - Travel Deals cancels the event due to target number of participants do not meet and due to bad weather condition</li>
+                                            <li> The oraganizer has the right to cancel the event whatever circumstances calls for it</li>
+                                            <li> The oraganizer or tour coordinator assigned has the right to change the itinerary with prio notice to guests/participants.</li>
+                                            <li> Tour has minimum of 10 guests and maximum of 15 guests to run the event.</li>
+                                            <li> Seating Arrangement is 'First Come, First Serve Basis'.</li>
+                                            <li> Baggage Policy: Pack light, one medium-sized bag is only allowed per person, Troley-type bag is now allowed.</li>
+                                        </ol>
+                                    </div>
+                                    
+                                     <!--CEBU, BOHOL, BORACAY -->
+                                    <div v-if="itineraryCategoryId != 10">
+                                        <p>The following terms and conditions apply to all tours organized by WanderlustPH Travel Deals. Please read and understand the following terms and conditions:</p>
+                                        <p>Making a Booking</p>
+                                        <ol>
+                                            <li>
+                                                Booking refers to the reservation of a tour package from WanderlustPH Travel Deals for a scheduled date/s.</li>
+                                            <li>
+                                                By making a booking, the customer agrees to be bound by the terms and conditions set by WanderlustPH Travel Deals.</li>
+                                            <li>
+                                                A booking is confirmed by WanderlustPH Travel Deals if the customer pays the reservation fee of Php 1000 if the tour is at least 1 week before the tour. If the scheduled tour is bound within the week of reservation, the customer must pay at least 50% of the tour. Sending the picture/screenshot of the receipt is a must.</li>
+                                            <li>
+                                                The customer is responsible for providing correct details for the tour. The customer must contact and notify WanderlustPH Travel Deals immediately for any changes, revisions, corrections, and updates with the booking details.</li>
+                                            <li>
+                                                The booking process will take one day to process and Statement of Account (SOA) with Official Itinerary will be sent to the customer once the reservation fee is placed.</li>
+                                            <li>
+                                                A booking confirmation can be requested from WanderlustPH Travel Deals, free of charge, for documentation purposes and acknowledgement of the customer’s initial payment.</li>
+                                            <li>
+                                                Inability to pay the down payment automatically forfeits the booking of the customer.</li>
+                                            <li>
+                                                The customer will be liable or responsible for any arrangements not made with WanderlustPH Travel Deals.</li>
+                                        </ol>
+                                        <p>Deposits and Payment</p>
+                                        <ol>
+                                            <li>
+                                                The payment is divided into three segments; the Reservation Fee (P1000) which is deductible the whole net package; The Partial Payment (50% of the total package) which shall be paid 5-7 days before the tour; and, the Full Payment refers to the remaining balance of the tour and shall be paid upon the meet on the tour with the by WanderlustPH Travel Deals team.</li>
+                                            <li>
+                                                For Boracay Tours:The customer is required to pay at least 25% of the total amount due for the Reservation fee; The Partial payment (50% of the total package) shall be paid 2-3 months before the tour and, The Full payment shall be paid 10-15 days before the tour date.</li>
+                                            <li>
+                                                Down payment should be paid before the scheduled tour.</li>
+                                            <li>
+                                                Paying the down payment means that the customer agrees with and accept the terms and conditions indicated by WanderlustPH Travel Deals.</li>
+                                            <li>
+                                                Only bookings with a reservation fee are considered as confirmed bookings.</li>
+                                            <li>
+                                                Payment can be accepted through bank deposits (BPI and BDO), money remittance centers (e.g. M Lhuillier, Cebuana Lhuillier, Palawan Padala) and E-wallets (e.g. Gcash, Paymaya). Please pay with the accredited payment options only.</li>
+                                            <li>
+                                                Proof of payment should be sent to WanderlustPH Travel Deals via Facebook (www.facebook.com/wanderlustphtraveldeals) or via e-mail (wanderlustph.traveldeals@gmail.com)</li>
+                                            <li>
+                                                The remaining balance of the total amount due shall be paid to the driver or tour guide before the actual tour commences.</li>
+                                        </ol>
+                                        <p>Package Details and Prices</p>
+                                        <ol>
+                                            <li>
+                                                Tour package details posted in the Facebook page and website of WanderlustPH Travel Deals will include all the inclusions and exclusions of the package. The customer has the responsibility to read the details carefully to avoid any confusion.</li>
+                                            <li>
+                                                Prices posted in the Facebook page WanderlustPH Travel Deals and the website may increase without further notice. Any confirmed bookings made before the prices were adjusted will not be subject to any price changes.</li>
+                                            <li>
+                                                A booking is confirmed when a down payment is received. Prices of the tour packages are subject to change until a down payment has been paid.</li>
+                                            <li>
+                                                Senior Citizen can avail Senior’s Discount and shall present or send an ID.
+                                                Infants(2 years old below) are free of charge and will not be included to the number of guests.
+                                                Kids (3-7 yrs. old) can also avail a discount of </li>
+                                            <li>
+                                                Itineraries posted in the Facebook page and website of WanderlustPH Travel Deals are intended to provide the customer a general idea of the scheduled tour. Factors such as safety concerns, prevailing conditions, or unforeseen circumstances, over which WanderlustPH Travel Deals has no control, may result in itinerary amendments of the actual tour. WanderlustPH Travel Deals reserves the right to change any part of the itinerary in the interest of customer’s comfort and safety.
+                                                WanderlustPH Travel Deals reserves the right to correct any pricing errors on the Facebook page, the website, and/or confirmed bookings made under an incorrect price. The customer has an option to keep the booking at the correct price or cancel the booking.</li>
+                                            <li>
+                                                WanderlustPH Travel Deals reserves the right to not disclose the breakdown of the costs of the tour packages for business discretion and privacy reasons.</li>
+                                            <li>
+                                                If the tour package includes accommodation, the standard hotel check-in is 2:00pm and standard hotel check-out is 12:00pm (can vary depending on hotel policy).</li>
+                                            <li>
+                                                The accommodation for the tour package is not reserved until the customer has paid the down payment.</li>
+                                        </ol>
+                                        <br>
+                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>

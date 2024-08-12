@@ -1202,8 +1202,8 @@ var app = createApp({
                 book.tourCategoryId = 0;
                 book.tourTypeId = 0;
                 //tour details
-                book.flightArrival = getFlightArrivalDateTime();
-                book.flightDeparture = getFlightDepartureDateTime();
+                book.flightArrival = this.isViewFlightDetails ? getFlightArrivalDateTime(): null;
+                book.flightDeparture =  this.isViewFlightDetails ? getFlightDepartureDateTime(): null;
                 book.pickupTime = getPickupTime();
                 book.dropoffTime = getDropoffTime();
                 book.pickupLocation = this.pickupLocation;
@@ -1327,7 +1327,8 @@ var app = createApp({
 
             let params = [
                 'id=' + app._instance.data.id, 
-                'title=' + app._instance.data.itineraryTitle
+                'title=' + app._instance.data.itineraryTitle,
+                'itineraryCategoryId='+app._instance.data.itineraryCategoryId
             ].join('&');
 
             window.open("statement-of-account-print.html"+ "?" + params);
@@ -1478,6 +1479,14 @@ var app = createApp({
         },
         openSaveChangesDialog(){
             openSaveChangesDialog();
+        },
+        toggleFlightDetails(value){
+            if(!value){
+                this.isViewFlightDetails = false;
+            }else{
+                this.isViewFlightDetails = true;
+            }
+
         }
     },
 
@@ -1608,7 +1617,8 @@ var app = createApp({
             transactionReportList: [],
             tourCategory: TOUR_CATEGORY,
             flightArrivalRate: 0,
-            flightDepartureRate: 0
+            flightDepartureRate: 0,
+            isViewFlightDetails: true
         }
     },
     components: {

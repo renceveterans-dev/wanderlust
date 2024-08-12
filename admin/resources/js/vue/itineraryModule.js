@@ -77,6 +77,18 @@ const itineraryModule = (() => {
                 console.log(e);
             });
         }
+        async function getAllTourExclusions() {
+            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_exclusion.php', {
+                method: 'GET',
+                mode: 'no-cors',
+            }).then((response) => {
+            	var App = app._instance;
+                App.data.tourExclusionList = response.data.data;
+				//console.log(App.data.tourInclusionList);
+            }).catch((e) => {
+                console.log(e);
+            });
+        }
         async function getAllTransportationServices() {
             await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_transportation_service.php', {
                 method: 'GET',
