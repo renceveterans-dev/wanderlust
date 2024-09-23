@@ -9,7 +9,14 @@ var app = createApp({
     },
     methods: {
         initiliaze() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            this.id = urlParams.get('id');
+            this.title = urlParams.get('title');
+            this.itineraryCategoryId = urlParams.get('itineraryCategoryId');
+
             this.getAllPlaceAttractions();
+            this.getTourCategoryList();
             this.getAllPlaceLocation();
             this.getAllTransportationServices();
             this.getAllHotelClass();
@@ -18,11 +25,13 @@ var app = createApp({
             this.initPackageItem();
             this.getBooking();
             this.getAllTourInclusions();
+            
+
+
         },
         async getBooking() {
 
-            const urlParams = new URLSearchParams(window.location.search);
-            this.id = urlParams.get('id');
+
 
             let temp = {};
             temp.id = this.id;
@@ -89,6 +98,16 @@ var app = createApp({
                     }, 200);
                 }, 2000);
 
+            }).catch((e) => {
+                console.log(e);
+            });
+        },
+        async getTourCategoryList() {
+            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+                method: 'GET',
+                mode: 'no-cors',
+            }).then((response) => {
+                this.tourCategoryList = response.data.data;
             }).catch((e) => {
                 console.log(e);
             });
@@ -1315,6 +1334,7 @@ var app = createApp({
             packagePerPersonRate: 0,
             packageRateTotalAmount: 0,
             itineraryElementList: [],
+            tourCategoryList: [],
             tourInclusionList: [],
             selectedLocation: [],
             selectedDropOffLocations: [],
@@ -1333,6 +1353,7 @@ var app = createApp({
             hotelClassList: [],
             itineraryHotelBudget: 0,
             itineraryHotelClassList: [],
+            itineraryCategoryId: null,
             itineraryCount: 1,
             itineraryList: [],
             transportationServiceList: [

@@ -156,8 +156,15 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="card-header pb-0">
+                                    <div class="card-header pb-0" style="position:relative;">
                                         <h6>Tour Details</h6>
+
+                                        <div class="card-header-right">
+                                            <div class="custom-control custom-switch">
+                                                <input v-model="isViewFlightDetails" type="checkbox" class="custom-control-input" id="switch0" name="example1">
+                                                <label class="custom-control-label" for="switch0">Hide Flight Details</label>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="card-body">
                                         <div class="row">
@@ -188,7 +195,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="row">
+                                        <div class="row" v-if="isViewFlightDetails">
                                             <div class="col-md-6">
                                                 <div class="input-group mb-2 mr-sm-2">
                                                     <div class="input-group-prepend">
@@ -205,6 +212,7 @@
                                                     <input v-model="flightDeparture" id="flightDepartureDateTime" class="form-control" type="datetime-local" />
                                                 </div>
                                             </div>
+                                            
                                         </div>
                                         <div class="row">
                                             <div class="col-md-4">
@@ -228,7 +236,7 @@
                                             <div class="col-md-4">
                                                 <div class="input-group mb-2 mr-sm-2">
                                                     <div class="input-group-prepend">
-                                                        <div class="input-group-text w-label-md">Drop off Time</div>
+                                                        <div class="input-group-text w-label-md">Drop off Time(ETA)</div>
                                                     </div>
                                                     <input autocomplete="off" type="text" class="form-control datetimepicker-input required" id="dropoffTime" data-toggle="datetimepicker" data-target="#dropoffTime" placeholder="Enter Start date">
                                                 </div>
@@ -311,8 +319,9 @@
                                             <table class="table table-hover mb-0">
                                                 <tbody>
                                                     <tr v-for="(item, index) in termsOfPaymentList">
-                                                        <td>
-                                                            {{ item.title }}
+                                                        <td width="40%">
+                                                            
+                                                            <input v-model="item.title" autocomplete="off" type="text" class="form-control" placeholder="Title">
                                                         </td>
                                                         <td>
                                                             <select v-model="item.status">
@@ -341,6 +350,9 @@
                                             </li>
                                             <li class="nav-item">
                                                 <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#breakdown-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Breakdown</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#exclusion-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Exclusions</a>
                                             </li>
                                             <li class="nav-item">
                                                 <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#guests-tab" role="tab" aria-controls="pills-profile" aria-selected="false">Guests</a>
@@ -505,6 +517,14 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="exclusion-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div class="card-body">
+                                                    <div class="mb-2">
+                                                        <div class=""><label>Exclusions</label></div>
+                                                    </div>
+                                                    <textarea v-model="itineraryGuestList" type="text" class="form-control" placeholder="Enter Guests Lists" row="30" style="height:300px;"></textarea>
                                                 </div>
                                             </div>
                                             <div class="tab-pane fade" id="guests-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
