@@ -50,8 +50,11 @@ app.component('itinerary-builder', {
                                     <li  class="dd-item" data-id="1" v-for="(activity, index) in itinerary.pickUpLocationList">\
                                         <div class="display-flex" :class="getActivityElement(activity)">\
                                             <div class="dd-handle">\
-                                                <p v-if="!isEditingActivity(itinerary, activity)">{{ activity.title }}</p>\
-                                                <input v-else v-model="activity.title" type="text" class="form-control" placeholder="Enter itinerary title">\
+                                                <p v-if="!isEditingActivity(itinerary, activity)">\
+                                                    <span v-if="activity.title">{{ activity.title }}</span>\
+                                                    <span v-else><i>Empty Activity</i></span>\
+                                                </p>\
+                                                <textarea v-else v-model="activity.title" row="1" class="form-control" placeholder="Enter itinerary title"></textarea>\
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
                                             <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removePickup(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
@@ -62,12 +65,18 @@ app.component('itinerary-builder', {
                                     <li class="dd-item" v-for="(activity, index) in itinerary.activityList" :id="index" :key="activity">\
                                         <div class="display-flex" :class="getActivityElement(activity)">\
                                             <div class="dd-handle">\
-                                                <p v-if="!isEditingActivity(itinerary, activity)">{{ activity.title }}</p>\
-                                                <input v-else v-model="activity.title" type="text" class="form-control" placeholder="Enter itinerary title">\
+                                                <p v-if="!isEditingActivity(itinerary, activity)">\
+                                                    <span v-if="activity.title">{{ activity.title }}</span>\
+                                                    <span v-else><i>Empty Activity</i></span>\
+                                                </p>\
+                                                <textarea v-else v-model="activity.title" row="1" min-height="" type="text" class="form-control" placeholder="Enter itinerary title"></textarea>\
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
                                             <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeActivity(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
                                         </div>\
+                                    </li>\
+                                    <li class="dd-item">\
+                                        <button class="btn btn-block mt-2"  @click="addEmptyActivity(itinerary)">Add an empty activity</button>\
                                     </li>\
                                 </ol>\
                                 <ol class="dd-list">\
@@ -354,6 +363,19 @@ app.component('itinerary-builder', {
             this.selectedActivity = [];
             this.$emit('on-change-itinerary-list', this.itineraryList);
             
+        },
+        addEmptyActivity(itinerary){
+            let selectedDay = itinerary.day;
+            this.selectedItinerary = itinerary;
+
+            console.log("Add empty activity.");
+            let item = {};
+            item.title = "";
+            item.label = "PickUp";
+            item.id = Math.floor(Math.random() * 1000000);
+            console.log(itinerary);
+            itinerary.activityList.push(item);
+            this.$emit('on-change-itinerary-list', this.itineraryList);
         },
         getActivityBudget(itinerary){
             return itinerary.activityBudget;

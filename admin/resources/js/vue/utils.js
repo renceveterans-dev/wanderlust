@@ -20,19 +20,6 @@ class Session extends Map {
             return value;
         }
     }
-/*
-    saveSession(obj) {
-      sessionStorage.setItem("myObj", JSON.stringify(obj));
-      return true;
-    }
-
-    getSession() {
-      var obj = {};
-      if (typeof sessionStorage.myObj !== "undefined") {
-        obj = JSON.parse(sessionStorage.myObj);
-      }
-      return obj;
-    }*/
 }
 
 
@@ -67,3 +54,23 @@ class Location {
 
 }
 
+const u = (() => {
+	return {
+
+    getTemplate(path) {
+			/* USE TO RETREIVE TEMPLATE FROM THE COMPONENTS */
+			var resultVal = "";
+			var templatePath = window.location.origin + path;
+			$.ajax({
+				type : 'GET',
+				url : templatePath,
+				async : false,
+				contentType : 'application/json',
+				success : function(response) {
+					resultVal = response;
+				}
+			});
+			return resultVal;
+		},
+	}
+})();
