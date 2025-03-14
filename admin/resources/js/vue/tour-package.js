@@ -12,7 +12,7 @@ var app = createApp({
     },
     methods: {
         async getTourPackageList() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_package.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_package.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -25,7 +25,7 @@ var app = createApp({
             });
         },
         async getTourType() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_type.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -45,7 +45,7 @@ var app = createApp({
             return description;
         },
         getTourCategory() {
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+            axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -65,7 +65,7 @@ var app = createApp({
             return description;
         },
         async createTourPackage() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_create_tour_package.php', {
+            await axios('http://3.27.244.2/admin/rest/api_create_tour_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: {
@@ -84,7 +84,7 @@ var app = createApp({
             console.log(item);
             if (confirm("Are you sure? You want to delete this package?") == true) {
                 let data = JSON.stringify(item);
-                await axios('https://tours.wanderlustphtravel.com/admin/rest/api_delete_tour_package.php', {
+                await axios('http://3.27.244.2/admin/rest/api_delete_tour_package.php', {
                     method: 'POST',
                     mode: 'no-cors',
                     data: data
@@ -119,7 +119,7 @@ var app = createApp({
         async updateTourPackage() {
             console.log(this.currentTour);
             let body = encodeURIComponent(JSON.stringify(this.currentTour));
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_tour_package.php', {
+            await axios('http://3.27.244.2/admin/rest/api_update_tour_package.php', {
                 method: 'POST',
                 data: body
             }).then((response) => {
@@ -363,7 +363,7 @@ var app = createApp({
             console.log(create);
 
             let data = JSON.stringify(create);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data

@@ -738,7 +738,7 @@ var app = createApp({
             let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_package.php', {
+            axios('http://3.27.244.2/admin/rest/api_save_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -780,7 +780,7 @@ var app = createApp({
             let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_quotation.php', {
+            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -964,7 +964,7 @@ var app = createApp({
              return str;
         },
         copyItineraryToClipboard() {
-            copyItineraryToClipboard();
+            copyItineraryToClipboard2();
         },
         checkSpecialTour(activity) {
             if (activity.location == "Bantayan") {
@@ -1025,7 +1025,7 @@ var app = createApp({
             update.tourCategoryId = this.itineraryCategoryId;            
 
             let data = JSON.stringify(update);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_update_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -1072,7 +1072,7 @@ var app = createApp({
             console.log(save);
 
             let data = JSON.stringify(save);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -1146,7 +1146,7 @@ var app = createApp({
             console.log(book);
 
             let data = JSON.stringify(book);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_booking.php', {
+            axios('http://3.27.244.2/admin/rest/api_save_booking.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -1238,7 +1238,7 @@ var app = createApp({
                 console.log(book);
 
                let data = JSON.stringify(book);
-                axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_booking.php', {
+                axios('http://3.27.244.2/admin/rest/api_update_booking.php', {
                     method: 'POST',
                     mode: 'no-cors',
                     data: data
@@ -1679,6 +1679,21 @@ function getGuestCount() {
     var App = app._instance;
     return App.ctx.getGuestCount();
 }
+
+async function copyItineraryToClipboard2() {
+    let html = document.getElementById("itinerary-summary");
+    const clipboardItem = new window.ClipboardItem({
+        "text/plain": new Blob(
+            [html.innerText], { type: "text/plain" }
+        ),
+        "text/html": new Blob(
+            [html.outerHTML], { type: "text/html" }
+        ),
+    });
+
+    navigator.clipboard.write([clipboardItem]);
+    await navigator.clipboard.write([clipboardItem]);
+  }
 
 function copyItineraryToClipboard() {
     let html = document.getElementById("itinerary-summary");

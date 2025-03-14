@@ -15,7 +15,7 @@ var app = createApp({
             this.getAllBookings();
         },
         async getAllBookings() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_bookings.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_bookings.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {

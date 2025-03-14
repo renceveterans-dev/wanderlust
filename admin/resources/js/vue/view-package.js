@@ -36,7 +36,7 @@ var app = createApp({
             let temp = {};
             temp.id = this.id;
             let data = JSON.stringify(temp);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_package.php', {
+            await axios('http://3.27.244.2/admin/rest/api_get_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -776,7 +776,7 @@ var app = createApp({
             console.log(save);
 
             let data = JSON.stringify(save);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -822,7 +822,7 @@ var app = createApp({
             let data = JSON.stringify(package);
             console.log("updating package . . . .");
             console.log(package);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_package.php', {
+            axios('http://3.27.244.2/admin/rest/api_update_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -857,7 +857,7 @@ var app = createApp({
             let data = JSON.stringify(package);
             console.log("updating package . . . .");
             console.log(package);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_package.php', {
+            axios('http://3.27.244.2/admin/rest/api_update_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -897,7 +897,7 @@ var app = createApp({
             let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_save_quotation.php', {
+            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data

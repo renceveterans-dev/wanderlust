@@ -10,7 +10,7 @@
 	 },
   	methods: {
   		getTourEventList() {
-  			axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_bookings.php', {
+  			axios('http://3.27.244.2/admin/rest/api_getall_bookings.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {

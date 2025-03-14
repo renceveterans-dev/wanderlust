@@ -1,7 +1,7 @@
 const itineraryModule = (() => {
 	
 	    async function getAllPlaceAttractions() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_place_attraction.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_place_attraction.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -15,7 +15,7 @@ const itineraryModule = (() => {
             });
         }
         function getAllSpecialTour() {
-            axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_special_tour.php', {
+            axios('http://3.27.244.2/admin/rest/api_getall_special_tour.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -27,7 +27,7 @@ const itineraryModule = (() => {
             });
         }
         async function getAllPlaceLocation() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_place_location.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -42,7 +42,7 @@ const itineraryModule = (() => {
             });
         }
         async function getAllHotelClass() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_hotel_class.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_hotel_class.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -66,7 +66,7 @@ const itineraryModule = (() => {
             });
         }
         async function getAllTourInclusions() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_inclusion.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_inclusion.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -78,7 +78,7 @@ const itineraryModule = (() => {
             });
         }
         async function getAllTourExclusions() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_exclusion.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_exclusion.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -90,7 +90,7 @@ const itineraryModule = (() => {
             });
         }
         async function getAllTransportationServices() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_transportation_service.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_transportation_service.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -111,7 +111,7 @@ const itineraryModule = (() => {
         }
 
         async function getTourCategoryList() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -128,7 +128,7 @@ const itineraryModule = (() => {
             let temp = {};
             temp.id = urlParams.get('id');
             let data = JSON.stringify(temp);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_get_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -174,7 +174,7 @@ const itineraryModule = (() => {
             let temp = {};
             temp.id = urlParams.get('id');
             let data = JSON.stringify(temp);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_booking.php', {
+            await axios('http://3.27.244.2/admin/rest/api_get_booking.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -247,7 +247,7 @@ const itineraryModule = (() => {
             let temp = {};
             temp.id = urlParams.get('id');
             let data = JSON.stringify(temp);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_booking.php', {
+            await axios('http://3.27.244.2/admin/rest/api_get_booking.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -271,7 +271,7 @@ const itineraryModule = (() => {
             let temp = {};
             temp.id = urlParams.get('id');
             let data = JSON.stringify(temp);
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_get_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -290,7 +290,7 @@ const itineraryModule = (() => {
         }
         //Cebu, Bohol, Cebu-Bohol, Palawan
         async function getTourCategoryList() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -303,7 +303,7 @@ const itineraryModule = (() => {
         }
 
         async function getTourTypeList() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_type.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {

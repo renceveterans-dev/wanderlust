@@ -5,8 +5,8 @@
 
         protected $con;
 
-        private $server = "mysql:host=renceveteransdev19047.ipagemysql.com;dbname=wlph";
-        private $user = "wlph_2";
+        private $server = "mysql:host=laurencedb.c5s8iow4k0wi.ap-southeast-2.rds.amazonaws.com;dbname=wlph";
+        private $user = "admin";
         private $pass = "Anncamille09$";
 
 

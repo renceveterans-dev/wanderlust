@@ -16,7 +16,7 @@ var app = createApp({
             this.getTourCategory();
         },
         async getAllQuotations() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_quotation.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_quotation.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -29,7 +29,7 @@ var app = createApp({
             });
         },
         async getTourType() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_type.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -40,7 +40,7 @@ var app = createApp({
             });
         },
         async getTourCategory() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -53,7 +53,7 @@ var app = createApp({
             console.log(item);
             if (confirm("Are you sure? You want to delete this quotation?") == true) {
                 let data = JSON.stringify(item);
-                await axios('https://tours.wanderlustphtravel.com/admin/rest/api_delete_quotation.php', {
+                await axios('http://3.27.244.2/admin/rest/api_delete_quotation.php', {
                     method: 'POST',
                     mode: 'no-cors',
                     data: data

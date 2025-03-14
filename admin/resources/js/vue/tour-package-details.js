@@ -22,7 +22,7 @@
 
   		},
   		getCurrentTourPackage() {
-  			axios('https://tours.wanderlustphtravel.com/admin/rest/api_get_tour_package.php?id='+this.tourId, {
+  			axios('http://3.27.244.2/admin/rest/api_get_tour_package.php?id='+this.tourId, {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -37,7 +37,7 @@
 			});
   		},
   		async getTourType() {
-  			await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_type.php', {
+  			await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -57,7 +57,7 @@
   			return description;
   		},
   		getTourCategory() {
-  			axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+  			axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -77,7 +77,7 @@
   			return description; 
   		},
   		async createTourPackage() {
-  			await axios('https://tours.wanderlustphtravel.com/admin/rest/api_create_tour_package.php', {
+  			await axios('http://3.27.244.2/admin/rest/api_create_tour_package.php', {
 				method: 'POST',
 				mode: 'no-cors',
 				data: {
@@ -102,7 +102,7 @@
   			packageDetails.notes = this.tourNotes;
 
   			let body = JSON.stringify(packageDetails);
-  			axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_tour_package_details.php', {
+  			axios('http://3.27.244.2/admin/rest/api_update_tour_package_details.php', {
 				method: 'POST',
 				mode: 'no-cors',
 				data: body
@@ -119,7 +119,7 @@
   			package.tourId = this.tourId;
   			let body = JSON.stringify(package);
   			console.log(body );
-  			axios('https://tours.wanderlustphtravel.com/admin/rest/api_update_tour_rates.php', {
+  			axios('http://3.27.244.2/admin/rest/api_update_tour_rates.php', {
 				method: 'POST',
 				mode: 'no-cors',
 				data: body
