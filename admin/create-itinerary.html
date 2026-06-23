@@ -149,21 +149,24 @@
                                         @on-select-itinerary="onSelectItinerary">
                                     </itinerary-builder>
                                     <div class="card-footer">
-                                        <h5>Airfare</h5>
+                                        
+                                        
+                                       
+                                        <h5>Rates</h5>
+                                        <br>
                                         <div class="input-group mb-2">
                                             <div class="input-group-prepend">
-                                                <div style="width: 150px;" class="input-group-text">Arrival Flight</div>
+                                                <div style="width: 170px;" class="input-group-text">Arrival Flight Rate</div>
                                             </div>
                                             <input v-model="flightArrivalRate" type="number" class="form-control" placeholder="Enter the flight arrival rates or price">
                                         </div>
                                         <div class="input-group mb-2">
                                             <div class="input-group-prepend">
-                                                <div style="width: 150px;" class="input-group-text">Departure Flight</div>
+                                                <div style="width: 170px;" class="input-group-text">Departure Flight Rates</div>
                                             </div>
                                             <input v-model="flightDepartureRate" type="number" class="form-control" placeholder="Enter the flight departire rates or price">
                                         </div>
                                         <br>
-                                        <h5>Rates</h5>
                                         <p>Total Package: &#8369; {{ displayPackageRate() }} 
                                             <span><br>Rate Per person: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
                                             <span v-if="isAirfareAvailable()"><br>Rate Per person: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with airfare)</span>

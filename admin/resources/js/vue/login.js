@@ -26,7 +26,7 @@ var app = createApp({
         async processLogin(){
 
             let data = JSON.stringify(this.credentials);
-            await axios('http://3.27.244.2/admin/rest/api_login.php', {
+            await axios('rest/api_login.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data

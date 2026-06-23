@@ -220,3 +220,24 @@ body {
 .hotel-selected {
 	border: solid 1px #0e61ba !important;
 }
+
+/* Pagination on booking list page */
+.pagination-container{
+	margin-left: 30px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.pagination-btn{
+    width:35px;
+    height:30px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.pagination-btn:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}

@@ -7,7 +7,7 @@
     define('DB_USER', "wlph"); // db user
     define('DB_PASSWORD', "2023user"); // db password (mention your db password here)
     define('DB_DATABASE', "wlph"); // database name
-    define('DB_SERVER', "localhost"); // db server
+    define('DB_SERVER', "127.0.0.1/wanderlust"); // db server
 
 
     // Valid constant names

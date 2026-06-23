@@ -696,20 +696,19 @@ var app = createApp({
             save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
             save.tourCategoryId = this.itineraryCategoryId;
 
-            let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_package.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
 
-                console.log(response);
-                showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+            // 1. Swap 'axios' for your instance 'apiAgent'
+            // 2. Pass 'save' directly without JSON.stringify()
+            apiAgent.post('api_save_package.php', save)
+                .then((response) => {
+                    console.log(response);
+                    showToastPosition('top-right');
+                })
+                .catch((e) => {
+                    console.error("Error saving quotation:", e);
+                });
         },
         saveQuotation() {
 
@@ -739,22 +738,24 @@ var app = createApp({
             save.tourCategoryId = this.itineraryCategoryId;
 
 
-            let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
 
-                console.log(response);
-                showToastPosition('top-right');
-                let duplcatedId = response.data.data[0].id;
-                setTimeout(() => this.redirect(duplcatedId), 3000);
-            }).catch((e) => {
-                console.log(e);
-            });
+            // Swapped to apiAgent.post and passed 'save' directly
+            apiAgent.post('api_save_quotation.php', save)
+                .then((response) => {
+                    console.log(response);
+                    showToastPosition('top-right');
+                    
+                    // Extracting the ID from the response data array
+                    let duplicatedId = response.data.data[0].id;
+                    
+                    // Redirecting after 3 seconds
+                    setTimeout(() => this.redirect(duplicatedId), 3000);
+                })
+                .catch((e) => {
+                    console.error("Error saving quotation:", e);
+                });
         },
         openAdvanceGenrateRatesDialog() {
             openAdvanceGenrateRatesDialog();

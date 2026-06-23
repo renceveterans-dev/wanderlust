@@ -58,6 +58,7 @@ app.component('itinerary-builder', {
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
                                             <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removePickup(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                                            <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="addEmptyActivity(itinerary, index)"><i class="ik ik-plus f-16 text-primary"></i></button>\
                                         </div>\
                                     </li>\
                                 </ol>\
@@ -73,10 +74,8 @@ app.component('itinerary-builder', {
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
                                             <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeActivity(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                                            <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="addEmptyActivity(itinerary, index)"><i class="ik ik-plus f-16 text-primary"></i></button>\
                                         </div>\
-                                    </li>\
-                                    <li class="dd-item">\
-                                        <button class="btn btn-block mt-2"  @click="addEmptyActivity(itinerary)">Add an empty activity</button>\
                                     </li>\
                                 </ol>\
                                 <ol class="dd-list">\
@@ -88,6 +87,7 @@ app.component('itinerary-builder', {
                                             </div>\
                                             <button  class="btn btn-transparent btn-link center-delete-btn"><i  @click="editActivity($event, itinerary, activity, index)" class="ik ik-edit f-16 text-primary"></i></button>\
                                             <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="removeDropoff(itinerary, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>\
+                                            <button type="button" class="btn btn-transparent btn-link center-delete-btn" @click="addEmptyActivity(itinerary, index)"><i class="ik ik-plus f-16 text-primary"></i></button>\
                                         </div>\
                                     </li>\
                                 </ol>\
@@ -364,7 +364,7 @@ app.component('itinerary-builder', {
             this.$emit('on-change-itinerary-list', this.itineraryList);
             
         },
-        addEmptyActivity(itinerary){
+        addEmptyActivity(itinerary, index = null){
             let selectedDay = itinerary.day;
             this.selectedItinerary = itinerary;
 
@@ -374,21 +374,29 @@ app.component('itinerary-builder', {
             item.label = "PickUp";
             item.id = Math.floor(Math.random() * 1000000);
             console.log(itinerary);
-            itinerary.activityList.push(item);
+
+            if(index == null){
+                itinerary.activityList.push(item);
+            }else{
+                itinerary.activityList.splice(index+1, 0, item);
+            }
+            
             this.$emit('on-change-itinerary-list', this.itineraryList);
         },
         getActivityBudget(itinerary){
             return itinerary.activityBudget;
         },
         getActivityElement(activity) {
-            if (activity.label == "transportation") {
-                return "transportation-element";
-            } else if (activity.label == "PickUp" || activity.label == "DropOff") {
-                return "location-point-element";
-            } else if (activity.label == "Hotel") {
-               return "hotel-element";
-            } else {
-                return "activity-element";
+            if(activity != null){
+                if (activity.label == "transportation") {
+                    return "transportation-element";
+                } else if (activity.label == "PickUp" || activity.label == "DropOff") {
+                    return "location-point-element";
+                } else if (activity.label == "Hotel") {
+                   return "hotel-element";
+                } else {
+                    return "activity-element";
+                }
             }
         },
         isEditingActivity(itinerary, activity) {

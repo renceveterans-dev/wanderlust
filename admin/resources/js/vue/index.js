@@ -14,7 +14,7 @@
 
 			axios.defaults.withCredentials = false;
 	  		axios.defaults.headers.common['Access-Control-Allow-Origin'] = '*';
-	 		axios.get(`http://3.27.244.2/rest/api_get_tour_package.php`,{
+	 		axios.get(`127.0.0.1/wanderlust/rest/api_get_tour_package.php`,{
 	 			headers: {'Content-Type':'application/json',
                     'Access-Control-Allow-Origin':'*',
                     'Access-Control-Allow-Methods':'POST,PATCH,OPTIONS'}, 

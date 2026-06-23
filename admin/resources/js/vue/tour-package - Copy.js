@@ -12,7 +12,7 @@
 	 },
   	methods: {
   		async getTourPackageList() {
-  			await axios('http://3.27.244.2/admin/rest/api_getall_tour_package.php', {
+  			await axios('rest/api_getall_tour_package.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -22,7 +22,7 @@
 			});
   		},
   		async getTourType() {
-  			await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
+  			await axios('rest/api_getall_tour_type.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -42,7 +42,7 @@
   			return description;
   		},
   		getTourCategory() {
-  			axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
+  			axios('rest/api_getall_tour_category.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {
@@ -62,7 +62,7 @@
   			return description; 
   		},
   		async createTourPackage() {
-  			await axios('http://3.27.244.2/admin/rest/api_create_tour_package.php', {
+  			await axios('rest/api_create_tour_package.php', {
 				method: 'POST',
 				mode: 'no-cors',
 				data: {
@@ -85,7 +85,7 @@
   		async updateTourPackage() {
   			console.log(this.currentTour);
   			let body =  encodeURIComponent(JSON.stringify(this.currentTour));
-  			await axios('http://3.27.244.2/admin/rest/api_update_tour_package.php', {
+  			await axios('rest/api_update_tour_package.php', {
 				method: 'POST',
 				data: body
 			}).then((response) => {

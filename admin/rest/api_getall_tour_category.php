@@ -16,7 +16,17 @@
     $db = $database->openConnection();
 
 
-    $sql = "SELECT * FROM tour_category WHERE id > 0 AND deleted = 0";
+    $sql = "SELECT * 
+        FROM tour_category
+        WHERE deleted = 0
+        ORDER BY 
+            CASE
+                WHEN title = 'Flight Booking' THEN 1
+                WHEN title = 'Ferry Booking' THEN 2
+                WHEN title = 'Van Rentals' THEN 3
+                ELSE 4
+            END,
+            title ASC;";
 
     $statement = $db->query($sql); 
     $result = $statement ->fetchAll();

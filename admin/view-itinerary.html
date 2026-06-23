@@ -79,7 +79,7 @@
                                                         <div class="input-group-prepend">
                                                             <div class="input-group-text">Category</div>
                                                         </div>
-                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" >
+                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" :disabled="true">
                                                             <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id" selected>{{ tourCategory.title }}</option>
                                                         </select>
                                                     </div>
@@ -185,8 +185,17 @@
                                         </div>
                                         <br>
                                     </div>
-                                    <itinerary-builder v-else ref="itineraryBuilder" :itinerary-data="itineraryData" :guest-count="10" @on-change-itinerary-list="onChangeItineraryList" @on-select-itinerary="onSelectItinerary">
-                                    </itinerary-builder> 
+                                    <!-- Itinerary Editing Enable -->
+                                    <div v-else >
+                                       <itinerary-builder ref="itineraryBuilder" 
+                                                :itinerary-data="itineraryData" 
+                                                :guest-count="10" 
+                                                @on-change-itinerary-list="onChangeItineraryList" 
+                                                @on-select-itinerary="onSelectItinerary">
+                                        </itinerary-builder>
+                                    </div>
+                                   
+
                                     <div class="card-footer">
                                         <h5>Airfare</h5>
                                         <div class="input-group mb-2">
@@ -916,6 +925,7 @@
     <script src="resources/js/vue/component/side-navigation.js"></script>
     <script src="resources/js/vue/component/location-input-text.js"></script>
     <script src="resources/js/vue/component/itinerary-builder.js"></script>
+    <script src="resources/js/vue/component/itinerary-flight-builder.js"></script>
     <script>
     app.use(sortablejs);
     app.mount('#app');

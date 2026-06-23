@@ -167,6 +167,37 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Package Publish Rate</div>
+                                                        </div>
+                                                        <input v-model="packagePublishRate" type="text" class="form-control" placeholder="Enter page url">
+                                                    </div>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-8">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Package Custom Rate</div>
+                                                        </div>
+                                                        <input v-model="packageCustomRate" type="text" class="form-control" placeholder="Enter page url">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class=" mb-2 mr-sm-2">
+                                                        <div class="card-header-right">
+                                                            <div class="custom-control custom-switch">
+                                                                <input v-model="packageCustomRateEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
+                                                                <label class="custom-control-label" for="switch1">Enable Custom Rate</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="card-header pr-2" style="position: relative;    margin-right: 20px;">

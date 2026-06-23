@@ -5,14 +5,14 @@
 
         protected $con;
 
-        private $server = "mysql:host=laurencedb.c5s8iow4k0wi.ap-southeast-2.rds.amazonaws.com;dbname=wlph";
-        private $user = "admin";
-        private $pass = "Anncamille09$";
+        // private $server = "mysql:host=laurencedb.c5s8iow4k0wi.ap-southeast-2.rds.amazonaws.com;dbname=wlph";
+        // private $user = "admin";
+        // private $pass = "Anncamille09$";
 
 
-/*        private $server = "mysql:host=localhost;dbname=ojtrms_db";
+        private $server = "mysql:host=localhost;dbname=wlph";
         private $user = "root";
-        private $pass = "";*/
+        private $pass = "";
      
         
         private $options  = array(

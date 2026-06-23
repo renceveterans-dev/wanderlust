@@ -2,38 +2,77 @@ const { createApp } = Vue
 
 var app = createApp({
     created() {
-        this.getTourPackageList();
+        
+       
     },
     mounted() {
         this.getTourType();
         this.getTourCategory()
 
         initializeDatePickers();
+
+        // pagination defaults
+        this.currentPage = 1;
+        this.limit = 10;
+        this.totalPages = 0;
+        this.tourTypeId = 0;
+        this.tourCategoryId = 0;
+
+        this.getTourPackageList();
     },
     methods: {
         async getTourPackageList() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_package.php', {
-                method: 'GET',
-                mode: 'no-cors',
+            this.isTableLoaded = false;
+            
+            // Using apiAgent.get with a clean params configuration object
+            await apiAgent.get('api_getall_tour_package.php', {
+                params: {
+                    page: this.currentPage,
+                    limit: this.limit,
+                    tourTypeId: this.tourTypeId,
+                    tourCategoryId: this.tourCategoryId,
+                    search: this.searchKeyword
+                }
             }).then((response) => {
-                this.tourPackageList = response.data.data;
-                this.filteredTourPackageList = this.tourPackageList;
-                console.log(this.tourPackageList);
+                if (response.data && response.data.data) {
+                    this.tourPackageList = response.data.data;
+                    this.filteredTourPackageList = this.tourPackageList;
+                    
+                    // Safe fallback check to prevent crashes if pagination object is missing
+                    this.totalPages = response.data.pagination ? response.data.pagination.total_pages : 1;
+                    
+                    console.log(this.tourPackageList);
+                }
                 this.isTableLoaded = true;
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Package Fetch Error: ", e);
+                this.isTableLoaded = true; // Stop the loader even if the request fails
             });
+        },
+        nextPage() {
+            if (this.currentPage < this.totalPages) {
+                this.currentPage++;
+                this.getTourPackageList();
+            }
+        },
+        previousPage() {
+            if (this.currentPage > 1) {
+                this.currentPage--;
+                this.getTourPackageList();
+            }
         },
         async getTourType() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                this.tourTypeList = response.data.data;
+            // Updated to use your global apiAgent instance
+            await apiAgent.get('api_getall_tour_type.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    this.tourTypeList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Type Fetch Error: ", e);
             });
         },
+
         getTourTypeById(item) {
             let description = "";
             let tourTypeArr = [];
@@ -41,17 +80,23 @@ var app = createApp({
                 return "";
             }
             tourTypeArr = this.tourTypeList.filter(tourType => tourType.id == item.tourTypeId);
-            description = tourTypeArr[0].description;
+            
+            // Safe array bounds check to prevent crashing if a type isn't matched
+            if (tourTypeArr.length > 0) {
+                description = tourTypeArr[0].description;
+            }
             return description;
         },
+
         getTourCategory() {
-            axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                this.tourCategoryList = response.data.data;
+            // Swapped to apiAgent.get and dropped 'no-cors' code configurations
+            apiAgent.get('api_getall_tour_category.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    this.tourCategoryList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Category Fetch Error: ", e);
             });
         },
         getTourCategoryById(item) {
@@ -65,7 +110,7 @@ var app = createApp({
             return description;
         },
         async createTourPackage() {
-            await axios('http://3.27.244.2/admin/rest/api_create_tour_package.php', {
+            await axios('rest/api_create_tour_package.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: {
@@ -82,23 +127,20 @@ var app = createApp({
         },
         async deletePackage(item) {
             console.log(item);
-            if (confirm("Are you sure? You want to delete this package?") == true) {
-                let data = JSON.stringify(item);
-                await axios('http://3.27.244.2/admin/rest/api_delete_tour_package.php', {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    data: data
-                }).then((response) => {
+            if (confirm("Are you sure? You want to delete this package?") === true) {
+                
+                // apiAgent.post sends the payload cleanly as JSON under the hood
+                await apiAgent.post('api_delete_tour_package.php', item)
+                .then((response) => {
                     showToastPosition('top-right');
-                    //closeUpdateAttractionDialog();
+                    // closeUpdateAttractionDialog();
                     this.getTourPackageList();
-                    
                 }).catch((e) => {
-                    console.log(e);
+                    console.error("Delete Package Error: ", e);
                 });
             } 
         },
-         initializeDatePickers(){
+        initializeDatePickers(){
              initializeDatePickers();
          },
         openTourPackageDialog(data) {
@@ -119,7 +161,7 @@ var app = createApp({
         async updateTourPackage() {
             console.log(this.currentTour);
             let body = encodeURIComponent(JSON.stringify(this.currentTour));
-            await axios('http://3.27.244.2/admin/rest/api_update_tour_package.php', {
+            await axios('rest/api_update_tour_package.php', {
                 method: 'POST',
                 data: body
             }).then((response) => {
@@ -166,23 +208,27 @@ var app = createApp({
         },
         onTourTypeChange(item) {
             console.log(item);
-            this.filteredTourPackageList = this.tourPackageList.filter(tour => {
-                if(this.tourTypeId && this.tourCategoryId){
-                    return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
-                }else{
-                    return tour.tourTypeId == this.tourTypeId;
-                }
-            });
+            this.currentPage = 1;
+            this.getTourPackageList();
+            // this.filteredTourPackageList = this.tourPackageList.filter(tour => {
+            //     if(this.tourTypeId && this.tourCategoryId){
+            //         return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
+            //     }else{
+            //         return tour.tourTypeId == this.tourTypeId;
+            //     }
+            // });
         },
         onTourCategoryChange(item) {
             console.log(item);
-            this.filteredTourPackageList = this.tourPackageList.filter(tour => {
-                if(this.tourTypeId && this.tourCategoryId){
-                    return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
-                }else{
-                    return tour.tourCategoryId == this.tourCategoryId;
-                }
-            });
+            this.currentPage = 1;
+            this.getTourPackageList();
+            // this.filteredTourPackageList = this.tourPackageList.filter(tour => {
+            //     if(this.tourTypeId && this.tourCategoryId){
+            //         return tour.tourTypeId == this.tourTypeId && tour.tourCategoryId == this.tourCategoryId;
+            //     }else{
+            //         return tour.tourCategoryId == this.tourCategoryId;
+            //     }
+            // });
         },
         onSearch(event){
             let searchParam = event.target.value;
@@ -281,12 +327,16 @@ var app = createApp({
         },
         convertStringToJson(value) {
             try{
-                 return JSON.parse(value.replace("\\", ""));
+                let newValue = this.replaceEmptyQuotes(value);
+                 return JSON.parse(newValue.replace("\\", ""));
              }catch(e){
                 console.log(e);
                 return {};
              }
            
+        },
+        replaceEmptyQuotes(input) {
+            return input.replace(/(?<!:)(?<!\w)""(?!\w)/g, '"');
         },
         isItineraryNextLine(activityList, index){
             let isNextLine = false;
@@ -363,7 +413,7 @@ var app = createApp({
             console.log(create);
 
             let data = JSON.stringify(create);
-            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
+            await axios('rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -394,8 +444,8 @@ var app = createApp({
             filteredTourPackageList:[],
             tourCategoryList: [],
             tourTypeList: [],
-            tourCategoryId: null,
-            tourTypeId: null,
+            tourCategoryId: 0,
+            tourTypeId: 0,
             selectedItinerary: {},
             selectedItineraryList: [],
             selectedPickUpLocationList: [],
@@ -425,7 +475,11 @@ var app = createApp({
             },
             isTableLoaded: false,
             searchParam: "",
-            tourCategory: TOUR_CATEGORY
+            tourCategory: TOUR_CATEGORY,
+            currentPage: 1,
+            limit:  10,
+            totalPages: 0,
+            searchKeyword: '',
         }
     },
     components: {

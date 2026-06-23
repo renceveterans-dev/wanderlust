@@ -789,7 +789,7 @@ var app = createApp({
             let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
+            axios('rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data

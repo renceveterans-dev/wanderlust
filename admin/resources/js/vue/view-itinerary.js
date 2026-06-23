@@ -300,9 +300,6 @@ var app = createApp({
             //this.itineraryActivityList = Object.assign({}, this.itineraryElementList);
             this.itineraryActivityList = this.convertStringToJson(JSON.stringify(this.itineraryElementList));
         },
-        convertStringToJson(value) {
-            return JSON.parse(value.replace("\\", ""));
-        },
         onSelectLocationGroup(event) {
             let location = event.target.value;
             let checked = event.target.checked;
@@ -442,30 +439,37 @@ var app = createApp({
 
                 });
 
+                let x = 0;
                 itinerary.activityList.forEach((activity) => {
 
-                    if(activity.label == "activity"){
-                        let item = {}
-                        item.title = activity.title;
-                        item.rate = activity.entranceFee_local;
-                        item.parking = activity.parkingFee;
-                        item.others = activity.environmentalFee;
-                        item.code = activity.code;
-                        breakdown.entranceFeeList.push(item);
+                    if(activity != null){
 
-                        if (activity.title == "10,000 Roses Cafe and Restaurant") {
-                            breakdown.tollFee += 180;
-                            breakdown.transportation += 700;
+                        if(activity.label == "activity"){
+                            let item = {}
+                            item.title = activity.title;
+                            item.rate = activity.entranceFee_local;
+                            item.parking = activity.parkingFee;
+                            item.others = activity.environmentalFee;
+                            item.code = activity.code;
+                            breakdown.entranceFeeList.push(item);
+
+                            if (activity.title == "10,000 Roses Cafe and Restaurant") {
+                                breakdown.tollFee += 180;
+                                breakdown.transportation += 700;
+                            }
+
+                            breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * this.getGuestCount();
+                            breakdown.parking += parseFloat(activity.parkingFee);
+
+                            itinerary.activityBudget = breakdown.entranceFee;
+
+                            this.checkSpecialTour(activity);
                         }
-
-                        breakdown.entranceFee += (parseFloat(activity.entranceFee_local) + parseFloat(activity.environmentalFee)) * this.getGuestCount();
-                        breakdown.parking += parseFloat(activity.parkingFee);
-
-                        itinerary.activityBudget = breakdown.entranceFee;
-
-                        this.checkSpecialTour(activity);
+                    }else {
+                        itinerary.activityList.splice(x, 1);
                     }
 
+                    x++
                 });
 
                 itinerary.guideFeeList.forEach((guide) => {
@@ -690,7 +694,7 @@ var app = createApp({
             closeAdvanceGenrateRatesDialog();
 
         },
-        saveAsPackage() {
+        async saveAsPackage() {
 
             if (this.itineraryTitle == "") {
                 return alert("Please enter title.");
@@ -710,22 +714,19 @@ var app = createApp({
             save.tourTypeId = this.itineraryTourTypeId;
             save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
 
-            let data = JSON.stringify(save);
-            console.log("saving quotation . . . .");
+            console.log("saving package . . . .");
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_package.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
 
+            try {
+                const response = await apiAgent.post('api_save_package.php', save);
                 console.log(response);
                 showToastPosition('top-right');
                 setTimeout(() => this.viewPackage(response.data.data[0]), 3000);
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error saving package:", e);
+            }
         },
-        saveQuotation() {
+        async saveQuotation() {
 
             if (this.itineraryTitle == "") {
                 return alert("Please enter title.");
@@ -752,21 +753,16 @@ var app = createApp({
             save.packageNetRate = this.packageNetRate;
             save.packagePerPersonRate = this.packagePerPersonRate;
 
-
-            let data = JSON.stringify(save);
             console.log("saving quotation . . . .");
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
 
+            try {
+                const response = await apiAgent.post('api_save_quotation.php', save);
                 console.log(response);
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error saving quotation:", e);
+            }
         },
         openAdvanceGenrateRatesDialog() {
             openAdvanceGenrateRatesDialog();
@@ -875,11 +871,13 @@ var app = createApp({
                 this.itineraryList.forEach((itinerary) => {
                     itinerary.activityList.forEach((activity) => {
                         //console.log("activity : "+activity.title+"|"+activity.attractionId)
-                        if(activity.attractionId){
-                            if (inclusion.attractionId == activity.attractionId) {
-                                if(!temp.includes(inclusion.title)){
-                                    temp.push(inclusion.title);
-                                    this.itineraryInclusion.push(inclusion);
+                        if(activity != null){
+                            if(activity.attractionId){
+                                if (inclusion.attractionId == activity.attractionId) {
+                                    if(!temp.includes(inclusion.title)){
+                                        temp.push(inclusion.title);
+                                        this.itineraryInclusion.push(inclusion);
+                                    }
                                 }
                             }
                         }
@@ -926,7 +924,19 @@ var app = createApp({
             return "Adult: "+item.adult+", Child/Senior: "+item.child+", Infant: "+item.infant;
         },
         copyItineraryToClipboard() {
-            copyItineraryToClipboard();
+            //copyItineraryToClipboard();
+
+             let html = document.getElementById("itinerary-summary");
+            const clipboardItem = new ClipboardItem({
+                "text/plain": new Blob(
+                    [html.innerText], { type: "text/plain" }
+                ),
+                "text/html": new Blob(
+                    [html.outerHTML], { type: "text/html" }
+                ),
+            });
+
+            navigator.clipboard.write([clipboardItem]);
         },
         checkSpecialTour(activity) {
             if (activity.location == "Bantayan") {
@@ -986,18 +996,15 @@ var app = createApp({
             update.packageNetRate = this.packageNetRate;
             update.packagePerPersonRate = this.packagePerPersonRate;
             update.tourCategoryId = this.itineraryCategoryId;
-              console.log(update);
-            let data = JSON.stringify(update);
-            await axios('http://3.27.244.2/admin/rest/api_update_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            console.log(update);
+
+            try {
+                const response = await apiAgent.post('api_update_quotation.php', update);
                 console.log("Quotation updated.");
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error updating quotation:", e);
+            }
         },
         openDuplicateQuotatationDialog() {
             openDuplicateQuotatationDialog();
@@ -1037,22 +1044,17 @@ var app = createApp({
             save.tourCategoryId = this.itineraryCategoryId;
             console.log(save);
 
-            let data = JSON.stringify(save);
-            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-                console.log("Quotation successfully duplcated.");
+            try {
+                const response = await apiAgent.post('api_save_quotation.php', save);
+                console.log("Quotation successfully duplicated.");
                 closeDuplicateQuotatationDialog();
                 showToastPosition('top-right');
                 setTimeout(() => this.viewItinerary(response.data.data[0]), 3000);
-
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error copying quotation:", e);
+            }
         },
-        proceedBook() {
+        async proceedBook() {
 
             console.log("proceed booking..");
 
@@ -1105,32 +1107,22 @@ var app = createApp({
             book.tourCategoryId = this.itineraryCategoryId;
             book.status = "Active";
 
-
             console.log(book);
 
-            let data = JSON.stringify(book);
-            axios('http://3.27.244.2/admin/rest/api_save_booking.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            try {
+                const response = await apiAgent.post('api_save_booking.php', book);
                 let result = response.data.data[0];
                 console.log(result);
             
                 if(result != undefined){
-
                     showAlertToast(ALERT_SUCCESS, 'top-right', 'Booking success!', 'Your Booking is successfully booked!');
                     setTimeout(() => this.viewBooking(response.data.data[0]), 3000);
-                }else{
-                     //showDangerToast();
-                   showAlertToast(ALERT_DANGER, 'top-right', 'Booking Failed', 'Booking is already exists!');
+                } else {
+                    showAlertToast(ALERT_DANGER, 'top-right', 'Booking Failed', 'Booking is already exists!');
                 }
-               
-
-
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error proceeding with booking:", e);
+            }
         },
         validateBookingDetails() {
             if (this.itineraryTitle == "") {
@@ -1267,7 +1259,7 @@ var app = createApp({
             itineraryItems: [],
             itineraryBreakdown: [],
             itineraryActivityList: [],
-            itineraryCategoryId: 2,
+            itineraryCategoryId: 4,
             duplicateTitle: "",
             duplicateStartDate: null,
             duplicateEndDate: null,

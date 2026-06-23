@@ -228,7 +228,7 @@
                                                     <div class="input-group-prepend">
                                                         <div class="input-group-text w-label-lg">Pickup Location:</div>
                                                     </div>
-                                                    <input v-model="pickupLocation" autocomplete="off" type="text" class="form-control required" id="pickupLocation" placeholder="Enter Start date">
+                                                    <input v-model="pickupLocation" autocomplete="off" type="text" class="form-control required" id="pickupLocation" placeholder="Enter Pickup Location">
                                                 </div>
                                             </div>
                                         </div>
@@ -309,6 +309,7 @@
                                     <div class="card-header pb-0" style="position: relative;">
                                         <h6>Statement of Account</h6>
                                         <div class="card-header-right">
+                                            <button type="button" class="btn btn-transparent btn-link" @click="calculateStatementOfAccount()"><i class="ik ik-plus"></i>Calculate</button>
                                             <button type="button" class="btn btn-transparent btn-link" @click="addPTermsOFPaymentItem"><i class="ik ik-plus"></i>Add Payment Term Item</button>
                                         </div>
 
@@ -342,6 +343,11 @@
                                                 </tbody>
                                             </table>
                                         </div>
+
+                                        <div id="statement-of-account-error-message" v-if="!isTermsOfPaymentTotalValid" class="text-danger">
+                                            Terms of Payment total must equal Package Rate Total Amount.
+                                        </div>
+
                                     </div>
                                     <div class="card-body">
                                         <ul class="nav nav-pills custom-pills" id="pills-tab" role="tablist">
@@ -528,11 +534,51 @@
                                                 </div>
                                             </div>
                                             <div class="tab-pane fade" id="guests-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
-                                                <div class="card-body">
-                                                    <div class="mb-2">
-                                                        <div class=""><label>List of Guets(s)</label></div>
+                                                <div class="card-header pb-0" style="position: relative;">
+                                                    <label>List of Guets(s)</label>
+                                                    <div class="card-header-right">
+                                                        <button type="button" class="btn btn-transparent btn-link" @click="addGuestItem()"><i class="ik ik-plus"></i>Add Item</button>
                                                     </div>
-                                                    <textarea v-model="itineraryGuestList" type="text" class="form-control" placeholder="Enter Guests Lists" row="30" style="height:300px;"></textarea>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="table-responsive">
+                                                        <table class="table table-hover mb-0">
+                                                            <tbody id="reports-items-body">
+                                                                <tr v-for="(item, index) in itineraryGuestList" class="report-item">
+                                                                    <td class="w-40p">
+                                                                        <input v-model="item.guestName" type="text" class="form-control required" min="0" placeholder="Guest Name">
+                                                                    </td>
+                                                                    <td>
+                                                                        <select v-model="item.gender">
+                                                                            <option value="NA">NA</option>
+                                                                            <option value="F">Female</option>
+                                                                            <option value="M">Male</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td style="width: 100px;">
+                                                                        <input v-model="item.age" type="text" class="form-control" placeholder="Age">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input v-model="item.address" autocomplete="off" type="text" class="form-control" placeholder="Address">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input v-model="item.contact" autocomplete="off" type="text" class="form-control" placeholder="Contact">
+                                                                    </td>
+                                                                     <td>
+                                                                        <select v-model="item.label" class="form-control" placeholder="Contact">
+                                                                            <option value="Adult">Adult</option>
+                                                                            <option value="Child">Child</option>
+                                                                            <option value="Infant">Infant</option>
+                                                                        </select>
+                                                                    </td>
+                                                                    <td class="action-buttons">
+                                                                        <button type="button" class="btn btn-transparent btn-link" @click="removeGuestItem($event, index)"><i class="ik ik-trash-2 f-16 text-red"></i></button>
+                                                                    </td>
+                                                                </tr>
+                                                                
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div class="tab-pane fade" id="remarks-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
@@ -1185,7 +1231,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Start Date:</div>
                                         </div>
-                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="tourStartDate" data-toggle="datetimepicker" data-target="#tourStartDate" placeholder="Enter Start date">
+                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="duplicateTourStartDate" data-toggle="datetimepicker" data-target="#duplicateTourStartDate" placeholder="Enter Start date">
                                     </div>
                                 </div>
                                 <div class="col-lg-12">
@@ -1193,7 +1239,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">End Date: </div>
                                         </div>
-                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="tourEndDate" data-toggle="datetimepicker" data-target="#tourEndDate" placeholder="Enter end date">
+                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="duplicateTourEndDate" data-toggle="datetimepicker" data-target="#duplicateTourEndDate" placeholder="Enter end date">
                                     </div>
                                 </div>
                             </div>
@@ -1203,7 +1249,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">No.Guest</div>
                                         </div>
-                                        <input v-model="duplicateGuestCount" @input="onGuestCountChange($event)" type="number" class="form-control" placeholder="Enter guests count">
+                                        <input v-model="duplicateGuestCount" type="number" class="form-control" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

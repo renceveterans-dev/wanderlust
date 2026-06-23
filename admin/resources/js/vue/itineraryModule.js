@@ -1,55 +1,56 @@
-const itineraryModule = (() => {
-	
-	    async function getAllPlaceAttractions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_attraction.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
+// =========================================================================
+// 1. GLOBAL MULTI-SERVER ENVIRONMENT DETECTOR (Place outside/above the module)
+// =========================================================================
+const IS_LOCAL_ENV = window.location.hostname === 'localhost';
 
-            	var App = app._instance;
+// Base directory layout configuration selector
+const apiAgent = axios.create({
+    baseURL: IS_LOCAL_ENV 
+        ? HOME_PATH_LOCAL  // Update with your local subfolder path
+        : HOME_PATH_PROD   // Falls back safely to current domain on production live server
+});
+
+// =========================================================================
+// 2. REFACTORED ITINERARY MODULE 
+// =========================================================================
+const itineraryModule = (() => {
+    
+        async function getAllPlaceAttractions() {
+            // Replaced raw axios with configured apiAgent instance mapping
+            await apiAgent.get('api_getall_place_attraction.php')
+            .then((response) => {
+                var App = app._instance;
                 App.data.placeAttractionList = response.data.data;
                 console.log(App.data.placeAttractionList);
                 App.ctx.setActivityList();
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
+
         function getAllSpecialTour() {
-            axios('http://3.27.244.2/admin/rest/api_getall_special_tour.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-            	var App = app._instance;
+            apiAgent.get('api_getall_special_tour.php')
+            .then((response) => {
+                var App = app._instance;
                 App.data.specialTourList = response.data.data;
-               
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
+
         async function getAllPlaceLocation() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
+            await apiAgent.get('api_getall_place_location.php')
+            .then((response) => {
                 var App = app._instance;
                 App.data.placeLocationList = response.data.data;
                 App.data.locationPointList = App.data.placeLocationList.filter(location => {
-	                return location.label == "location_point";
-	            });
-                //console.log(placeLocationList);
-            }).catch((e) => {
-                console.log(e);
-            });
+                    return location.label == "location_point";
+                });
+            }).catch((e) => console.error(e));
         }
+
         async function getAllHotelClass() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_hotel_class.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-            	var App = app._instance;
+            await apiAgent.get('api_getall_hotel_class.php')
+            .then((response) => {
+                var App = app._instance;
                 App.data.hotelClassList = response.data.data;
                 App.data.hotelClassList.forEach((hotelClass) => {
-                    //console.log(hotelClass);
                     let hotel = {};
                     hotel.id = hotelClass.id;
                     hotel.class = hotelClass.description;
@@ -61,45 +62,31 @@ const itineraryModule = (() => {
                     hotel.tourCategoryId = hotelClass.tourCategoryId;
                     App.data.itineraryHotelClassList.push(hotel);
                 });
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
-        async function getAllTourInclusions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_inclusion.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-            	var App = app._instance;
-                App.data.tourInclusionList = response.data.data;
-				//console.log(App.data.tourInclusionList);
-            }).catch((e) => {
-                console.log(e);
-            });
-        }
-        async function getAllTourExclusions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_exclusion.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-            	var App = app._instance;
-                App.data.tourExclusionList = response.data.data;
-				//console.log(App.data.tourInclusionList);
-            }).catch((e) => {
-                console.log(e);
-            });
-        }
-        async function getAllTransportationServices() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_transportation_service.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-            	var App = app._instance;
-                App.data.transportationServiceList = response.data.data;
 
-            }).catch((e) => {
-                console.log(e);
-            });
+        async function getAllTourInclusions() {
+            await apiAgent.get('api_getall_tour_inclusion.php')
+            .then((response) => {
+                var App = app._instance;
+                App.data.tourInclusionList = response.data.data;
+            }).catch((e) => console.error(e));
+        }
+
+        async function getAllTourExclusions() {
+            await apiAgent.get('api_getall_tour_exclusion.php')
+            .then((response) => {
+                var App = app._instance;
+                App.data.tourExclusionList = response.data.data;
+            }).catch((e) => console.error(e));
+        }
+
+        async function getAllTransportationServices() {
+            await apiAgent.get('api_getall_transportation_service.php')
+            .then((response) => {
+                var App = app._instance;
+                App.data.transportationServiceList = response.data.data;
+            }).catch((e) => console.error(e));
         }
 
         function getGuestCount(){
@@ -107,40 +94,31 @@ const itineraryModule = (() => {
             let adultCount = App.data.itineraryGuestCount.adult;
             let childCount = App.data.itineraryGuestCount.child;
             let infantCount = App.data.itineraryGuestCount.infant;
-            return parseInt(adultCount) +  parseInt(childCount) +  parseInt(infantCount);
+            return parseInt(adultCount) + parseInt(childCount) + parseInt(infantCount);
         }
 
         async function getTourCategoryList() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
+            await apiAgent.get('api_getall_tour_category.php')
+            .then((response) => {
                 var App = app._instance;
                 App.data.tourCategoryList = response.data.data;
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
 
         async function getQuotation() {   
             const urlParams = new URLSearchParams(window.location.search);
-    
-            let temp = {};
-            temp.id = urlParams.get('id');
-            let data = JSON.stringify(temp);
-            await axios('http://3.27.244.2/admin/rest/api_get_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            let temp = { id: urlParams.get('id') };
+            
+            // Notice: apiAgent.post cleanly accepts payloads without manual stringify configurations
+            await apiAgent.post('api_get_quotation.php', temp)
+            .then((response) => {
                 var App = app._instance;
                 App.data.id = urlParams.get('id');
 
                 console.log("retrieving data from quotation. ...");
                 let itinerary = response.data.data;
-                console.log(itinerary);
                 App.data.itineraryData = itinerary;
-                App.data.pageTitle = "View Quotation - '" + itinerary.title + "'";
+                App.data.pageTitle = (itinerary.tourCategoryId == 24 ? "View Flight Quotation" : "View Quotation - '") + itinerary.title + "'";
                 setPageTitle(itinerary.title);
                 App.data.itineraryTitle = itinerary.title;
                 App.data.itineraryStartDate = itinerary.startDate;
@@ -150,45 +128,34 @@ const itineraryModule = (() => {
                 App.data.itineraryGuestCount.infant = itinerary.infant;
                 App.data.itineraryCategoryId = itinerary.tourCategoryId;
 
-                App.data.packageNetRate = 0,
-                App.data.packagePerPersonRate = 0,
+                App.data.packageNetRate = 0;
+                App.data.packagePerPersonRate = 0;
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
-                App.data.itineraryAdvanceRateList =App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
+                App.data.itineraryAdvanceRateList = App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.itineraryCount = App.data.itineraryList.length;
 
-
-                console.log(App.data.itineraryList);
                 setTourStartDate(itinerary.startDate);
                 setTourEndDate(itinerary.endDate);
                 setTourCategoryId(itinerary.tourCategoryId);
-                //console.log(App.data.itineraryAdvanceRateList);
-
-
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
+
         async function getBooking() {
             const urlParams = new URLSearchParams(window.location.search);
-    
-            let temp = {};
-            temp.id = urlParams.get('id');
-            let data = JSON.stringify(temp);
-            await axios('http://3.27.244.2/admin/rest/api_get_booking.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            let temp = { id: urlParams.get('id') };
+            
+            await apiAgent.post('api_get_booking.php', temp)
+            .then((response) => {
                 var App = app._instance;
                 App.data.id = urlParams.get('id');
                 console.log("retrieving data from booking....");
                 let itinerary = response.data.data;
-                //console.log(itinerary);
+                
                 App.data.itineraryData = itinerary;
-
                 App.data.itineraryTitle = itinerary.title;
                 setPageTitle(itinerary.title);
                 App.data.itineraryDescription = itinerary.description;
+                App.data.itineraryBookingReference = itinerary.bookingReference;
                 App.data.itineraryStartDate = itinerary.startDate;
                 App.data.itineraryEndDate = itinerary.endDate;
                 App.data.itineraryGuestName = itinerary.guestName;
@@ -207,13 +174,22 @@ const itineraryModule = (() => {
                 App.data.packageNetRate = itinerary.packageRate;
                 App.data.packagePerPersonRate = itinerary.packagePerPersonRate;
                 App.data.itineraryInclusion = App.ctx.convertStringToJson(itinerary.itineraryInclusion);
+
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
                 App.data.itineraryAdvanceRateList = App.ctx.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 App.data.termsOfPaymentList = App.ctx.convertStringToJson(itinerary.termsOfPaymentList);
-
                 App.data.itineraryCount = App.ctx.itineraryList.length;
 
-                App.data.itineraryGuestList = itinerary.guestList;
+                try {
+                    if (itinerary && itinerary.guestList) {
+                        App.data.itineraryGuestList = App.ctx.convertStringToJson(itinerary.guestList);
+                    } else {
+                        App.data.itineraryGuestList = [];
+                    }
+                } catch (error) {
+                    console.error("Invalid guest list JSON:", error);
+                    App.data.itineraryGuestList = [];
+                }
                 App.data.itineraryRemarks = itinerary.remarks;
                
                 setTourCategoryId(itinerary.tourCategoryId);
@@ -225,113 +201,77 @@ const itineraryModule = (() => {
                 setDropoffTime(itinerary.dropoffTime);
 
                 App.data.packageItemList = App.ctx.convertStringToJson(itinerary.packageItemList);
-                App.data.packageRateTotalAmount = App.ctx.packageItemList.packageRateTotalAmount;
+                App.data.packageRateTotalAmount = Number(App.ctx.packageItemList.packageRateTotalAmount.toFixed(2));
                 
-
-                App.data.packageIncome = App.ctx.convertStringToJson(itinerary.packageIncome);
+                App.data.packageIncome = App.ctx.convertStringToJson(itinerary.packageIncome+"");
                 App.data.transactionReportList = App.ctx.convertStringToJson(itinerary.reports);
-                console.log(itinerary);
-                console.log(itinerary);
 
                 setupStatementOfAccountBalance(App.data.packageRateTotalAmount);
-
-                
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
 
         async function getBookingItineraryList() {
             const urlParams = new URLSearchParams(window.location.search);
-    
-            let temp = {};
-            temp.id = urlParams.get('id');
-            let data = JSON.stringify(temp);
-            await axios('http://3.27.244.2/admin/rest/api_get_booking.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            let temp = { id: urlParams.get('id') };
+            
+            await apiAgent.post('api_get_booking.php', temp)
+            .then((response) => {
                 var App = app._instance;
                 App.data.id = urlParams.get('id');
-                console.log("retrieving itinerary only...");
                 let itinerary = response.data.data;
-                //console.log(itinerary);
                 App.data.itineraryData = itinerary;
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
-
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
 
         async function getQuotationItineraryList() {
             const urlParams = new URLSearchParams(window.location.search);
-    
-            let temp = {};
-            temp.id = urlParams.get('id');
-            let data = JSON.stringify(temp);
-            await axios('http://3.27.244.2/admin/rest/api_get_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            let temp = { id: urlParams.get('id') };
+            
+            await apiAgent.post('api_get_quotation.php', temp)
+            .then((response) => {
                 var App = app._instance;
                 App.data.id = urlParams.get('id');
-                console.log("retrieving itinerary only...");
                 let itinerary = response.data.data;
-                //console.log(itinerary);
                 App.data.itineraryData = itinerary;
                 App.data.itineraryList = App.ctx.convertStringToJson(itinerary.itineraryList);
-
-            }).catch((e) => {
-                console.log(e);
-            });
-        }
-        //Cebu, Bohol, Cebu-Bohol, Palawan
-        async function getTourCategoryList() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                var App = app._instance;
-               App.data.tourCategoryList = response.data.data;
-               //console.log(App.data.tourCategoryList);
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
 
         async function getTourTypeList() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                 var App = app._instance;
-                //console.log(response.data.data);
+            await apiAgent.get('api_getall_tour_type.php')
+            .then((response) => {
+                var App = app._instance;
                 App.data.tourTypeList = response.data.data;
-            }).catch((e) => {
-                console.log(e);
-            });
+            }).catch((e) => console.error(e));
         }
-	return {
-         getQuotationItineraryList:getQuotationItineraryList,
+
+        async function getAirportList() {
+            await apiAgent.get('api_getall_airport_list.php')
+            .then((response) => {
+                 var App = app._instance;
+                App.data.airportList = response.data.data;
+            }).catch((e) => console.error(e));
+        }
+
+        
+    return {
+         getQuotationItineraryList: getQuotationItineraryList,
          getTourTypeList: getTourTypeList,
          getTourCategoryList: getTourCategoryList,
          getBooking: getBooking,
          getBookingItineraryList: getBookingItineraryList,
          getQuotation: getQuotation,
          getGuestCount: getGuestCount,
-         getTourCategoryList:  getTourCategoryList,
-		 getAllPlaceAttractions: getAllPlaceAttractions,
-		 getAllSpecialTour: getAllSpecialTour,
-	     getAllPlaceLocation: getAllPlaceLocation,
-		 getAllHotelClass:  getAllHotelClass,
-	     getAllTourInclusions: getAllTourInclusions,
-		 getAllTransportationServices: getAllTransportationServices,
-	}
+         getAllPlaceAttractions: getAllPlaceAttractions,
+         getAllSpecialTour: getAllSpecialTour,
+         getAllPlaceLocation: getAllPlaceLocation,
+         getAllHotelClass: getAllHotelClass,
+         getAllTourInclusions: getAllTourInclusions,
+         getAllTransportationServices: getAllTransportationServices,
+         getAirportList: getAirportList
+    }
 })();
-
 
 function setPageTitle(value) {
     $(".header-subtitle").html(value);

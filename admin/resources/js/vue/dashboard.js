@@ -10,7 +10,7 @@
 	 },
   	methods: {
 		async getAllPlaceLocation() {
-  			await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
+  			await axios('rest/api_getall_place_location.php', {
 				method: 'GET',
 				mode: 'no-cors',
 			}).then((response) => {

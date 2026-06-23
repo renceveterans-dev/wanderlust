@@ -23,14 +23,21 @@ app.component('side-navigation', {
                             <a href="navbar.html"><i class="ik ik-menu"></i><span>Navigation</span> <span class="badge badge-success">New</span></a>\
                         </div>-->\
                         <div class="nav-item has-sub active open">\
-                            <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Places</span> <span class="badge badge-danger">150+</span></a>\
+                            <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Assets</span> <span class="badge badge-danger">150+</span></a>\
                             <div class="submenu-content">\
                                 <a href="place-location.html" class="menu-item" :class="isActive(`place-location.html`)">Place Locations</a>\
-                                <a href="place-attraction.html" class="menu-item" :class="isActive(`place-attraction.html`)">Place Attractions</a>\
+                                <a href="place-attraction.html" class="menu-item" :class="isActive(`place-attraction.html`)">Attractions</a>\
+                                <a href="guest-list.html" class="menu-item" :class="isActive(`guest-list.html`)">Guest Lists</a>\
                             </div>\
                         </div>\
                         <div class="nav-item has-sub active open">\
-                            <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Packages</span> <span class="badge badge-danger">150+</span></a>\
+                            <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Book</span> <span class="badge badge-danger">150+</span></a>\
+                            <div class="submenu-content">\
+                                <a v-for="item in bookingNavigationList" :href="item.mainPage" class="menu-item" :class="isActive(item.pages)">{{ item.title }}</a>\
+                            </div>\
+                        </div>\
+                        <div class="nav-item has-sub">\
+                            <a href="javascript:void(0)"><i class="ik ik-layers"></i><span>Package</span> <span class="badge badge-danger">150+</span></a>\
                             <div class="submenu-content">\
                                 <a v-for="item in packageNavigationList" :href="item.mainPage" class="menu-item" :class="isActive(item.pages)">{{ item.title }}</a>\
                             </div>\
@@ -61,11 +68,31 @@ app.component('side-navigation', {
             location: null,
             showPlacesResults: false,
             packageNavigationList : [
+                 {
+                    id: 1,
+                    title: "Tour Inclusion List",
+                    mainPage: "tour-inclusion.html",
+                    pages : ["tour-inclusion.html", "view-tour-inclusion.html"]
+                },
+                {
+                    id: 2,
+                    title: "Tour Packages",
+                    mainPage: "tour-package.html",
+                    pages : ["tour-package.html", "view-package.html"]
+                },
+            ],
+            bookingNavigationList: [
                 {
                     id: 1,
                     title: "Create Itinerary",
                     mainPage: "create-itinerary.html",
                     pages : ["create-itinerary.html"]
+                },
+                {
+                    id: 1,
+                    title: "Create Flight Itinerary",
+                    mainPage: "create-flight-itinerary.html",
+                    pages : ["create-flight-itinerary.html"]
                 },
                 {
                     id: 2,
@@ -78,12 +105,6 @@ app.component('side-navigation', {
                     title: "Quotations",
                     mainPage: "tour-quotation.html",
                     pages : ["tour-quotation.html", "view-itinerary.html"]
-                },
-                {
-                    id: 4,
-                    title: "Tour Packages",
-                    mainPage: "tour-package.html",
-                    pages : ["tour-package.html", "view-package.html"]
                 },
             ]
         }

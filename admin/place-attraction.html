@@ -73,8 +73,25 @@
                                     <div class="card-header">
                                         <h3>Attraction List</h3>
                                         <div class="card-header-right">
-                                            <a class="btn btn-primary" href="#editLayoutItem" @click="openAttractionDialog()"><i class="ik ik-eye"></i>Add Attraction</a>
+                                            <div style="display: flex;width: 100%;">
+                                                <select style="width: 200px;" id="bookingFilter" v-model="tourCategoryId" @change="onTourCategoryChange" class="form-control" >
+                                                    <option v-for="tourCategory in  tourCategoryList" :value="tourCategory.id">{{ tourCategory.title }}</option>
+                                                </select>
+                                                <select style="width: 200px;margin-left: 10px;" id="bookingFilter" v-model="tourTypeId" @change="onTourTypeChange" class="form-control" >
+                                                    <option v-for="tourType in  tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
+                                                </select>
+                                                <div class="input-group" style="width: 65%;margin-left: 10px;">
+                                                    <input v-model="searchParam" @change="onSearch($event)"type="text" class="form-control" placeholder="Search">
+                                                    <span class="input-group-append">
+                                                        <label class="input-group-text"><i class="ik ik-search"></i></label>
+                                                    </span>
+                                                </div>
+                                                <div class="card-header-right">
+                                                    <a class="btn btn-primary" href="#editLayoutItem" @click="openAttractionDialog()"><i class="ik ik-eye"></i>Add Attraction</a>
+                                                </div>
+                                            </div>
                                         </div>
+                                        
                                     </div>
                                     <div class="card-block">
                                         <div class="table-responsive">
@@ -495,6 +512,7 @@
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>
     <script src="resources/js/vue/place-attraction.js"></script>
+    <script src="resources/js/vue/itineraryModule.js"></script>
     <script src="resources/js/vue/component/app-header.js"></script>
     <script src="resources/js/vue/component/side-navigation.js"></script>
     <script>

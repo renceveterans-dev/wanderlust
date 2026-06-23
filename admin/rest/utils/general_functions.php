@@ -532,7 +532,7 @@
     
     
     
-    function sendRequestToUser($iUserId, $activity,$title = null,  $message){
+    function sendRequestToUser($iUserId, $activity,$title = null,  $message = ""){
         
         $where['iUserId'] = $iUserId;
         

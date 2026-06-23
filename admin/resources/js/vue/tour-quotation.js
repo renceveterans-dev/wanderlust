@@ -11,59 +11,97 @@ var app = createApp({
         initialize() {
             const urlParams = new URLSearchParams(window.location.search);
             this.id = urlParams.get('id');
+
+             // pagination defaults
+            this.currentPage = 1;
+            this.limit = 10;
+            this.totalPages = 0;
+
             this.getAllQuotations();
             this.getTourType();
             this.getTourCategory();
         },
         async getAllQuotations() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_quotation.php', {
-                method: 'GET',
-                mode: 'no-cors',
+            // Replaced manual query string concatenation with apiAgent configuration object
+            await apiAgent.get('api_getall_quotation.php', {
+                params: {
+                    page: this.currentPage,
+                    limit: this.limit,
+                    search: this.searchKeyword
+                }
             }).then((response) => {
-                console.log(response.data.data);
-                this.quotationList = response.data.data;
-                this.filteredQuotationList = response.data.data;
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.quotationList = response.data.data;
+                    // Safe fallback check to prevent crashes if pagination data isn't returned
+                    this.totalPages = response.data.pagination ? response.data.pagination.total_pages : 1;
+                    this.filteredQuotationList = response.data.data;
+                }
                 this.isTableLoaded = true;
             }).catch((e) => {
-                console.log(e);
+                console.error("Quotations Fetch Error: ", e);
+                this.isTableLoaded = true; // Stop the table loader spinner even on failure
             });
+        },
+        nextPage() {
+            if (this.currentPage < this.totalPages) {
+                this.currentPage++;
+                this.getAllQuotations();
+            }
+        },
+        previousPage() {
+            if (this.currentPage > 1) {
+                this.currentPage--;
+                this.getAllQuotations();
+            }
+        },
+        searchBookings() {
+            // reset to first page when searching
+            this.currentPage = 1;
+            this.getAllQuotations();
+        },
+        clearSearch() {
+            this.searchKeyword = '';
+            this.currentPage = 1;
+            this.getAllQuotations();
+
         },
         async getTourType() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                console.log(response.data.data);
-                this.tourTypeList = response.data.data;
+            // Replaced raw axios with your reusable instance mapping
+            await apiAgent.get('api_getall_tour_type.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.tourTypeList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Type Fetch Error: ", e);
             });
         },
+
         async getTourCategory() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                this.tourCategoryList = response.data.data;
+            await apiAgent.get('api_getall_tour_category.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    this.tourCategoryList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Category Fetch Error: ", e);
             });
         },
+
         async deleteQuotation(item) {
             console.log(item);
-            if (confirm("Are you sure? You want to delete this quotation?") == true) {
-                let data = JSON.stringify(item);
-                await axios('http://3.27.244.2/admin/rest/api_delete_quotation.php', {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    data: data
-                }).then((response) => {
+            if (confirm("Are you sure? You want to delete this quotation?") === true) {
+                
+                // apiAgent.post cleanly handles the raw item object without needing JSON.stringify()
+                await apiAgent.post('api_delete_quotation.php', item)
+                .then((response) => {
                     showToastPosition('top-right');
-                    //closeUpdateAttractionDialog();
+                    // closeUpdateAttractionDialog();
                     this.getAllQuotations();
-                    
                 }).catch((e) => {
-                    console.log(e);
+                    console.error("Delete Quotation Error: ", e);
                 });
             } 
         },
@@ -141,7 +179,11 @@ var app = createApp({
             tourCategoryId: null,
             tourTypeId: null,
             id: 0,
-            isTableLoaded: false
+            isTableLoaded: false,
+            currentPage: 1,
+            limit: 10,
+            totalPages: 0,
+            searchKeyword:'',
         }
     },
     components: {

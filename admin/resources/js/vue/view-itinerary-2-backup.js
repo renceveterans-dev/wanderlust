@@ -26,7 +26,7 @@ var app = createApp({
             let temp = {};
             temp.id = this.id;
             let data = JSON.stringify(temp);
-            await axios('http://3.27.244.2/admin/rest/api_get_quotation.php', {
+            await axios('rest/api_get_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -66,7 +66,7 @@ var app = createApp({
         },
 
         async getAllPlaceAttractions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_attraction.php', {
+            await axios('rest/api_getall_place_attraction.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -78,7 +78,7 @@ var app = createApp({
             });
         },
         async getAllPlaceLocation() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
+            await axios('rest/api_getall_place_location.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -91,7 +91,7 @@ var app = createApp({
             });
         },
         async getAllHotelClass() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_hotel_class.php', {
+            await axios('rest/api_getall_hotel_class.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -102,7 +102,7 @@ var app = createApp({
             });
         },
         async getAllTourInclusions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_inclusion.php', {
+            await axios('rest/api_getall_tour_inclusion.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -113,7 +113,7 @@ var app = createApp({
             });
         },
         async getAllTransportationServices() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_transportation_service.php', {
+            await axios('rest/api_getall_transportation_service.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -883,7 +883,7 @@ var app = createApp({
 
             let data = JSON.stringify(save);
             console.log(save);
-            axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
+            axios('rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -920,7 +920,7 @@ var app = createApp({
             update.packagePerPersonRate = this.packagePerPersonRate;
 
             let data = JSON.stringify(update);
-            await axios('http://3.27.244.2/admin/rest/api_update_quotation.php', {
+            await axios('rest/api_update_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -957,7 +957,7 @@ var app = createApp({
             console.log(save);
 
             let data = JSON.stringify(save);
-            await axios('http://3.27.244.2/admin/rest/api_save_quotation.php', {
+            await axios('rest/api_save_quotation.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -1188,7 +1188,7 @@ var app = createApp({
             console.log(book);
 
             let data = JSON.stringify(book);
-            axios('http://3.27.244.2/admin/rest/api_save_booking.php', {
+            axios('rest/api_save_booking.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data

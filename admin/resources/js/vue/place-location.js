@@ -10,17 +10,16 @@
 	 },
   	methods: {
 		async getAllPlaceLocation() {
-  			await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
-				method: 'GET',
-				mode: 'no-cors',
-			}).then((response) => {
-				console.log(response.data.data);
-				this.placeLocationList = response.data.data;
-			}).catch((e) => {
-				console.log(e);
-			});
-  		},
-
+            await apiAgent.get('api_getall_place_location.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.placeLocationList = response.data.data;
+                }
+            }).catch((e) => {
+                console.error("Locations Fetch Error: ", e);
+            });
+        },
 	},
     data() {
       	return {

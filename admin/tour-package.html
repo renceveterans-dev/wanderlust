@@ -69,6 +69,24 @@
                                 <div class="card table-card">
                                     <div class="card-header">
                                         <h3>Package List</h3>
+                                        <!-- Pagination -->
+                                        <div class="pagination-container">
+                                            <button 
+                                                @click="previousPage"
+                                                :disabled="currentPage === 1"
+                                                class="pagination-btn">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <span>
+                                                Page {{ currentPage }} of {{ totalPages }}
+                                            </span>
+                                            <button 
+                                                @click="nextPage"
+                                                :disabled="currentPage === totalPages"
+                                                class="pagination-btn">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
                                         <div class="card-header-right">
                                             <div style="display: flex;width: 100%;">
                                                 <select style="width: 200px;" id="bookingFilter" v-model="tourCategoryId" @change="onTourCategoryChange" class="form-control" >
@@ -603,6 +621,7 @@
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>
     <script src="resources/js/vue/tour-package.js"></script>
+       <script src="resources/js/vue/itineraryModule.js"></script>
     <script src="resources/js/vue/component/app-header.js"></script>
     <script src="resources/js/vue/component/side-navigation.js"></script>
     <script>

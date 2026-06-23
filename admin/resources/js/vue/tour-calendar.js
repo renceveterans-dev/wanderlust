@@ -3,27 +3,60 @@
 
  var app = createApp({
  	created(){
- 		this.getTourEventList()
+		
+
+						
+		// Initialize or refresh calendar layout
+		
  	},
  	mounted() {
- 		
+ 		setupCalendar();
+
+		console.log("created calendar....");
+ 		this.getTourEventList()
 	 },
   	methods: {
-  		getTourEventList() {
-  			axios('http://3.27.244.2/admin/rest/api_getall_bookings.php', {
-				method: 'GET',
-				mode: 'no-cors',
-			}).then((response) => {
+  		async getTourEventList(startDate = null, endDate = null) {
+			// Dynamically pass the startDate parameter via Axios params configuration
+			await apiAgent.get('api_getall_bookings_bydate.php', {
+				params: {
+					startDate: startDate || "", // Falls back to empty string if no date is provided
+					endDate: endDate || "" // Falls back to empty string if no date is provided
+				}
+			})
+			.then((response) => {
 				console.log(response);
-				this.tourEventList = response.data.data;
-				this.bookingList = response.data.data;
-	            this.selectedItinerary = this.bookingList[0];
-    			this.selectedItineraryList = this.convertStringToJson(this.bookingList[0].itineraryList);
-				setupCalendar();
+				
+				if (response.data && response.data.data) {
+					this.tourEventList = response.data.data;
+					this.bookingList = response.data.data;
+					
+					// Defensive safeguard check: make sure there is at least one item before grabbing index 0
+					if (this.bookingList.length > 0) {
+						this.selectedItinerary = this.bookingList[0];
+						this.selectedItineraryList = this.convertStringToJson(this.bookingList[0].itineraryList);
+					} else {
+						this.selectedItinerary = null;
+						this.selectedItineraryList = [];
+					}
+				}
+
+				// =========================================================================
+				// RERENDER THE CALENDAR WITH NEW DATA HERE
+				// =========================================================================
+				// 1. Format the new raw array using your parsing helper
+				var freshEvents = getAllEvents(this.tourEventList);
+				
+				// 2. Clear out old rendering blocks to avoid duplicate layering stacking
+				$("#calendar").fullCalendar('removeEventSources');
+				
+				// 3. Inject and paint the fresh events stream directly onto the UI layout
+				$("#calendar").fullCalendar('addEventSource', freshEvents);
+
 			}).catch((e) => {
-				console.log(e);
+				console.error("Tour Event List Fetch Error: ", e);
 			});
-  		},
+		},
         generateTourTitle() {
             return this.selectedItinerary.title;
         },
@@ -142,8 +175,6 @@
 
  function setupCalendar(){
 
- 	var tourEvents = app._instance.data.tourEventList;
-
 	$(document).ready(function(t, e, i) {
 	    function t(t) {
 	        t.each(function() {
@@ -175,7 +206,7 @@
 	            week: "week",
 	            day: "day"
 	        },
-	        events: getAllEvents(tourEvents),
+	        events: [],
 	        editable: !0,
 	        selectable: !0,
 	        droppable: !0,
@@ -187,6 +218,10 @@
 	        eventClick: function(calEvent, jsEvent, view) {
 	        	var App = app._instance;
 	            var $this = this;
+
+
+				var calendarStartDate = view.start.format('YYYY-MM-DD'); 
+    			console.log("Passing visible start date to backend:", calendarStartDate);
 
 	            App.ctx.previewItinerary(calEvent);
                 $("#titlePreview").html(calEvent.title);
@@ -321,7 +356,29 @@
 	            });
 	            $("#calendar").fullCalendar('unselect');
 
-	        }
+	        },
+			// ==========================================
+			// DETECT NEXT/PREV/TODAY CLICKS HERE
+			// ==========================================
+			viewRender: function(view, element) {
+				console.log("Navigation clicked! The visible month/view has changed.");
+				// 1. Create a clone of intervalStart so we don't accidentally mutate the calendar's internal date
+				var currentMonthDate = view.intervalStart.clone();
+				
+				// 2. Get the first and last day of that specific month
+				var startDate = currentMonthDate.clone().startOf('month').format('YYYY-MM-DD');
+				var endDate   = currentMonthDate.clone().endOf('month').format('YYYY-MM-DD');
+				
+				console.log("First Day of Month (startDate):", startDate); // e.g., "2026-06-01"
+				console.log("Last Day of Month (endDate):", endDate);     // e.g., "2026-06-30"
+				
+				// 3. Now you can safely pass them to your apiAgent method
+				var App = app._instance;
+				if (App && typeof App.ctx.getTourEventList === "function") {
+					// Updated to pass both boundaries if your backend can receive an endDate range
+					App.ctx.getTourEventList(startDate, endDate);
+				}
+			},
 	    });
 	    var a = "#3c8dbc";
 	    $("#color-chooser-btn");

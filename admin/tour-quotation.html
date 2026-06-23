@@ -72,6 +72,24 @@
                                 <div class="card table-card">
                                     <div class="card-header">
                                         <h3>Quotation Lists</h3>
+                                        <!-- Pagination -->
+                                        <div class="pagination-container">
+                                            <button 
+                                                @click="previousPage"
+                                                :disabled="currentPage === 1"
+                                                class="pagination-btn">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <span>
+                                                Page {{ currentPage }} of {{ totalPages }}
+                                            </span>
+                                            <button 
+                                                @click="nextPage"
+                                                :disabled="currentPage === totalPages"
+                                                class="pagination-btn">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
                                         <div class="card-header-right">
                                             <div style="display: flex;width: 100%;">
                                                 <select style="width: 200px;" id="bookingFilter" v-model="tourCategoryId" @change="onTourCategoryChange" class="form-control" >
@@ -80,10 +98,33 @@
                                                 <!-- <select style="width: 200px;margin-left: 10px;" id="bookingFilter" v-model="tourTypeId" @change="onTourTypeChange" class="form-control" >
                                                     <option v-for="tourType in  tourTypeList" :value="tourType.id">{{ tourType.title }}</option>
                                                 </select> -->
-                                                <div class="input-group" style="width: 65%;margin-left: 10px;">
-                                                    <input v-model="searchParam" @change="onSearch($event)"type="text" class="form-control" placeholder="Search">
+                                                <!-- Search Input -->
+                                                <div class="input-group" style="width: 65%; margin-left: 10px; margin-bottom: 0;">
+
+                                                    <input 
+                                                        type="text"
+                                                        class="form-control"
+                                                        v-model="searchKeyword"
+                                                        placeholder="Search quotation..."
+                                                        @keyup.enter="searchBookings"
+                                                    >
                                                     <span class="input-group-append">
-                                                        <label class="input-group-text"><i class="ik ik-search"></i></label>
+                                                        <!-- Search -->
+                                                        <label 
+                                                            class="input-group-text"
+                                                            style="cursor:pointer;"
+                                                            @click="searchBookings">
+
+                                                            <i class="ik ik-search"></i>
+                                                        </label>
+                                                        <!-- Clear -->
+                                                        <label 
+                                                            class="input-group-text"
+                                                            style="cursor:pointer;"
+                                                            @click="clearSearch">
+
+                                                            <i class="ik ik-x"></i>
+                                                        </label>
                                                     </span>
                                                 </div>
                                                  <a class="btn btn-primary" style="margin-top:3px;margin-left: 10px;" href="create-itinerary.html" data-toggle="modal" data-target="#createPackageDialog"><i class="ik ik-plus"></i>New Quotation</a>
@@ -505,6 +546,7 @@
     <!-- <script src="resources/js/widget-data.js"></script> -->
     <script src="resources/js/vue/constant.js"></script>
     <script src="resources/js/vue/tour-quotation.js"></script>
+    <script src="resources/js/vue/itineraryModule.js"></script> 
     <script src="resources/js/vue/component/app-header.js"></script>
     <script src="resources/js/vue/component/side-navigation.js"></script>
     <script>

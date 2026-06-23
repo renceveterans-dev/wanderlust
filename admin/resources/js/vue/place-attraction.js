@@ -11,46 +11,47 @@ var app = createApp({
     },
     methods: {
         async getAllPlaceAttractions() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_attraction.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                console.log(response.data.data);
-                this.placeAttractionList = response.data.data;
+            // Replaced raw axios with your global apiAgent instance
+            await apiAgent.get('api_getall_place_attraction.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.placeAttractionList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Attractions Fetch Error: ", e);
             });
         },
         async getAllPlaceLocation() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_place_location.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                console.log(response.data.data);
-                this.placeLocationList = response.data.data;
+            await apiAgent.get('api_getall_place_location.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.placeLocationList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Locations Fetch Error: ", e);
             });
         },
         async getTourType() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_type.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                console.log(response.data.data);
-                this.tourTypeList = response.data.data;
+            await apiAgent.get('api_getall_tour_type.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    console.log(response.data.data);
+                    this.tourTypeList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Type Fetch Error: ", e);
             });
         },
         async getTourCategory() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_tour_category.php', {
-                method: 'GET',
-                mode: 'no-cors',
-            }).then((response) => {
-                this.tourCategoryList = response.data.data;
+            await apiAgent.get('api_getall_tour_category.php')
+            .then((response) => {
+                if (response.data && response.data.data) {
+                    this.tourCategoryList = response.data.data;
+                }
             }).catch((e) => {
-                console.log(e);
+                console.error("Tour Category Fetch Error: ", e);
             });
         },
         getTourTypeById(id) {
@@ -90,20 +91,20 @@ var app = createApp({
         },
         async addPlaceAttraction() {
             console.log(this.attraction);
-            let data = JSON.stringify(this.attraction);
-            await axios('http://3.27.244.2/admin/rest/api_insert_place_attraction.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+
+            try {
+                // Await the apiAgent POST request, passing the object directly
+                const response = await apiAgent.post('api_insert_place_attraction.php', this.attraction);
+                
+                console.log(response);
                 this.attraction = null;
                 closeAttractionDialog();
                 this.getAllPlaceAttractions();
-                console.log(response);
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+                
+            } catch (e) {
+                console.error("Error inserting place attraction:", e);
+            }
         },
         openUpdateAttractionDialog(data) {
             this.attraction = data;
@@ -112,24 +113,24 @@ var app = createApp({
         },
         async updatePlaceAttraction() {
             console.log(this.attraction);
-            let updateAttraction = this.attraction;
-            let data = JSON.stringify(this.attraction);
-            await axios('http://3.27.244.2/admin/rest/api_update_place_attraction.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+
+            try {
+                // Await the apiAgent POST request, passing the object directly
+                const response = await apiAgent.post('api_update_place_attraction.php', this.attraction);
+                
+                console.log(response);
                 closeUpdateAttractionDialog();
                 this.getAllPlaceAttractions();
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+                
+            } catch (e) {
+                console.error("Error updating place attraction:", e);
+            }
         },
         async deletePlaceAttraction(item) {
             console.log(item);
             let data = JSON.stringify(item);
-            await axios('http://3.27.244.2/admin/rest/api_delete_place_attraction.php', {
+            await axios('rest/api_delete_place_attraction.php', {
                 method: 'POST',
                 mode: 'no-cors',
                 data: data
@@ -224,7 +225,9 @@ var app = createApp({
                 notes: "",
                 id: 0
             },
-            sample: null
+            sample: null,
+            tourCategoryId: 0,
+            tourTypeId: 0,
 
         }
     },

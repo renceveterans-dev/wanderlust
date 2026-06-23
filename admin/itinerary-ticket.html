@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Itinerary Ticket</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="resources/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="resources/plugins/ionicons/dist/css/ionicons.min.css">
+    <link rel="stylesheet" href="resources/plugins/icon-kit/dist/css/iconkit.min.css">
+    <link rel="stylesheet" href="resources/dist/css/itinerary-ticket.css">
+    <!-- Scripts -->
+    <script src="resources/js/lib/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.2.47/vue.global.min.js" integrity="sha512-DJ2+sosWB5FnZAIeCWAHu2gxQ7Gi438oOZLcBQSOrW8gD0s7LIXDv/5RW76B3FcljF40BXnfqNIo6Dhp7dFHJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body  id="app">
+  <main class="ticket">
+    
+    <section class="header">
+      <div class="logo">
+        <span v-for="itinerary in itineraryList">
+             <img :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:80px;width:80px;">
+        </span>
+
+      </div>
+      <div class="booking-date">Booking date: <strong>04 Apr 2026</strong></div>
+    </section>
+
+    <h1>Booking Confirmed</h1>
+
+    <section class="booking-no">
+      <div class="label">Booking no.</div>
+      <div class="code">{{ itineraryData.bookingReference }}</div>
+    </section>
+
+    <section class="box">
+      <div class="box-title">Guest details</div>
+      <div class="box-body guest-grid">
+        <div v-for="guest in itineraryGuestList" class="guest-name">
+            {{ guest.guestName }} 
+            <span class="muted" v-if="Number(guest.age) >= 7">(Adult)</span>
+            <span class="muted" v-if="Number(guest.age) >= 3 && Number(guest.age) <= 6">(Child)</span>
+            <span class="muted" v-if="Number(guest.age) < 3">(Infant)</span>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="box-title">Flight summary</div>
+      <div class="box-body" v-for="itinerary in itineraryList">
+        <div class="route-title"><span class="plane">✈</span> {{ itinerary.departureLocation }} ↔ {{ itinerary.arrivalLocation }}</div>
+        <div class="muted">Departure: {{ displayAbbreviatedtDate(itinerary.departureDateTime) }}</div>
+        <p class="muted">Depart : {{ itinerary.airline }} </p>
+
+        <div class="summary-row">
+          <div class="airline-badge" style="margin-left: 19px;">
+              <img v-if="itinerary.airline == 'Cebu Pacific Air'" :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:50px;width:50px;">
+              <img v-if="itinerary.airline == 'Air Asia'" :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:50px;width:50px;">
+              <img v-if="itinerary.airline == 'Philippine Airlines'" :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:50px;width:50px;">
+          </div>
+          <div>
+            <div class="time">{{ displayTime(itinerary.departureDateTime) }}</div>
+            <div class="airport-code">{{ itinerary.departureAirportCode }}</div>
+            <div class="muted">{{ displayGMTOffset() }}</div>
+          </div>
+          <div>
+            <div class="time">{{ displayTime(itinerary.arrivalDateTime) }}</div>
+            <div class="airport-code">{{ itinerary.arrivalAirportCode }}</div>
+            <div class="muted">{{ displayGMTOffset() }}</div>
+          </div>
+          <div class="muted">1h 10m</div>
+          <div class="muted">Non-stop</div>
+        </div>
+
+        <h3 style="font-weight: 500;">Depart: {{ displayLongDate(itinerary.departureDateTime) }} </h3>
+
+        <div class="timeline">
+          <div>
+            <div class="timeline-time">{{ displayTime(itinerary.departureDateTime) }}</div>
+            <div class="date-small">08 Apr</div>
+          </div>
+          <div class="line"><span class="icon">✈</span></div>
+          <div>
+            <div class="place-title">{{ itinerary.departureLocation }}</div>
+            <div class="muted">{{ itinerary.departureAirport }}</div>
+
+            <div class="flight-card">
+              <div class="airline-badge">
+                 <img v-if="itinerary.airline == 'Cebu Pacific Air'" src="resources/img/ceb.png" alt="" style="height:50px;width:50px;">
+                 <img v-if="itinerary.airline == 'Air Asia'" src="resources/img/airasia.png" alt="" style="height:50px;width:50px;">
+                 <img v-if="itinerary.airline == 'Philippine Airlines'" src="resources/img/pal.png" alt="" style="height:50px;width:50px;">
+              </div>
+              <div style="padding-top: 5px;">
+                <div> {{ itinerary.airline }} , {{ itinerary.flightNumber }}<br>{{ itinerary.flightClass }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="timeline-time">{{ displayTime(itinerary.arrivalDateTime) }}</div>
+            <div class="date-small">08 Apr</div>
+          </div>
+          <div class="line last"><span class="icon"><i class="icon ion-md-pin"></i></span></div>
+          <div>
+            <div class="place-title">{{ itinerary.arrivalLocation }}</div>
+            <div class="muted">{{ itinerary.arrivalAirport }} ,Terminal 2</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="box-title">Add-ons</div>
+      <div class="box-body">
+        <div class="muted" style="margin-bottom: 14px;">Bacolod to Manila</div>
+        <div class="baggage-grid">
+          <div class="baggage-item">
+            <div class="bag-name">April Grace Chua</div>
+            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
+          </div>
+          <div class="baggage-item">
+            <div class="bag-name">Atasha Rain Canon</div>
+            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
+          </div>
+          <div class="baggage-item">
+            <div class="bag-name">Angel Marie Canon</div>
+            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
+          </div>
+          <div class="baggage-item">
+            <div class="bag-name">Khimmzy Athea Delmonte</div>
+            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="terms">
+      View terms and conditions for refunds and cancellations at
+      <a href="https://air.asia/KZsmP">https://air.asia/KZsmP</a>
+    </section>
+
+    <section class="app-box">
+      <div>
+        <strong>Download the best travel and lifestyle app here</strong>
+        <p>Go further. Be more adventurous. A world of opportunities awaits within the airasia mobile app!</p>
+        <div class="store-badges">
+          <span>App Store</span>
+          <span>Google Play</span>
+          <span>AppGallery</span>
+        </div>
+      </div>
+      <div class="qr" aria-label="QR code placeholder"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script>
+    window.jQuery || document.write('<script src="resources/src/js/vendor/jquery-3.3.1.min.js"><\/script>')
+    </script>
+    <script src="resources/plugins/moment/moment.js"></script>
+    <script src="resources/js/vue/itineraryModule.js"></script>
+    <script src="resources/js/vue/constant.js"></script>
+    <script src="resources/js/vue/itinerary-ticket.js"></script>
+    <script>
+    app.mount('#app');
+    </script>
+</body>
+</html>

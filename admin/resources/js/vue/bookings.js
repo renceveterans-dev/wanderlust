@@ -11,24 +11,63 @@ var app = createApp({
         initialize() {
             const urlParams = new URLSearchParams(window.location.search);
             this.id = urlParams.get('id');
+
+            // pagination defaults
+            this.currentPage = 1;
+            this.limit = 10;
+            this.totalPages = 0;
+
             this.getTourCategory();
             this.getAllBookings();
         },
         async getAllBookings() {
-            await axios('http://3.27.244.2/admin/rest/api_getall_bookings.php', {
-                method: 'GET',
-                mode: 'no-cors',
+            // Replaced axios.get("rest/...") with apiAgent.get("...")
+            await apiAgent.get("api_getall_bookings.php", {
+                params: {
+                    page: this.currentPage,
+                    limit: this.limit,
+                    search: this.searchKeyword,
+                    tourCategoryId: this.tourCategoryId || 0,
+                    filterId: this.filterParam || 0
+                }
             }).then((response) => {
-                console.log(response.data.data);
-                this.bookingList = response.data.data;
-                this.filteredBookingList = this.bookingList;
+                // Safe check to prevent errors if response structure changes
+                if (response.data && response.data.data) {
+                    this.bookingList = response.data.data;
+                    this.totalPages = response.data.pagination ? response.data.pagination.total_pages : 1;
+                    this.filteredBookingList = this.bookingList;
+                }
                 this.isTableLoaded = true;
             }).catch((e) => {
-                console.log(e);
+                console.error("Booking Fetch Error: ", e);
+                this.isTableLoaded = true; // Ensure loader stops even on failure
             });
         },
+        nextPage() {
+            if (this.currentPage < this.totalPages) {
+                this.currentPage++;
+                this.getAllBookings();
+            }
+        },
+        previousPage() {
+            if (this.currentPage > 1) {
+                this.currentPage--;
+                this.getAllBookings();
+            }
+        },
+        searchBookings() {
+            // reset to first page when searching
+            this.currentPage = 1;
+            this.getAllBookings();
+        },
+        clearSearch() {
+            this.searchKeyword = '';
+            this.currentPage = 1;
+            this.getAllBookings();
+
+        },
         async getTourCategory() {
-            await axios('https://tours.wanderlustphtravel.com/admin/rest/api_getall_tour_category.php', {
+            await apiAgent.get('api_getall_tour_category.php', {
                 method: 'GET',
                 mode: 'no-cors',
             }).then((response) => {
@@ -37,56 +76,15 @@ var app = createApp({
                 console.log(e);
             });
         },
+        onTourCategoryrChange(){
+            this.currentPage = 1;
+            this.getAllBookings();
+        },
         onFilterChange(){
             if(this.filterParam){
                 console.log(this.filterParam);
-                switch(this.filterParam){
-                    case 0:
-                        this.filteredBookingList =  this.bookingList;
-                        break;
-                     case 1: 
-                        this.filteredBookingList = this.bookingList.filter(booking => {
-                          // Filter out dates in the past or falsey values
-                            return moment(booking.startDate).isAfter(new Date());
-                        });
-                        this.filteredBookingList =  this.filteredBookingList.sort(function compare(a, b) {
-                          var dateA = new Date(a.startDate);
-                          var dateB = new Date(b.startDate);
-                          //return dateA - dateB;
-                          return dateA - dateB;
-                        });
-                         break;
-                    case 2:
-                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
-                          var dateA = new Date(a.startDate);
-                          var dateB = new Date(b.startDate);
-                          //return dateA - dateB;
-                          return dateB - dateA;
-                        });
-                        break;
-                    case 3:
-                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
-                          var dateA = new Date(a.created);
-                          var dateB = new Date(b.created);
-                          //return dateA - dateB;
-                          return dateB - dateA;
-                        });
-                         break;
-                    case 4:
-                        this.filteredBookingList =  this.bookingList.sort(function compare(a, b) {
-                          var dateA = new Date(a.modified);
-                          var dateB = new Date(b.modified);
-                          //return dateA - dateB;
-                          return dateB - dateA;
-                        });
-                         break;
-                    case 5:
-                        this.filteredBookingList = this.bookingList.filter(booking => {
-                          // Filter out dates in the past or falsey values
-                            return moment(booking.startDate).isBefore(new Date());
-                        });
-                         break;
-                }
+                this.currentPage = 1;
+                this.getAllBookings();
             }
         },
         onSearch(event){
@@ -110,7 +108,9 @@ var app = createApp({
             if (confirm("Are you sure? You want to delete this quotation?") == true) {
 
                 let data = JSON.stringify(item);
-                await axios('https://tours.wanderlustphtravel.com/admin/rest/api_delete_booking.php', {
+                await axios(
+                    'rest/api_delete_booking.php',
+                     {
                     method: 'POST',
                     mode: 'no-cors',
                     data: data
@@ -126,7 +126,15 @@ var app = createApp({
         viewItinerary(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');
             let base = window.location.origin;
-            let pathname = window.location.pathname.replace("bookings", "view-booking");
+            let pathname = window.location.pathname;
+
+            // Check if the item belongs to the flight category
+            if (item.tourCategoryId == 24) {
+                pathname = pathname.replace("bookings", "view-flight-booking");
+            } else {
+                pathname = pathname.replace("bookings", "view-booking");
+            }
+
             console.log(base + pathname + '?' + params);
             window.open(base + pathname + '?' + params);
         },
@@ -178,7 +186,12 @@ var app = createApp({
                     name: 'Past Booking'
                 },
             ],
-            filterParam: null
+            filterParam: null,
+            currentPage: 1,
+            limit: 10,
+            totalPages: 0,
+            searchKeyword:'',
+            currentPage: 1,
         }
     },
     components: {
