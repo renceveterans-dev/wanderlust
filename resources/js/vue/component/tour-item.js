@@ -32,7 +32,7 @@ app.component('tour-item',{
  					</ul>\
  				</div>\
  				<div v-else>\
- 					<ul>\ba
+ 					<ul>\
  						<li>No search results</li>\
  					</ul>\
  				</div>\

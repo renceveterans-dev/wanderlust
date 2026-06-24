@@ -26,9 +26,6 @@ $(document).ready(function()
 
 	*/
 
-
-	$('.page-loader').hide();
-
 	var menu = $('.menu');
 	var menuActive = false;
 	var header = $('.header');
@@ -63,24 +60,24 @@ $(document).ready(function()
 	{
 		if(window.innerWidth < 992)
 		{
-			if($(window).scrollTop() > 400)
+			if($(window).scrollTop() > 100)
 			{
-				header.addClass('fixed');
+				header.addClass('scrolled');
 			}
 			else
 			{
-				header.removeClass('fixed');
+				header.removeClass('scrolled');
 			}
 		}
 		else
 		{
-			if($(window).scrollTop() > 400)
+			if($(window).scrollTop() > 100)
 			{
-				header.addClass('fixed');
+				header.addClass('scrolled');
 			}
 			else
 			{
-				header.removeClass('fixed');
+				header.removeClass('scrolled');
 			}
 		}
 		if(window.innerWidth > 991 && menuActive)
@@ -322,18 +319,14 @@ $(document).ready(function()
 			testSlider.owlCarousel(
 			{
 				loop:true,
-				nav:true,
-				dots:true,
-				//default settings:
-autoplay:true,
-autoplayTimeout:10000,
-autoplayHoverPause:false,
+				nav:false,
+				dots:false,
 				smartSpeed:1200,
 				margin:30,
 				responsive:
 				{
 					0:{items:1},
-					480:{items:2},
+					480:{items:1},
 					768:{items:2},
 					992:{items:3}
 				}
@@ -359,12 +352,6 @@ autoplayHoverPause:false,
 					testSlider.trigger('next.owl.carousel');
 				});
 			}
-
-			 if ( $(window).width() < 854 ) {
-			    startCarousel();
-			  } else {
-			    $('.owl-carousel').addClass('off');
-			  }
 		}
 	}
 

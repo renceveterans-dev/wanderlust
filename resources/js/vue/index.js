@@ -1,17 +1,31 @@
 
  const { createApp } = Vue
 
-
-
  var app = createApp({
  	created(){
- 		this.getTourList();
+ 		this.getPackageList();
  		this.getTotalPageSize("Day Tour");
  	},
  	mounted() {
  		
 	 },
   	methods: {
+  		getPackageList() {
+
+			axios.defaults.withCredentials = false;
+	  		axios.defaults.headers.common['Access-Control-Allow-Origin'] = '*';
+	 		axios.get(`127.0.0.1/wanderlust/rest/api_get_tour_package.php`,{
+	 			headers: {'Content-Type':'application/json',
+                    'Access-Control-Allow-Origin':'*',
+                    'Access-Control-Allow-Methods':'POST,PATCH,OPTIONS'}, 
+	 		 	crossdomain: false 
+	 		 }).then((result)=>{
+	 		 	this.tourPackageList = result.data;
+	      	}).catch((error)=>{
+	        	console.log("Error",error);
+	      	});
+
+  		},
 	  	getTourList() {
 	  		return TOUR_LIST;
 	  	},
@@ -75,9 +89,9 @@
 	},
     data() {
       	return {
-	        message: 'Hello Good Morning!',
-	        webpageTitle : 'Cebu Tours by WanderlustPh Travel Deals',
-	        mainPhonenumber: '+630860449723',
+      	    page : "Packages",
+      		pageTitle: "Packages",
+      		tourPackageList: []
       	}
     },
     components: {
@@ -85,16 +99,3 @@
 	}
   });
 
-
-
-$(window).on('resize', function() {
-  vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
-
-  if (vw <= 480) {
-    $('video').hide();
-    console.log("hide video");
-  }else{
-  	console.log("show video");
-    $('video').show();
-  }
-});

@@ -1,0 +1,347 @@
+   * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #f4f6f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222;
+    }
+    .ticket {
+      max-width: 850px;
+      margin: auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 28px;
+      margin-bottom: 25px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #15805b;
+    }
+    .logo span { color: #e31b23; }
+    .booking-date { color: #666; font-size: 14px; }
+    h1 {
+      color: #15805b;
+      font-size: 24px;
+      margin: 0 0 25px;
+      font-weight: 500;
+    }
+    .booking-no {
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 25px;
+      margin-bottom: 20px;
+    }
+    .label { color: #777; font-size: 14px; margin-bottom: 6px; }
+    .code { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+    .box {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .box-title {
+      background: #f7f7f7;
+      padding: 14px 18px;
+      font-weight: 700;
+      border-bottom: 1px solid #ddd;
+    }
+    .box-body { padding: 18px; }
+    .guest-grid, .baggage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 50px;
+    }
+    .guest-name, .bag-name { font-size: 16px; }
+    .muted { color: #777; margin-top: 8px; }
+    .route-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+    .plane { font-size: 24px; color: #777; }
+    .summary-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 1fr 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 25px;
+    }
+    .airline-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e31b23;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .time { font-size: 19px; font-weight: 700; }
+    .airport-code { color: #666; margin-top: 8px; }
+    .timeline {
+      display: grid;
+      grid-template-columns: 85px 35px 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .timeline-time { font-weight: 700; font-size: 18px; }
+    .date-small { color: #777; font-size: 13px; margin-top: 6px; }
+    .line {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .line:before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: -10px;
+      width: 2px;
+      background: #ddd;
+    }
+    .line.last:before { display: none; }
+    .icon { z-index: 2; background: #fff; color: #777; }
+    .place-title { font-weight: 500; font-size: 18px; }
+    .flight-card {
+      background: #f7f7f7;
+      padding: 18px;
+      margin: 18px 0;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    .baggage-item .bag-text {
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .terms {
+      padding: 24px 0;
+      border-top: 1px solid #ddd;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+    .terms a { color: #c62828; font-weight: 700; }
+    .app-box {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    .store-badges span {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 12px;
+      margin-right: 6px;
+      margin-top: 10px;
+    }
+    .qr {
+      width: 95px;
+      height: 95px;
+      background: repeating-linear-gradient(45deg, #111 0 4px, #fff 4px 8px);
+      border: 8px solid #fff;
+      box-shadow: 0 0 0 1px #ccc;
+      flex-shrink: 0;
+    }
+    @media (max-width: 700px) {
+      .ticket { padding: 22px; }
+      .header, .app-box { flex-direction: column; }
+      .guest-grid, .baggage-grid, .summary-row { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 70px 28px 1fr; }
+    }
+
+@media print {
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #f4f6f8;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222;
+    }
+    .ticket {
+      max-width: 850px;
+      margin: auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 28px;
+      margin-bottom: 25px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #15805b;
+    }
+    .logo span { color: #e31b23; }
+    .booking-date { color: #666; font-size: 14px; }
+    h1 {
+      color: #15805b;
+      font-size: 24px;
+      margin: 0 0 25px;
+      font-weight: 500;
+    }
+    .booking-no {
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 25px;
+      margin-bottom: 20px;
+    }
+    .label { color: #777; font-size: 14px; margin-bottom: 6px; }
+    .code { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+    .box {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .box-title {
+      background: #f7f7f7;
+      padding: 14px 18px;
+      font-weight: 700;
+      border-bottom: 1px solid #ddd;
+    }
+    .box-body { padding: 18px; }
+    .guest-grid, .baggage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 50px;
+    }
+    .guest-name, .bag-name { font-size: 16px; }
+    .muted { color: #777; margin-top: 8px; }
+    .route-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 26px;
+      margin-bottom: 5px;
+    }
+    .plane { font-size: 24px; color: #777; }
+    .summary-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 1fr 1fr 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 25px;
+    }
+    .airline-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e31b23;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .time { font-size: 19px; font-weight: 700; }
+    .airport-code { color: #666; margin-top: 8px; }
+    .timeline {
+      display: grid;
+      grid-template-columns: 85px 35px 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .timeline-time { font-weight: 700; font-size: 18px; }
+    .date-small { color: #777; font-size: 13px; margin-top: 6px; }
+    .line {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .line:before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: -10px;
+      width: 2px;
+      background: #ddd;
+    }
+    .line.last:before { display: none; }
+    .icon { z-index: 2; background: #fff; color: #777; }
+    .place-title { font-weight: 500; font-size: 18px; }
+    .flight-card {
+      background: #f7f7f7;
+      padding: 18px;
+      margin: 18px 0;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    .baggage-item .bag-text {
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .terms {
+      padding: 24px 0;
+      border-top: 1px solid #ddd;
+      margin-top: 25px;
+      font-size: 16px;
+    }
+    .terms a { color: #c62828; font-weight: 700; }
+    .app-box {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+    .store-badges span {
+      display: inline-block;
+      background: #111;
+      color: #fff;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 12px;
+      margin-right: 6px;
+      margin-top: 10px;
+    }
+    .qr {
+      width: 95px;
+      height: 95px;
+      background: repeating-linear-gradient(45deg, #111 0 4px, #fff 4px 8px);
+      border: 8px solid #fff;
+      box-shadow: 0 0 0 1px #ccc;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 700px) {
+      .ticket { padding: 22px; }
+      .header, .app-box { flex-direction: column; }
+      .guest-grid, .baggage-grid, .summary-row { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 70px 28px 1fr; }
+    }
+
+}

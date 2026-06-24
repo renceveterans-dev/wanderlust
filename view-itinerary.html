@@ -1,0 +1,952 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>View Quotation | Wanderlust</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:300,400,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="resources/plugins/ionicons/dist/css/ionicons.min.css">
+    <link rel="stylesheet" href="resources/plugins/icon-kit/dist/css/iconkit.min.css">
+    <link rel="stylesheet" href="resources/plugins/perfect-scrollbar/css/perfect-scrollbar.css">
+    <link rel="stylesheet" href="resources/plugins/select2/dist/css/select2.min.css">
+    <link rel="stylesheet" href="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.css">
+    <link rel="stylesheet" href="resources/plugins/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="resources/dist/css/theme.min.css">
+    <!-- Scripts -->
+    <script src="resources/src/js/vendor/modernizr-2.8.3.min.js"></script>
+    <script src="resources/js/lib/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.2.47/vue.global.min.js" integrity="sha512-DJ2+sosWB5FnZAIeCWAHu2gxQ7Gi438oOZLcBQSOrW8gD0s7LIXDv/5RW76B3FcljF40BXnfqNIo6Dhp7dFHJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+    <!-- SortableJS -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://unpkg.com/vue3-sortablejs/dist/vue3-sortablejs.global.js"></script>
+</head>
+
+<body>
+    <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    <div id="app">
+        <div class="wrapper">
+            <!-- App Header -->
+            <app-header></app-header>
+            <div class="page-wrap">
+                <!-- App Side Bar -->
+                <side-navigation></side-navigation>
+                <div class="main-content">
+                    <div class="container-fluid">
+                        <div class="page-header">
+                            <div class="row align-items-end">
+                                <div class="col-lg-8">
+                                    <div class="page-header-title">
+                                        <i class="ik ik-layers bg-blue"></i>
+                                        <div class="d-inline">
+                                            <h5>{{ pageTitle }}</h5>
+                                            <span>Created: {{ itineraryData.created }}, Last Modified: {{ itineraryData.modified }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4">
+                                    <nav class="breadcrumb-container" aria-label="breadcrumb">
+                                        <ol class="breadcrumb">
+                                            <li class="breadcrumb-item">
+                                                <a href="resources/index.html"><i class="ik ik-home"></i></a>
+                                            </li>
+                                            <li class="breadcrumb-item">
+                                                <a href="#">Home</a>
+                                            </li>
+                                            <li class="breadcrumb-item active" aria-current="page">Quotation</li>
+                                        </ol>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <div class="itinerary-header container">
+                                            <div class="row">
+                                                 <div class="col-md-12 col-lg-12">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Category</div>
+                                                        </div>
+                                                        <select id="selectTourCategory" v-model="itineraryCategoryId" class="form-control select2" :disabled="true">
+                                                            <option v-for="tourCategory in tourCategoryList" :value="tourCategory.id" selected>{{ tourCategory.title }}</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12 col-lg-12">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Title</div>
+                                                        </div>
+                                                        <input v-model="itineraryTitle" type="text" class="form-control" placeholder="Enter itinerary title">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Start Date:</div>
+                                                        </div><!-- v-model="itineraryStartDate" -->
+                                                        <input autocomplete="off" type="text" class="form-control datetimepicker-input" id="tourStartDate" data-toggle="datetimepicker" data-target="#tourStartDate" placeholder="Enter Start date">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">End Date: </div>
+                                                        </div><!-- v-model="itineraryEndDate"  -->
+                                                        <input autocomplete="off" type="text" class="form-control datetimepicker-input" id="tourEndDate" data-toggle="datetimepicker" data-target="#tourEndDate" placeholder="Enter Start date">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Adult</div>
+                                                        </div>
+                                                        <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Child/Senior</div>
+                                                        </div>
+                                                        <input id="child" v-model="itineraryGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxChildCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="input-group mb-2 mr-sm-2">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text">Infant</div>
+                                                        </div>
+                                                        <input id="infant" v-model="itineraryGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxInfantCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-header pr-2" style="position: relative; margin-right: 20px;">
+                                        <h6>Itinerary Details</h6>
+                                        <div class="card-header-right">
+                                            <div class="custom-control custom-switch">
+                                                <input v-model="itineraryEditingEnable" type="checkbox" class="custom-control-input" id="switch1" name="example">
+                                                <label class="custom-control-label" for="switch1">Edit Itinerary</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-body" v-if="!itineraryEditingEnable">
+                                        <h6>Inclusion</h6>
+                                        <div>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="inclusion in itineraryInclusion">
+                                                    <span>● {{ inclusion.title }}</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <h6>Itinerary</h6>
+                                        <div v-for="itinerary in itineraryList">
+                                            <p>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }}  </p>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="pickup in itinerary.pickUpLocationList">
+                                                    <span>- Pickup from {{ pickup.title }}</span>
+                                                </li>
+                                            </ul>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="(activity, index) in itinerary.activityList">
+                                                        <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                                </li>
+                                            </ul>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="dropoff in itinerary.dropOffLocationList">
+                                                    <span>- Drop off to {{ dropoff.title }}</span>
+                                                </li>
+                                            </ul>
+                                            <ul class="itinerary-list-group" v-if="itinerary.hotelList.length > 0">
+                                                <li>
+                                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <br>
+                                    </div>
+                                    <!-- Itinerary Editing Enable -->
+                                    <div v-else >
+                                       <itinerary-builder ref="itineraryBuilder" 
+                                                :itinerary-data="itineraryData" 
+                                                :guest-count="10" 
+                                                @on-change-itinerary-list="onChangeItineraryList" 
+                                                @on-select-itinerary="onSelectItinerary">
+                                        </itinerary-builder>
+                                    </div>
+                                   
+
+                                    <div class="card-footer">
+                                        <h5>Airfare</h5>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Arrival Flight</div>
+                                            </div>
+                                            <input v-model="flightArrivalRate" type="number" class="form-control" placeholder="Enter the flight arrival rates or price">
+                                        </div>
+                                        <div class="input-group mb-2">
+                                            <div class="input-group-prepend">
+                                                <div style="width: 150px;" class="input-group-text">Departure Flight</div>
+                                            </div>
+                                            <input v-model="flightDepartureRate" type="number" class="form-control" placeholder="Enter the flight departire rates or price">
+                                        </div>
+                                        <h5>Rates</h5>
+                                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                                            <span><br>Rate: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                                            <span v-if="isAirfareAvailable()"><br>Rate: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with Airfare)</span>
+                                        </p>
+                                        <p>{{ displayItineraryGuestCount(itineraryGuestCount) }}</p>
+                                        <div v-if="itineraryAdvanceRateList.length > 0">
+                                            <h5>Rate per Person</h5>
+                                            <p></p>
+                                            <ul>
+                                                <li v-for="item in itineraryAdvanceRateList">
+                                                    <div class="rate-wrapper">
+                                                        <div class="guest-count"> {{ item.guestCount }} </div>
+                                                        <div> - &#8369; {{ item.packagePerPersonRate }} </div>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="card-header-right">
+                                            <button class="btn btn-primary mr-2 mt-2" @click="openViewItineraryDialog()"><i class="ik ik-eye"></i>View Itinerary</button> 
+                                            <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click=" openAdvanceGenrateRatesDialog()"><i class="ik ik-briefcase"></i>Advance</button>
+                                            <button class="btn btn-primary mr-2 mt-2" @click="openDuplicateQuotatationDialog()"><i class="ik ik-copy"></i>Duplicate</button> 
+                                            <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click="updateQuotation()"><i class="ik ik-briefcase"></i>Update Quotation</button> 
+                                            <button class="btn btn-primary mr-2 mt-2" href="#editLayoutItem" @click="saveAsPackage()"><i class="ik ik-briefcase"></i>Save as Package</button>
+                                            <button class="btn btn-primary mt-2" href="#editLayoutItem" @click="proceedBook()"><i class="ik ik-calendar"></i>Book</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="right-sidebar ps ps--active-y" style="height: calc(100vh - 220px);">
+                    <div style="margin-bottom: 10px;">
+                        <div class="sidebar-breakdown" data-plugin="chat-sidebar">
+                            <div class="sidebar-breakdown-info">
+                                <h6>Breakdown</h6>
+                            </div>
+                            <div class="breakdown-list">
+                                <ul>
+                                    <li v-for="breakdown in itineraryBreakdown.breakdownList">
+                                        <p>{{ breakdown.day + ': '+ breakdown.tour }} </p>
+                                        <div class="breakdown-transportation">
+                                            <p>Transportation: {{ breakdown.transportation }}</p>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="(transpo, index) in breakdown.transportationList">
+                                                    {{ transpo.rate + ' - ' + transpo.vehicle_type }}
+                                                </li>
+                                            </ul>
+                                            <p>Entrances: {{ breakdown.entranceFee }}</p>
+                                            <ul class="itinerary-list-group">
+                                                <li v-for="activity in breakdown.entranceFeeList">
+                                                    {{ activity.code + ' - '+ activity.rate }}
+                                                </li>
+                                            </ul>
+                                            <p>Hotel: {{ breakdown.hotel }}</p>
+                                            <ul v-if="breakdown.hotelList.length > 0" class="itinerary-list-group">
+                                                <li v-for="hotel in breakdown.hotelList">
+                                                    <!-- <span>{{ hotel.name + ' - '+ hotel.rate }}</span> -->
+                                                </li>
+                                            </ul>
+                                            <p>Parking: {{ breakdown.parking }} </p>
+                                            <p v-if="breakdown.tollFee > 0">Toll Fee: {{ breakdown.tollFee }} </p>
+                                            <p>Driver Allowance: {{ breakdown.driverFee }} </p>
+                                            <p>Tour Guide: {{ breakdown.guideFee }} </p>
+                                            <p>Agency Fee: {{ breakdown.agencyFee }} </p>
+                                            <p>Subtotal: {{ breakdown.total }} </p>
+                                        </div>
+                                        </br>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="sidebar-breakdown-info">
+                                <p>Transportation: {{ itineraryBreakdown.transportation }} </p>
+                                <p>Parking: {{ itineraryBreakdown.parking }} </p>
+                                <p>Entrances: {{ itineraryBreakdown.entranceFee }} </p>
+                                <p>Hotel: {{ itineraryBreakdown.hotel }} </p>
+                                <p>Tour Guide : {{ itineraryBreakdown.guideFee }} </p>
+                                <p>Driver Allowance : {{ itineraryBreakdown.driverFee }} </p>
+                                <p>Agency Fee : {{ itineraryBreakdown.agencyFee }} </p>
+                                <p>Total : {{ itineraryBreakdown.total }} </p>
+                                <p>Package Net : {{ itineraryBreakdown.packageNetRate }} </p>
+                                <p>Rate Per Person : {{ itineraryBreakdown.packagePerPersonRate }} </p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <aside class="right-sidebar" style="background:#272d36;bottom: 0;top: calc(100vh - 160px);">
+                    <div class="sidebar-breakdown-info">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group mb-2">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">Guests</div>
+                                    </div>
+                                    <input id="adult" v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" :max="maxAdultCount" @keydown="checkGuestCount" placeholder="Enter guests count">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-primary mb-2 btn-block" href="#editLayoutItem" @click="generatePackageRate()"><i class="ik ik-briefcase"></i>Check Rate</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-breakdown-info" style="color:#fff">
+                        <h6 class="mt-2">Package : {{ itineraryBreakdown.packageNetRate }} </br>
+                            Rate : {{ itineraryBreakdown.packagePerPersonRate }} / pax </h6>
+                    </div>
+                </aside>
+                <div class="chat-panel" hidden>
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between">
+                            <a href="javascript:void(0);"><i class="ik ik-message-square text-success"></i></a>
+                            <span class="user-name">John Doe</span>
+                            <button type="button" class="close" aria-label="Close"><span aria-hidden="true">×</span></button>
+                        </div>
+                        <div class="card-body">
+                            <div class="widget-chat-activity flex-1">
+                                <div class="messages">
+                                    <div class="message media reply">
+                                        <figure class="user--online">
+                                            <a href="#">
+                                                <img src="resources/img/users/3.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>Epic Cheeseburgers come in all kind of styles.</p>
+                                        </div>
+                                    </div>
+                                    <div class="message media">
+                                        <figure class="user--online">
+                                            <a href="#">
+                                                <img src="resources/img/users/1.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>Cheeseburgers make your knees weak.</p>
+                                        </div>
+                                    </div>
+                                    <div class="message media reply">
+                                        <figure class="user--offline">
+                                            <a href="#">
+                                                <img src="resources/img/users/5.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>Cheeseburgers will never let you down.</p>
+                                            <p>They'll also never run around or desert you.</p>
+                                        </div>
+                                    </div>
+                                    <div class="message media">
+                                        <figure class="user--online">
+                                            <a href="#">
+                                                <img src="resources/img/users/1.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>A great cheeseburger is a gastronomical event.</p>
+                                        </div>
+                                    </div>
+                                    <div class="message media reply">
+                                        <figure class="user--busy">
+                                            <a href="#">
+                                                <img src="resources/img/users/5.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>There's a cheesy incarnation waiting for you no matter what you palete preferences are.</p>
+                                        </div>
+                                    </div>
+                                    <div class="message media">
+                                        <figure class="user--online">
+                                            <a href="#">
+                                                <img src="resources/img/users/1.jpg" class="rounded-circle" alt="">
+                                            </a>
+                                        </figure>
+                                        <div class="message-body media-body">
+                                            <p>If you are a vegan, we are sorry for you loss.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <form action="javascript:void(0)" class="card-footer" method="post">
+                            <div class="d-flex justify-content-end">
+                                <textarea class="border-0 flex-1" rows="1" placeholder="Type your message here"></textarea>
+                                <button class="btn btn-icon" type="submit"><i class="ik ik-arrow-right text-success"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <footer class="footer">
+                    <div class="w-100 clearfix">
+                        <span class="textenter text-sm-left d-md-inline-block">Copyright © 2024 WanderlustPh - Travel Services. All Rights Reserved.</span>
+                        <span class="float-none float-sm-right mt-1 mt-sm-0 textenter"><!--   <i class="fa fa-heart text-danger"></i> <a href="http://lavalite.org/" class="text-dark" target="_blank">Lavalite</a> --></span>
+                    </div>
+                </footer>
+            </div>
+        </div>
+        <div class="modal fade apps-modal" id="appsModal" tabindex="-1" role="dialog" aria-labelledby="appsModalLabel" aria-hidden="true" data-backdrop="false">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="ik ik-x-circle"></i></button>
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="quick-search">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-4 ml-auto mr-auto">
+                                    <div class="input-wrap">
+                                        <input type="text" id="quick-search" class="form-control" placeholder="Search..." />
+                                        <i class="ik ik-search"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-body d-flex align-items-center">
+                        <div class="container">
+                            <div class="apps-wrap">
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-bar-chart-2"></i><span>Dashboard</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-mail"></i><span>Message</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-users"></i><span>Accounts</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-shopping-cart"></i><span>Sales</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-briefcase"></i><span>Purchase</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-server"></i><span>Menus</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-clipboard"></i><span>Pages</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-message-square"></i><span>Chats</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-map-pin"></i><span>Contacts</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-box"></i><span>Blocks</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-calendar"></i><span>Events</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-bell"></i><span>Notifications</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-pie-chart"></i><span>Reports</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-layers"></i><span>Tasks</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-edit"></i><span>Blogs</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-settings"></i><span>Settings</span></a>
+                                </div>
+                                <div class="app-item">
+                                    <a href="#"><i class="ik ik-more-horizontal"></i><span>More</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade full-window-modal" id="placeAttractionPickerDialog" tabindex="-1" role="dialog" aria-labelledby="fullwindowModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="fullwindowModalLabel">Add Itinerary Elements</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="itinerary-list-group" class="container">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-6">
+                                    <p>Transportation</p>
+                                    <ul class="itinerary-list-group">
+                                        <li v-for="item in getFilteredTransportationServiceList()">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" :value="item" v-model="selectedTransportation">
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                    {{ item.title + " | "+ item.vehicle_type }}
+                                                </label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <p>Pickup Locations</p>
+                                    <ul class="itinerary-list-group">
+                                        <li v-for="item in locationPointList">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" :value="item" v-model="selectedPickUpLocations">
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                    {{ item.title }}
+                                                </label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <p>Drop Off Locations</p>
+                                    <ul class="itinerary-list-group">
+                                        <li v-for="item in locationPointList">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" :value="item" v-model="selectedDropOffLocations">
+                                                <label class="form-check-label" for="flexCheckDefault">
+                                                    {{ item.title }}
+                                                </label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="activity-list-area">
+                                        <p>Activities</p>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="item in getFilteredActivityList()">
+                                                <div v-if="item.label == 'header'" class="form-check">
+                                                    <br>
+                                                    <input class="form-check-input" type="checkbox" :value="item.title" v-model="item.isCheck" @input="onSelectLocationGroup($event)" checked>
+                                                    <label class="form-check-label" for="flexCheckDefault">
+                                                        <b>
+                                                            {{ item.description }}
+                                                        </b>
+                                                    </label>
+                                                </div>
+                                                <div v-else class="form-check ">
+                                                    <input class="form-check-input" type="checkbox" :value="item" v-model="item.isCheck">
+                                                    <label class="form-check-label" for="flexCheckDefault">
+                                                        {{ item.title }}
+                                                    </label>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="confirmActivity()">Add Activity</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade full-window-modal" id="hotelPickerDialog" tabindex="-1" role="dialog" aria-labelledby="fullwindowModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="fullwindowModalLabel">Add Hotel Accommodations</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container">
+                            <div class="row">
+                                <h5 class="w-100  text-center" width="100%">Guests Count : {{ itineraryGuestCount }} </h5>
+                            </div>
+                            <div class="row">
+                                <div class="hotel-budget-area">
+                                    <button class="btn btn-transparent btn-link" @click="decreaseHotelBudget()">
+                                        <i class="fa fa-minus"></i>
+                                    </button>
+                                    <input type="text" class="form-control" width="80" placeholder="Enter Hotel Budgdet" min="0" v-model="itineraryHotelBudget">
+                                    <button class="btn btn-transparent btn-link" @click="increaseHotelBudget()">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div v-for="hotelClass in getFilteredHotelClassList()">
+                                        <div class="card">
+                                            <label><input type="radio" :value="hotelClass" v-model="selectedHotelClass" @change="onSelectHotelClass($event, hotelClass)">
+                                                {{ hotelClass.class }} - <i> {{ hotelClass.hotelListStr }}</i> </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="confirmedHotel()">Add Hotel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="viewItineraryDialog" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongLabel">Itinerary</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                   <div id="itinerary-summary" class="modal-body">
+                        <h5>TOUR: {{ generateTourTitle() }} <button type="button" class="btn float-right" data-clipboard-target="itinerary-summary" @click="copyItineraryToClipboard()"><i class="ik ik-copy"></i></button></h5>   
+                        <h5 v-if="isDateDisplay()">DATE: {{ getTourDate() }} </h5>
+                        <h5>GUESTS: {{ getNumberOfGuests() }} </h5>
+                        <h5 v-if="itineraryCategoryId == tourCategory.BORACAY_TOUR">HOTEL: {{ generateTourHotelName() }} </h5>
+                        <p></p>
+                        <h5 class="pt-2">ITINERARY</h5>
+                        <div v-for="itinerary in itineraryList">
+                            <p>{{ itinerary.day + ': '+ getTourTitle(itinerary) }} <span v-if="itinerary.date != ``">| {{ itinerary.date }}</span></p>
+                            <ul class="itinerary-list-group">
+                                <li v-for="pickup in itinerary.pickUpLocationList">
+                                    <span>{{ pickup.title }}</span>
+                                </li>
+                            </ul>
+                            <ul class="itinerary-list-group">
+                                <li v-for="(activity,index) in itinerary.activityList">
+                                    <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                    
+                                </li>
+                            </ul>
+                            <ul class="itinerary-list-group">
+                                <li v-for="dropoff in itinerary.dropOffLocationList">
+                                    <span>{{ dropoff.title }}</span>
+                                </li>
+                            </ul>
+                            <p></p>
+                            <ul class="itinerary-list-group">
+                                <li v-if="itinerary.noteItemList.length > 0">
+                                    <i>Note: <span v-for="notes in itinerary.noteItemList" > {{ notes }}</span></i>
+                                </li>
+                            </ul>
+                             <p></p>
+                            <ul class="itinerary-list-group">
+                                <li v-if="itinerary.hotelList.length > 0">
+                                    Hotel: <span v-for="(hotel, index) in itinerary.hotelList"><i>{{ diplayHotel(itinerary, hotel, index) }}</i></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p>** END OF TOUR</p>
+                        <p></p>
+                        <h5 class="pt-2">INCLUSION</h5>
+                        <div>
+                            <ul class="itinerary-list-group">
+                                <li v-for="inclusion in itineraryInclusion">
+                                    <span>✅ {{ inclusion.title }}</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p></p>
+                        <h5>EXCLUSION</h5>
+                        <div>
+                            <ul class="itinerary-list-group">
+                                <li>
+                                    <span>🚫 Optional Tours</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Airfare</span>
+                                </li>
+                                <li>
+                                    <span>🚫 Meals</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <p></p>
+                        <h5 class="pt-2">RATES</h5>
+                        <p>Total Package: &#8369; {{ displayPackageRate() }} 
+                            <span><br>Rate: {{ getNumberOfGuests() }} - &#8369; {{ displayPerPersonRate() }} / pax</span>
+                            <span v-if="isAirfareAvailable()"><br>Rate: {{ getNumberOfGuests() }} - &#8369;  {{ displayPerPersonRateWithAirfare() }} / pax (with Airfare)</span>
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" @click="closeViewItineraryDialog()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="guestCountDialog" tabindex="-1" role="dialog" aria-labelledby="guestCountDialogLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guestCountDialogLabel">Guest Count</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="itinerary-header container">
+                            <div class="col-lg-12">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-2 mr-sm-2">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Adult</div>
+                                            </div>
+                                            <input v-model="itineraryGuestCount.adult" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" placeholder="Enter guests count">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-2 mr-sm-2">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Child</div>
+                                            </div>
+                                            <input v-model="itineraryGuestCount.child" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" placeholder="Enter guests count">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="input-group mb-2 mr-sm-2">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Infant</div>
+                                            </div>
+                                            <input v-model="itineraryGuestCount.infant" @input="onGuestCountChange($event)" type="number" class="form-control" min="0" placeholder="Enter guests count">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="saveGuestCount()">Proceed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="advanceGenrateRatesDialog" tabindex="-1" role="dialog" aria-labelledby="guestCountDialogLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guestCountDialogLabel">Generate Rates</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="itinerary-header container">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">No.Guest (Min)</div>
+                                        </div>
+                                        <input v-model="itineraryGuestCountMin" @input="onGuestCountChange($event)" min="0" type="number" class="form-control" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">No.Guest (Max)</div>
+                                        </div>
+                                        <input v-model="itineraryGuestCountMax" @input="onGuestCountChange($event)" min="0" type="number" class="form-control" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="generateAdvancePackageRate()">Proceed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="duplicateQuotatationDialog" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalCenterLabel">Duplicate Quotation</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        
+                        <div class="itinerary-header container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Title</div>
+                                        </div>
+                                        <input v-model="duplicateTitle" type="text" class="form-control" placeholder="Enter new itinerary title">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Start Date:</div>
+                                        </div>
+                                        <input v-model="duplicateStartDate" type="text" class="form-control datetimepicker-input" id="duplicateStartDate" data-toggle="datetimepicker" data-target="#duplicateStartDate" placeholder="Enter Start date">
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="input-group mb-2 mr-sm-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">End Date: </div>
+                                        </div>
+                                        <input v-model="duplicateEndDate" type="text" class="form-control datetimepicker-input" id="duplicateEndDate" data-toggle="datetimepicker" data-target="#duplicateEndDate" placeholder="Enter end date">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Adult</div>
+                                        </div>
+                                        <input id="adult" v-model="duplicateGuestCount.adult" type="number" class="form-control" min="0" :max="maxAdultCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Child/SC</div>
+                                        </div>
+                                        <input id="child" v-model="duplicateGuestCount.child" type="number" class="form-control" min="0" :max="maxChildCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-group mb-2">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">Infant</div>
+                                        </div>
+                                        <input id="infant" v-model="duplicateGuestCount.infant" type="number" class="form-control" min="0" :max="maxInfantCount" placeholder="Enter guests count">
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="copyQuotation()">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="switchItineraryDialog" tabindex="-1" role="dialog" aria-labelledby="switchItineraryDialogLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guestCountDialogLabel">Switch Itinerary</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>Switch the '<span id="selectedItineraryForSwitch"></span>' to new position: </p>
+                                <ul class="itinerary-list-group">
+                                    <li v-for="(itinerary, index) in itineraryList">
+                                        <p v-if="index != selectedItineraryId">
+                                            <input type="radio" v-model="newSelectedItineraryId" :value="index"> {{ itinerary.day }}</span>
+                                        </p>
+                                     </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="proceedSwitch()">Switch</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAVE CHANGES -->
+        <div class="modal fade" id="saveChangesDialog" tabindex="-1" role="dialog" aria-labelledby="aveChangesDialogLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="guestCountDialogLabel">Save Changes</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>You are about to leave this page. Do you want to save changes?</p>
+                               
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" @click="saveChanges()">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script>
+    window.jQuery || document.write('<script src="../src/js/vendor/jquery-3.3.1.min.js"><\/script>')
+    </script>
+    <script src="resources/plugins/popper.js/dist/umd/popper.min.js"></script>
+    <script src="resources/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="resources/plugins/perfect-scrollbar/dist/perfect-scrollbar.min.js"></script>
+    <script src="resources/plugins/select2/dist/js/select2.min.js"></script>
+    <script src="resources/plugins/screenfull/dist/screenfull.js"></script>
+    <script src="resources/plugins/moment/moment.js"></script>
+    <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
+    <script src="resources/plugins/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="resources/dist/js/theme.min.js"></script>
+    <script src="resources/js/alerts.js"></script>
+    <!-- <script src="resources/js/widget-data.js"></script> -->
+    <script src="resources/js/vue/constant.js"></script>
+    <script src="resources/js/vue/view-itinerary.js"></script>
+    <script src="resources/js/vue/itineraryModule.js"></script>
+    <script src="resources/js/vue/component/app-header.js"></script>
+    <script src="resources/js/vue/component/side-navigation.js"></script>
+    <script src="resources/js/vue/component/location-input-text.js"></script>
+    <script src="resources/js/vue/component/itinerary-builder.js"></script>
+    <script src="resources/js/vue/component/itinerary-flight-builder.js"></script>
+    <script>
+    app.use(sortablejs);
+    app.mount('#app');
+    </script>
+    <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
+    <script>
+    (function(b, o, i, l, e, r) {
+        b.GoogleAnalyticsObject = l;
+        b[l] || (b[l] =
+            function() {
+                (b[l].q = b[l].q || []).push(arguments)
+            });
+        b[l].l = +new Date;
+        e = o.createElement(i);
+        r = o.getElementsByTagName(i)[0];
+        e.src = 'https://www.google-analytics.com/analytics.js';
+        r.parentNode.insertBefore(e, r)
+    }(window, document, 'script', 'ga'));
+    ga('create', 'UA-XXXXX-X', 'auto');
+    ga('send', 'pageview');
+    </script>
+</body>
+
+</html>

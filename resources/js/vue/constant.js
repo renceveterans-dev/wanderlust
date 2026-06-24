@@ -1,8 +1,61 @@
 
 const IS_PRODUCTION = false;
-const HOME_PATH_PROD = "https://tours.wanderlustphtravel.com/";
-const HOME_PATH_LOCAL= "C:/Users/lvegerano/Documents/Projects/ph/";
+const HOME_PATH_PROD = window.location.origin + '/admin/rest/'; // Change to your live production domain
+const HOME_PATH_LOCAL= "http://localhost/wanderlust/admin/rest/";      
 
+var MAX_GUEST_COUNT = 22;
+var GUIDE_FEE_RATE = 800;
+var DRIVER_ALLOWANCE = 300;
+var AGENCY_FEE = 400;
+var HOTEL_RATE = {
+    BUDGET : 700,
+    MID_RANGE : 900,
+    HIGH_CLASS: 1500
+};
+
+var ALERT_SUCCESS = "success";
+var ALERT_DANGER = "error";
+var ALERT_SUCCESS_BG = '#f96868';
+var ALERT_DANGER_BG = '#f2a654';
+
+//CATEGORY 
+const TOUR_CATEGORY = {
+	CEBU_TOUR : 1,
+	BOHOL_TOUR : 2,
+	CEBU_BOHOL_TOUR : 3,
+	BORACAY_TOUR : 4
+}
+
+const TERMS_OF_PAYMENT_LIST = [
+    {
+        title: "Reservation/Downpayment",
+        status: "Pending",
+        date: "",
+        amount: 1000,
+    },
+    {
+        title: "Partial Payment  (7 days to 3 days before tour date)",
+        status: "Pending",
+        date: "",
+        amount: 0,
+    },
+    {
+        title: "Full Payment (Upon meet up on the tour)",
+        status: "Pending",
+        date: "",
+        amount: 0,
+    }
+];
+
+const FLIGHT_TERMS_OF_PAYMENT_LIST = [
+    {
+        title: "Full Payment",
+        status: "Pending",
+        date: "",
+        amount: 0,
+    }
+];
+  
 const TOUR_TYPE = [
 	{ "id": "T01", "type": "Day Tour"},
 	{ "id": "T02", "type": "2D1N Tour"},
@@ -10,9 +63,24 @@ const TOUR_TYPE = [
 	{ "id": "T04","type": "4D3N Tour"}
 ]
 
+const BG_COLOR = [
+	'bg-aqua',
+	'bg-blue',
+	'bg-light-blue',
+	'bg-teal',
+	'bg-yellow',
+	'bg-orange',
+	'bg-green','bg-lime',
+	'bg-red',
+	'bg-purple',
+	'bg-fuchsia',
+	'bg-muted',
+	'bg-navy'
+];
+
 const TOUR_LIST = {
  	"tour" : "Tours",
- 	"baseUrl": "https://tours.wanderlustphtravel.com/",
+ 	"baseUrl": "127.0.0.1/wanderlust/",
  	"tourItems": [
  		{
  			"id": "01",
@@ -107,7 +175,7 @@ const TOUR_LIST = {
  			"exclusion" : "<ul><li>Airfare</li><li>Other Meals</li></ul>",
 			"pickup" : "<ul><li>We cam pick up and drop you off from Tagbilaran port, Panglao aiport or hotel within Panglao and Tagbilaran City</li></ul>",
 			"addon" : "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱1,580"},
  					{ "pax":"11 Guests", "rate": "₱1,650"},
@@ -144,7 +212,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "<p><i>For Optional tour, Canyoneering Adventure rate cost Php1,500/pax</i></p>",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱1,200"},
  					{ "pax":"11 Guests", "rate": "₱1,260"},
@@ -181,7 +249,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "<p><i>Canyoneering Adventure - Badian and Kawasan Falls is temporarily closed. All canyoneering activities will be held in Alegria.</i></p>",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱2,700"},
  					{ "pax":"11 Guests", "rate": "₱2,760"},
@@ -218,7 +286,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱1,790"},
  					{ "pax":"11 Guests", "rate": "₱1,850"},
@@ -255,7 +323,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱3,110"},
  					{ "pax":"11 Guests", "rate": "₱3,250"},
@@ -329,7 +397,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱4,180"},
  					{ "pax":"11 Guests", "rate": "₱4,330"},
@@ -366,7 +434,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱3,180"},
  					{ "pax":"11 Guests", "rate": "₱3,310"},
@@ -403,7 +471,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱3,180"},
  					{ "pax":"11 Guests", "rate": "₱3,310"},
@@ -440,7 +508,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱4,630"},
  					{ "pax":"11 Guests", "rate": "₱4,800"},
@@ -477,7 +545,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱4,630"},
  					{ "pax":"11 Guests", "rate": "₱4,800"},
@@ -514,7 +582,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱4,630"},
  					{ "pax":"11 Guests", "rate": "₱4,800"},
@@ -551,7 +619,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱2,200"},
  					{ "pax":"11 Guests", "rate": "₱2,290"},
@@ -588,7 +656,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱6,720"},
  					{ "pax":"11 Guests", "rate": "₱6,930"},
@@ -625,7 +693,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱7,810"},
  					{ "pax":"11 Guests", "rate": "₱7,910"},
@@ -662,7 +730,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱5,810"},
  					{ "pax":"11 Guests", "rate": "₱5,880"},
@@ -699,7 +767,7 @@ const TOUR_LIST = {
 			"pickup" : "<ul><li>We cam pick up and drop you off from Cebu port, Cebu aiport or hotel within Cebu City</li></ul>",
 			"addon" : "",
  			"notes": "",
- 			"url" : "https://tours.wanderlustphtravel.com/tours/",
+ 			"url" : "127.0.0.1/wanderlust/tours/",
  			"rates" : [
  					{ "pax":"12 Guests", "rate": "₱5,810"},
  					{ "pax":"11 Guests", "rate": "₱5,880"},
@@ -720,3 +788,7 @@ const TOUR_LIST = {
 
  	]
  };
+
+ // Utility Variables
+
+ var Timer = null;

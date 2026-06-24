@@ -1,0 +1,394 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Print | Wanderlust</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="resources/favicon.ico" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:300,400,600,700,800" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="resources/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="resources/plugins/ionicons/dist/css/ionicons.min.css">
+    <link rel="stylesheet" href="resources/plugins/icon-kit/dist/css/iconkit.min.css">
+    <link rel="stylesheet" href="resources/plugins/select2/dist/css/select2.min.css">
+    <link rel="stylesheet" href="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.css">
+    <link rel="stylesheet" href="resources/plugins/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="resources/dist/css/theme.min.css">
+    <link rel="stylesheet" href="resources/dist/css/print.css">
+    <!-- Scripts -->
+    <script src="resources/src/js/vendor/modernizr-2.8.3.min.js"></script>
+    <script src="resources/js/lib/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.2.47/vue.global.min.js" integrity="sha512-DJ2+sosWB5FnZAIeCWAHu2gxQ7Gi438oOZLcBQSOrW8gD0s7LIXDv/5RW76B3FcljF40BXnfqNIo6Dhp7dFHJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
+    <!-- SortableJS -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://unpkg.com/vue3-sortablejs/dist/vue3-sortablejs.global.js"></script>
+</head>
+<style type="text/css">
+p,
+body {
+
+    font-size: 18px;
+}
+
+h5 {
+    font-size: 36px;
+}
+
+h6 {
+    font-size: 20px;
+}
+
+
+.main-content {
+    width: 75%;
+    margin: auto;
+    box-shadow: 0 1px 0 0 gray;
+    background: white;
+    padding: 20px, 40px;
+}
+
+#tour-itinerary {
+    background-color: #ecebeb;
+    padding: 20px;
+}
+
+@media screen and (max-width: 900px) {
+
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .main-content {
+        zoom: 0.75;
+        margin: auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .main-content {
+        zoom: 0.5;
+        margin: 40px, auto;
+    }
+}
+</style>
+
+<body>
+    <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    <div id="app">
+        <div id="tour-itinerary" class="page-wrap">
+            <div class="main-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-header pb-0">
+                                    <div class="d-inline">
+                                        <p>{{ getCurrentDate() }} </p>
+                                        <h6><b>Dear {{ itineraryGuestName }},</b> </h5>
+                                            <p>Warm Greetings from WanderlustPH Travel Deals!</br></p>
+                                    </div>
+                                    <div class="card-header-right">
+                                        <div class="logo-img">
+                                            <img src="resources/img/logo-brand.png" style="width: 120px;margin:10px 10px;" alt="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-header pb-0">
+                                    <div class="d-inline">
+                                        <h5><b>Booking No : {{ displayBookingReference(id+'') }}</b></h5>
+                                        <span>Please see below the package details, official itinerary and statement of account for your reference.</span>
+                                    </div>
+                                </div>
+                                <div class="card-header pb-0">
+                                    <h6><b>Main Guest Details</b></h6>
+                                </div>
+                                <div class="card-body pb-0">
+                                    <ul class="itinerary-list-group">
+                                        <li>Guests Name : {{ itineraryGuestName }}</li>
+                                        <li>Contact Number : {{ itineraryPhone }}</li>
+                                        <li>Email Address : {{ itineraryEmail }}</li>
+                                        <li>Guests Count : {{ getGuestCount() }} guests (Adults: {{ itineraryGuestCount.adult }}, Child/Senior: {{ itineraryGuestCount.child }}, Infant: {{ itineraryGuestCount.infant }})</li>
+                                    </ul>
+                                </div>
+                                <div class="card-header pb-0">
+                                    <h6><b>Tour Details</b></h6>
+                                </div>
+                                <div class="card-body pb-0">
+                                    <ul class="itinerary-list-group">
+                                        <li>Tour Description : <span>{{ itineraryDescription }}</span></li>
+                                        <li>Start Date : <span id="tourStartDate"></span></li>
+                                        <li>End Date : <span id="tourEndDate"></span></li>
+                                        <li>Flight Arrival : <span id="flightArrivalDateTime"></span></li>
+                                        <li>Flight Departure : <span id="flightDepartureDateTime"></span></li>
+                                        <li>Pickup Time : <span id="pickupTime"></span></li>
+                                        <li>Pickup Location : <span>{{ pickupLocation }}</span></li>
+                                        <li>Drop off Time : <span id="dropoffTime"></span></li>
+                                        <li>Drop off Location : {{ dropoffLocation }}</li>
+                                    </ul>
+                                </div>
+                                <div class="card-header pb-0" style="position: relative;">
+                                    <h6><b>Package Details</b></h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead id="package-items-header">
+                                                <tr>
+                                                    <th>Particulars</th>
+                                                    <th>Rate</th>
+                                                    <th>Quantity</th>
+                                                    <th>Subtotal</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="package-items-body">
+                                                <tr v-for="(item, index) in packageItemList.particulars" class="package-item" :id="index">
+                                                    <td class="w-50p">
+                                                        <input v-model="item.particular" type="text" class="form-control required" min="0" placeholder="Particular" style="font-size: 16px;">
+                                                    </td>
+                                                    <td class="w-16p">
+                                                        <input v-model="item.rate" type="text" class="form-control rate required" min="0" placeholder="Rate" style="font-size: 16px;">
+                                                    </td>
+                                                    <td class="w-16p">
+                                                        <input v-model="item.quantity" type="text" class="form-control quantity required" min="0" placeholder="Quantity" style="font-size: 16px;">
+                                                    </td>
+                                                    <td class="w-16p">
+                                                        <input v-model="item.subtotal" type="text" class="form-control subtotal required" min="0" placeholder="Subtotal" style="font-size: 16px;">
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="font-size: 16px;">
+                                                        <strong> Total</strong>
+                                                    </td>
+                                                    <td>
+                                                    </td>
+                                                    <td>
+                                                    </td>
+                                                    <td style="font-size: 16px;">
+                                                        <strong>₱ {{ displayAmount(packageRateTotalAmount) }} </strong>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="card-header pb-0" style="position: relative;">
+                                    <h6><b>Statement of Account</b></h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <tbody>
+                                                <tr v-for="(item, index) in termsOfPaymentList" :class="isPaid(item)">
+                                                    <td>
+                                                        {{ item.title }}
+                                                    </td>
+                                                    <td>
+                                                        <select v-model="item.status">
+                                                            <option value="Pending">Pending</option>
+                                                            <option value="Paid">Paid</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <input v-model="item.date" autocomplete="off" type="date" class="form-control" placeholder="Enter Start date">
+                                                    </td>
+                                                    <td width="25%" v-model="item.amount" style="text-align: right; font-size: 16px;">₱
+                                                        {{ displayAmount(item.amount) }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <br><br>
+                                    <p>These Statement of Account and booking confirmation shall be valid once the reservation/downpayment amount has been settled. Guests are able to pay partial payment 1 week before the tour date. Full payment will be collected on the day upon meet up and arrival on the day tour</p>
+                                </div>
+                                <hr class="section-divider">
+                                </hr>
+                                <div class="card-header pr-2 pb-0" style="position: relative; margin-right: 20px;">
+                                    <h6><b>Itinerary Details</b></h6>
+                                </div>
+                                <div id="tour-itinerary" class="card-body">
+                                    <p><b>Inclusion</b></p>
+                                    <div>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="inclusion in itineraryInclusion">
+                                                <span>● {{ inclusion.title }}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    </br>
+                                    <p><b>Itinerary</b></p>
+                                    <div v-for="itinerary in itineraryList">
+                                        <p><b>{{ itinerary.day + ': '+ itinerary.tour }} | {{ itinerary.date }} </b></p>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="pickup in itinerary.pickUpLocationList">
+                                                <span>{{ pickup.title }}</span>
+                                            </li>
+                                        </ul>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="(activity, index) in itinerary.activityList">
+                                                <span><span v-if="activity.label == 'activity'">ᴥ </span>{{ activity.title }}<p v-if="isItineraryNextLine(itinerary.activityList,index)"></p></span>
+                                            </li>
+                                        </ul>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="dropoff in itinerary.dropOffLocationList">
+                                                <span>{{ dropoff.title }}</span>
+                                            </li>
+                                        </ul>
+                                        <ul class="itinerary-list-group">
+                                            <li v-for="notes in itinerary.noteItemList">
+                                                <i>Note: <span> {{ notes }}</span></i>
+                                            </li>
+                                        </ul>
+                                        <ul class="itinerary-list-group" v-if="itinerary.hotelList.length > 0">
+                                            <li>
+                                                <i> Hotel: <span v-for="(hotel, index) in itinerary.hotelList">
+                                                        {{ diplayHotel(itinerary, hotel, index) }}</span></i>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <br>
+                                </div>
+                                <div id="tour-itinerary" class="card-body">
+                                    <h6><b>Billing Arrangment</b></h6>
+                                    <p>All payments must be settled on or before the option date in cash, remiitance or n form of online payment such bank transfer or E-wallets </p>
+                                    <p>Bank Details are as follows. </p>
+                                    <p>Account Name : Laurence R. Vegerano</br>
+                                        Bank Account : Banco De Oro</br>
+                                        Account Number : 0101-6003-5740 </p>
+                                    <p>Account Name : Laurence R. Vegerano</br>
+                                        Bank Account : Bank of the Philippine Islands (BPI)</br>
+                                        Account Number : 1769-2123-84</p>
+                                    <p>Account Name : Laurence R. Vegerano </br>
+                                        Wallet Account : Gcash </br>
+                                        Account Number : 09398296855 </p>
+                                    <p>Account Name : Laurence R. Vegerano </br>
+                                        Wallet Account : Maya / Paymaya </br>
+                                        Account Number : 09398296855 </p>
+                                    <p>Please email the scanned deposit slip, receipts or screenshot of the online transaction to wanderlust.traveldeals@gmail.com on in our offical Facebook Page WanderlustPH -Travel Deals.</p>
+                                    </br>
+                                    </br>
+                                    </br>
+                                    <h6><b>Terms and Condition</b></h6>
+                                    <p>The following terms and conditions apply to all tours organized by WanderlustPH Travel Deals. Please read and understand the following terms and conditions:</p>
+                                    <p>Making a Booking</p>
+                                    <ol>
+                                        <li>
+                                            Booking refers to the reservation of a tour package from WanderlustPH Travel Deals for a scheduled date/s.</li>
+                                        <li>
+                                            By making a booking, the customer agrees to be bound by the terms and conditions set by WanderlustPH Travel Deals.</li>
+                                        <li>
+                                            A booking is confirmed by WanderlustPH Travel Deals if the customer pays the reservation fee of Php 1000 if the tour is at least 1 week before the tour. If the scheduled tour is bound within the week of reservation, the customer must pay at least 50% of the tour. Sending the picture/screenshot of the receipt is a must.</li>
+                                        <li>
+                                            The customer is responsible for providing correct details for the tour. The customer must contact and notify WanderlustPH Travel Deals immediately for any changes, revisions, corrections, and updates with the booking details.</li>
+                                        <li>
+                                            The booking process will take one day to process and Statement of Account (SOA) with Official Itinerary will be sent to the customer once the reservation fee is placed.</li>
+                                        <li>
+                                            A booking confirmation can be requested from WanderlustPH Travel Deals, free of charge, for documentation purposes and acknowledgement of the customer’s initial payment.</li>
+                                        <li>
+                                            Inability to pay the down payment automatically forfeits the booking of the customer.</li>
+                                        <li>
+                                            The customer will be liable or responsible for any arrangements not made with WanderlustPH Travel Deals.</li>
+                                    </ol>
+                                    <p>Deposits and Payment</p>
+                                    <ol>
+                                        <li>
+                                            The payment is divided into three segments; the Reservation Fee (P1000) which is deductible the whole net package; The Partial Payment (50% of the total package) which shall be paid 5-7 days before the tour; and, the Full Payment refers to the remaining balance of the tour and shall be paid upon the meet on the tour with the by WanderlustPH Travel Deals team.</li>
+                                        <li>
+                                            For Boracay Tours:The customer is required to pay at least 25% of the total amount due for the Reservation fee; The Partial payment (50% of the total package) shall be paid 2-3 months before the tour and, The Full payment shall be paid 10-15 days before the tour date.</li>
+                                        <li>
+                                            Down payment should be paid before the scheduled tour.</li>
+                                        <li>
+                                            Paying the down payment means that the customer agrees with and accept the terms and conditions indicated by WanderlustPH Travel Deals.</li>
+                                        <li>
+                                            Only bookings with a reservation fee are considered as confirmed bookings.</li>
+                                        <li>
+                                            Payment can be accepted through bank deposits (BPI and BDO), money remittance centers (e.g. M Lhuillier, Cebuana Lhuillier, Palawan Padala) and E-wallets (e.g. Gcash, Paymaya). Please pay with the accredited payment options only.</li>
+                                        <li>
+                                            Proof of payment should be sent to WanderlustPH Travel Deals via Facebook (www.facebook.com/wanderlustphtraveldeals) or via e-mail (wanderlustph.traveldeals@gmail.com)</li>
+                                        <li>
+                                            The remaining balance of the total amount due shall be paid to the driver or tour guide before the actual tour commences.</li>
+                                    </ol>
+                                    <p>Package Details and Prices</p>
+                                    <ol>
+                                        <li>
+                                            Tour package details posted in the Facebook page and website of WanderlustPH Travel Deals will include all the inclusions and exclusions of the package. The customer has the responsibility to read the details carefully to avoid any confusion.</li>
+                                        <li>
+                                            Prices posted in the Facebook page WanderlustPH Travel Deals and the website may increase without further notice. Any confirmed bookings made before the prices were adjusted will not be subject to any price changes.</li>
+                                        <li>
+                                            A booking is confirmed when a down payment is received. Prices of the tour packages are subject to change until a down payment has been paid.</li>
+                                        <li>
+                                            Senior Citizen can avail Senior’s Discount and shall present or send an ID.
+                                            Infants(2 years old below) are free of charge and will not be included to the number of guests.
+                                            Kids (3-7 yrs. old) can also avail a discount of </li>
+                                        <li>
+                                            Itineraries posted in the Facebook page and website of WanderlustPH Travel Deals are intended to provide the customer a general idea of the scheduled tour. Factors such as safety concerns, prevailing conditions, or unforeseen circumstances, over which WanderlustPH Travel Deals has no control, may result in itinerary amendments of the actual tour. WanderlustPH Travel Deals reserves the right to change any part of the itinerary in the interest of customer’s comfort and safety.
+                                            WanderlustPH Travel Deals reserves the right to correct any pricing errors on the Facebook page, the website, and/or confirmed bookings made under an incorrect price. The customer has an option to keep the booking at the correct price or cancel the booking.</li>
+                                        <li>
+                                            WanderlustPH Travel Deals reserves the right to not disclose the breakdown of the costs of the tour packages for business discretion and privacy reasons.</li>
+                                        <li>
+                                            If the tour package includes accommodation, the standard hotel check-in is 2:00pm and standard hotel check-out is 12:00pm (can vary depending on hotel policy).</li>
+                                        <li>
+                                            The accommodation for the tour package is not reserved until the customer has paid the down payment.</li>
+                                    </ol>
+                                    <br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <div>
+                    <img src="resources/img/banner-3.png" class="img-responsive" style="  display: block;margin-left: auto;margin-right: auto; width: 70%;">
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script>
+    window.jQuery || document.write('<script src="../src/js/vendor/jquery-3.3.1.min.js"><\/script>')
+    </script>
+    <script src="resources/plugins/popper.js/dist/umd/popper.min.js"></script>
+    <script src="resources/plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="resources/plugins/moment/moment.js"></script>
+    <script src="resources/plugins/jquery-toast-plugin/dist/jquery.toast.min.js"></script>
+    <script src="resources/plugins/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="resources/js/alerts.js"></script>
+    <!-- <script src="resources/js/widget-data.js"></script> -->
+    <script src="resources/js/vue/constant.js"></script>
+    <script src="resources/js/vue/print.js"></script>
+    <script src="resources/js/vue/component/app-header.js"></script>
+    <script src="resources/js/vue/component/side-navigation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/md5-js-tools@1.0.2/lib/md5.min.js"></script>
+    <script>
+    app.use(sortablejs);
+    app.mount('#app');
+    </script>
+    <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
+    <script>
+    (function(b, o, i, l, e, r) {
+        b.GoogleAnalyticsObject = l;
+        b[l] || (b[l] =
+            function() {
+                (b[l].q = b[l].q || []).push(arguments)
+            });
+        b[l].l = +new Date;
+        e = o.createElement(i);
+        r = o.getElementsByTagName(i)[0];
+        e.src = 'https://www.google-analytics.com/analytics.js';
+        r.parentNode.insertBefore(e, r)
+    }(window, document, 'script', 'ga'));
+    ga('create', 'UA-XXXXX-X', 'auto');
+    ga('send', 'pageview');
+    </script>
+</body>
+
+</html>
