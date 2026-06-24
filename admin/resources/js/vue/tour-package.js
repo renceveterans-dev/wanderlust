@@ -380,8 +380,6 @@ var app = createApp({
             return parseInt(this.newGuestCount.adult) + parseInt(this.newGuestCount.child) + parseInt(this.newGuestCount.infant);
         },
         async createCopyQuotation() {
-
-
             if (this.newTitle == "") {
                 return alert("Please enter title.");
             }
@@ -391,42 +389,46 @@ var app = createApp({
             }
 
             let duplcateItineraryList = this.selectedItineraryList;
-            duplcateItineraryList.forEach((itinerary) =>{
+            duplcateItineraryList.forEach((itinerary) => {
                 itinerary.date = null;
                 itinerary.startDate = "";
                 itinerary.endDate = "";
-            })
+            });
 
+            // Constructed object mapping directly instead of standard mutations
+            let create = {
+                title: this.newTitle,
+                guestCount: this.getNewGuestCount(),
+                startDate: getNewTourStartDate(),
+                endDate: getNewTourEndDate(),
+                adult: this.newGuestCount.adult,
+                child: this.newGuestCount.child,
+                infant: this.newGuestCount.infant,
+                itineraryList: duplcateItineraryList,
+                tourCategoryId: this.selectedItinerary.tourCategoryId
+            };
 
-            let create = {};
-            create.title = this.newTitle;
-            create.guestCount = this.getNewGuestCount();
-            create.startDate = getNewTourStartDate();
-            create.endDate = getNewTourEndDate();
-            create.adult = this.newGuestCount.adult;
-            create.child = this.newGuestCount.child;
-            create.infant = this.newGuestCount.infant;
-            create.itineraryList = duplcateItineraryList;
-            //save.packageNetRate = this.selectedItinerary.packageNetRate;
-            //ssave.packagePerPersonRate = this.selectedItinerary.packagePerPersonRate;
-            create.tourCategoryId = this.selectedItinerary.tourCategoryId;
             console.log(create);
 
-            let data = JSON.stringify(create);
-            await axios('rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-                console.log("Quotation successfully duplcated.");
-                closeCreateNewQuotatationDialog() ;
-                showToastPosition('top-right');
-                let duplcatedId = response.data.data[0].id;
-                setTimeout(() => this.viewItinerary(response.data.data[0]), 2000);
+            try {
+                // apiAgent prefixes the baseURL and serializes the 'create' payload automatically
+                const response = await apiAgent.post('api_save_quotation.php', create);
 
-            }).catch((e) => {
-                console.log(e);
-            });
+                console.log("Quotation successfully duplicated.");
+                closeCreateNewQuotatationDialog();
+                showToastPosition('top-right');
+
+                // Safely access nested response parameters via optional chaining
+                const duplicatedData = response.data?.data?.[0];
+                if (duplicatedData) {
+                    setTimeout(() => this.viewItinerary(duplicatedData), 2000);
+                } else {
+                    console.warn("Unexpected response structure: data target missing.");
+                }
+
+            } catch (error) {
+                console.error("Error creating duplicate quotation:", error);
+            }
         },
         viewItinerary(item) {
             let params = ['id=' + item.id, 'title=' + item.title].join('&');

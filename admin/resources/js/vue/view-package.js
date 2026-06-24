@@ -32,38 +32,48 @@ var app = createApp({
             initPackageRate();
         },
         async getPackageDetails() {
-            
-            let temp = {};
-            temp.id = this.id;
-            let data = JSON.stringify(temp);
-            await axios('rest/api_get_package.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-                console.log("retrieving data package details. ...");
-                console.log(response.data.data);
-                let itinerary = response.data.data;
+            try {
+                console.log("Retrieving data package details...");
+
+                // apiAgent automatically prefixes the baseURL and serializes the data object
+                const response = await apiAgent.post('api_get_package.php', {
+                    id: this.id
+                });
+
+                // Ensure we safely extract the response data
+                const itinerary = response.data?.data;
+                
+                if (!itinerary) {
+                    console.error("No package data received from server.");
+                    return;
+                }
+
+                console.log(itinerary);
+
+                // Map response data to instance properties
                 this.itineraryData = itinerary;
                 this.packageTitle = itinerary.title;
-                document.title = itinerary.title + ' | View Package';
+                document.title = `${itinerary.title} | View Package`;
+                
                 this.packageLabel = itinerary.label;
                 this.packageDescription = itinerary.description;
                 this.packageDuration = itinerary.duration;
                 this.packageCancellation = itinerary.cancellation;
                 this.packageCoverUrl = itinerary.cover;
                 this.packagePageName = itinerary.page;
+                this.itineraryTourTypeId = itinerary.tourTypeId;
+                this.itineraryCategoryId = itinerary.tourCategoryId;
+                this.published = itinerary.published;
+
+                // Convert stringified fields to JSON
                 this.itineraryInclusion = this.convertStringToJson(itinerary.itineraryInclusion);
                 this.itineraryExclusion = this.convertStringToJson(itinerary.itineraryExclusion);
                 this.itineraryAdvanceRateList = this.convertStringToJson(itinerary.itineraryAdvanceRateList);
                 this.itineraryList = this.convertStringToJson(itinerary.itineraryList);
-                this.itineraryTourTypeId = itinerary.tourTypeId
-                this.itineraryCategoryId = itinerary.tourCategoryId;
-                this.published = itinerary.published;
 
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (error) {
+                console.error("Error fetching package details:", error);
+            }
         },
         getGuestCount() {
             //return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
@@ -752,7 +762,6 @@ var app = createApp({
         },
         async copyQuotation() {
 
-
             if (this.duplicateTitle == "") {
                 return alert("Please enter title.");
             }
@@ -766,41 +775,36 @@ var app = createApp({
                 itinerary.date = null;
                 itinerary.startDate = "";
                 itinerary.endDate = "";
-            })
+            });
 
-
-            let save = {};
-            save.title = this.duplicateTitle
-            save.guestCount = this.getDuplicateGuestCount();
-            save.startDate = getDuplicateStartDate();
-            save.endDate = getDuplicateEndDate();
-            save.adult = this.duplicateGuestCount.adult;
-            save.child = this.duplicateGuestCount.child;
-            save.infant = this.duplicateGuestCount.infant;
-            save.itineraryList = duplcateItineraryList;
-            //save.packageNetRate = this.packageNetRate;
-            //save.packagePerPersonRate = this.packagePerPersonRate;
-            save.tourCategoryId = this.itineraryCategoryId;
+            let save = {
+                title: this.duplicateTitle,
+                guestCount: this.getDuplicateGuestCount(),
+                startDate: getDuplicateStartDate(),
+                endDate: getDuplicateEndDate(),
+                adult: this.duplicateGuestCount.adult,
+                child: this.duplicateGuestCount.child,
+                infant: this.duplicateGuestCount.infant,
+                itineraryList: duplcateItineraryList,
+                tourCategoryId: this.itineraryCategoryId
+            };
 
             console.log(save);
 
-            let data = JSON.stringify(save);
-            await axios('rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-                console.log("Quotation successfully duplcated.");
+            try {
+                const response = await apiAgent.post('api_save_quotation.php', save);
+                console.log("Quotation successfully duplicated.");
                 closeDuplicateQuotatationDialog();
                 showToastPosition('top-right');
-                let duplcatedId = response.data.data[0].id;
-                setTimeout(() => this.redirect(duplcatedId), 3000);
-
-            }).catch((e) => {
-                console.log(e);
-            });
+                let duplicatedId = response.data?.data?.[0]?.id;
+                if (duplicatedId) {
+                    setTimeout(() => this.redirect(duplicatedId), 3000);
+                }
+            } catch (e) {
+                console.error("Error copying quotation:", e);
+            }
         },
-        updatePackage() {
+        async updatePackage() {
 
             if (this.packageTitle == "") {
                 return alert("Please enter title.");
@@ -810,73 +814,66 @@ var app = createApp({
                 return alert("No itinerary to save.");
             }
 
-            let package = {};
-            package.id = this.id;
-            package.title = this.packageTitle;
-            document.title = this.packageTitle + ' | View Package';
-            package.description = this.packageDescription;
-            package.tourCategoryId = this.itineraryCategoryId;
-            package.tourTypeId = this.itineraryTourTypeId;
-            package.label = this.packageLabel;
-            package.cancellation = this.packageCancellation;
-            package.duration = this.packageDuration;
-            package.cover = this.packageCoverUrl;
-            package.page = this.packagePageName;
-            package.url = this.packageUrl;
-            package.itineraryInclusion = this.itineraryInclusion;
-            package.itineraryList = this.itineraryList;
-            package.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
-            package.published = this.published;
+            let packageData = {
+                id: this.id,
+                title: this.packageTitle,
+                description: this.packageDescription,
+                tourCategoryId: this.itineraryCategoryId,
+                tourTypeId: this.itineraryTourTypeId,
+                label: this.packageLabel,
+                cancellation: this.packageCancellation,
+                duration: this.packageDuration,
+                cover: this.packageCoverUrl,
+                page: this.packagePageName,
+                url: this.packageUrl,
+                itineraryInclusion: this.itineraryInclusion,
+                itineraryList: this.itineraryList,
+                itineraryAdvanceRateList: this.itineraryAdvanceRateList,
+                published: this.published
+            };
+            
+            document.title = `${this.packageTitle} | View Package`;
+            console.log("updating package . . . .", packageData);
 
-            let data = JSON.stringify(package);
-            console.log("updating package . . . .");
-            console.log(package);
-            axios('rest/api_update_package.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-
+            try {
+                const response = await apiAgent.post('api_update_package.php', packageData);
                 console.log(response);
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error updating package:", e);
+            }
         },
-        updatePackage2() {
+        async updatePackage2() {
 
-            let package = {};
-            package.id = this.id;
-            package.title = this.packageTitle;
-            document.title = this.packageTitle + ' | View Package';
-            package.description = this.packageDescription;
-            package.tourCategoryId = this.itineraryCategoryId;
-            package.tourTypeId = this.itineraryTourTypeId;
-            package.label = this.packageLabel;
-            package.cancellation = this.packageCancellation;
-            package.duration = this.packageDuration;
-            package.cover = this.packageCoverUrl;
-            package.page = this.packagePageName;
-            package.url = this.packageUrl;
-            package.itineraryInclusion = this.itineraryInclusion;
-            package.itineraryList = this.itineraryList;
-            package.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
-            package.published = this.published;
+            let packageData = {
+                id: this.id,
+                title: this.packageTitle,
+                description: this.packageDescription,
+                tourCategoryId: this.itineraryCategoryId,
+                tourTypeId: this.itineraryTourTypeId,
+                label: this.packageLabel,
+                cancellation: this.packageCancellation,
+                duration: this.packageDuration,
+                cover: this.packageCoverUrl,
+                page: this.packagePageName,
+                url: this.packageUrl,
+                itineraryInclusion: this.itineraryInclusion,
+                itineraryList: this.itineraryList,
+                itineraryAdvanceRateList: this.itineraryAdvanceRateList,
+                published: this.published
+            };
 
-            let data = JSON.stringify(package);
-            console.log("updating package . . . .");
-            console.log(package);
-            axios('rest/api_update_package.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
+            document.title = `${this.packageTitle} | View Package`;
+            console.log("updating package . . . .", packageData);
+
+            try {
+                await apiAgent.post('api_update_package.php', packageData);
                 console.log("package updated.");
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error updating package (silent):", e);
+            }
         },
-        saveQuotation() {
+        async saveQuotation() {
 
             if (this.itineraryTitle == "") {
                 return alert("Please enter title.");
@@ -886,37 +883,32 @@ var app = createApp({
                 return alert("Please enter guest count.");
             }
 
-            let save = {};
-            save.title = this.itineraryTitle;
-            save.endDate = getTourEndDate();
-            save.startDate = getTourStartDate();
-            save.guestCount = this.getGuestCount();
-            save.adult = this.itineraryGuestCount.adult;
-            save.child = this.itineraryGuestCount.child;
-            save.infant = this.itineraryGuestCount.infant;
-            save.pickUpLocationList = this.pickUpLocationList;
-            save.dropOffLocationList = this.dropOffLocationList;
-            save.noteItemList = this.noteItemList;
-            save.itineraryList = this.itineraryList;
-            save.itineraryAdvanceRateList = this.itineraryAdvanceRateList;
-            save.packageNetRate = this.packageNetRate;
-            save.packagePerPersonRate = this.packagePerPersonRate;
+            let save = {
+                title: this.itineraryTitle,
+                endDate: getTourEndDate(),
+                startDate: getTourStartDate(),
+                guestCount: this.getGuestCount(),
+                adult: this.itineraryGuestCount.adult,
+                child: this.itineraryGuestCount.child,
+                infant: this.itineraryGuestCount.infant,
+                pickUpLocationList: this.pickUpLocationList,
+                dropOffLocationList: this.dropOffLocationList,
+                noteItemList: this.noteItemList,
+                itineraryList: this.itineraryList,
+                itineraryAdvanceRateList: this.itineraryAdvanceRateList,
+                packageNetRate: this.packageNetRate,
+                packagePerPersonRate: this.packagePerPersonRate
+            };
 
+            console.log("saving quotation . . . .", save);
 
-            let data = JSON.stringify(save);
-            console.log("saving quotation . . . .");
-            console.log(save);
-            axios('rest/api_save_quotation.php', {
-                method: 'POST',
-                mode: 'no-cors',
-                data: data
-            }).then((response) => {
-
+            try {
+                const response = await apiAgent.post('api_save_quotation.php', save);
                 console.log(response);
                 showToastPosition('top-right');
-            }).catch((e) => {
-                console.log(e);
-            });
+            } catch (e) {
+                console.error("Error saving quotation:", e);
+            }
         },
         openAdvanceGenrateRatesDialog() {
             openAdvanceGenrateRatesDialog();
@@ -1293,21 +1285,11 @@ function getTourEndDate() {
     return $("#tourEndDate").val();
 }
 
-function openHotelPickerDialog() {
-    $('#hotelPickerDialog').modal('show');
-}
-
-function closeHotelPickerDialog() {
-    $('#hotelPickerDialog').modal('hide');
-}
-
-function openAdvanceGenrateRatesDialog() {
-    $('#advanceGenrateRatesDialog').modal('show');
-}
-
-function closeAdvanceGenrateRatesDialog() {
-    $('#advanceGenrateRatesDialog').modal('hide');
-}
+// Dialog utilities
+function openHotelPickerDialog() { $('#hotelPickerDialog').modal('show'); }
+function closeHotelPickerDialog() { $('#hotelPickerDialog').modal('hide'); }
+function openAdvanceGenrateRatesDialog() { $('#advanceGenrateRatesDialog').modal('show'); }
+function closeAdvanceGenrateRatesDialog() { $('#advanceGenrateRatesDialog').modal('hide'); }
 
 function openGuestCountDialog(currentAction) {
     var App = app._instance;
@@ -1315,91 +1297,29 @@ function openGuestCountDialog(currentAction) {
     $('#guestCountDialog').modal('show');
 }
 
-function closeGuestCountDialog() {
-    $('#guestCountDialog').modal('hide');
-}
-
-function openViewItineraryDialog() {
-    $('#viewItineraryDialog').modal('show');
-}
-
-function closeViewItineraryDialog() {
-    $('#viewItineraryDialog').modal('hide');
-}
-
-function closePlaceAttractionPickerDialog() {
-    $('#placeAttractionPickerDialog').modal('hide');
-}
-
-function openPlaceAttractionPickerDialog() {
-    $('#placeAttractionPickerDialog').modal('show');
-}
-
-function setDuplicateStartDate(value) {
-    $("#duplicateStartDate").val(moment(value).format('MMMM D, YYYY'));
-}
-
-function setDuplicateEndDate(value) {
-    $("#duplicateEndDate").val(moment(value).format('MMMM D, YYYY'));
-}
-
-function getDuplicateStartDate() {
-    return $("#duplicateStartDate").val();
-}
-
-function getDuplicateEndDate() {
-    return $("#duplicateEndDate").val();
-}
-
-function closeDuplicateQuotatationDialog() {
-    $('#duplicateQuotatationDialog').modal('hide');
-}
-
-function openDuplicateQuotatationDialog() {
-    $('#duplicateQuotatationDialog').modal('show');
-}
+function closeGuestCountDialog() { $('#guestCountDialog').modal('hide'); }
+function openViewItineraryDialog() { $('#viewItineraryDialog').modal('show'); }
+function closeViewItineraryDialog() { $('#viewItineraryDialog').modal('hide'); }
+function closePlaceAttractionPickerDialog() { $('#placeAttractionPickerDialog').modal('hide'); }
+function openPlaceAttractionPickerDialog() { $('#placeAttractionPickerDialog').modal('show'); }
+function setDuplicateStartDate(value) { $("#duplicateStartDate").val(moment(value).format('MMMM D, YYYY')); }
+function setDuplicateEndDate(value) { $("#duplicateEndDate").val(moment(value).format('MMMM D, YYYY')); }
+function getDuplicateStartDate() { return $("#duplicateStartDate").val(); }
+function getDuplicateEndDate() { return $("#duplicateEndDate").val(); }
+function closeDuplicateQuotatationDialog() { $('#duplicateQuotatationDialog').modal('hide'); }
+function openDuplicateQuotatationDialog() { $('#duplicateQuotatationDialog').modal('show'); }
 
 function initializeDatePickers() {
     $(document).ready(function() {
+        var App = app._instance;
 
-         var App = app._instance;
+        $('#tourStartDate').datetimepicker({ format: 'MMMM D, YYYY' });
+        $('#tourEndDate').datetimepicker({ format: 'MMMM D, YYYY' });
+        $('#duplicateStartDate').datetimepicker({ format: 'MMMM D, YYYY' });
+        $('#duplicateEndDate').datetimepicker({ format: 'MMMM D, YYYY' });
 
-       /* $('#selectTourCategory').select2();
-
-        $("#selectTourCategory").on("select2:select", function(e) {
-            var select_val = $(e.currentTarget).find(':selected').val();
-            App.data.itineraryCategoryId = select_val;
-            console.log(App.data.itineraryCategoryId);
-        });
-
-        $('#selectTourType').select2();
-
-        $("#selectTourType").on("select2:select", function(e) {
-            var select_val = $(e.currentTarget).find(':selected').val();
-            App.data.itineraryTourTypeId = select_val;
-            console.log(App.data.itineraryTourTypeId);
-        });*/
-
-        $('#tourStartDate').datetimepicker({
-            format: 'MMMM D, YYYY'
-        });
-
-        $('#tourEndDate').datetimepicker({
-            format: 'MMMM D, YYYY'
-        });
-
-        $('#duplicateStartDate').datetimepicker({
-            format: 'MMMM D, YYYY'
-        });
-
-        $('#duplicateEndDate').datetimepicker({
-            format: 'MMMM D, YYYY'
-        });
-
-        $('#tourStartDate').on("input", function() { // or use "change" if you need
-            // DO SOMETHING
+        $('#tourStartDate').on("input", function() {
             let value = $(this).val();
-
             if (getTourEndDate() == "" || getTourEndDate() == null) {
                 $('#tourEndDate').val(value);
             } else {
@@ -1407,13 +1327,10 @@ function initializeDatePickers() {
                     $('#tourEndDate').val(value);
                 }
             }
-
         });
 
-        $('#duplicateStartDate').on("input", function() { // or use "change" if you need
-            // DO SOMETHING
+        $('#duplicateStartDate').on("input", function() {
             let value = $(this).val();
-
             if (getDuplicateEndDate() == "" || getDuplicateEndDate() == null) {
                 $('#tourEndDate').val(value);
             } else {
@@ -1421,14 +1338,11 @@ function initializeDatePickers() {
                     $('#tourEndDate').val(value);
                 }
             }
-
         });
 
         $('#selectTourCategory option:contains('+App.data.itineraryCategoryId+ ')').prop('selected',true);
-
     });
 }
-
 
 function initPackageRate() {
     clearInterval(Timer);
@@ -1437,45 +1351,18 @@ function initPackageRate() {
 
 async function doGeneratePackageRate() {
     var App = app._instance;
-    if (App.data.itineraryList === undefined || App.itineraryList == 0) {
-        console.log("itineraryList is empty");
-        return;
-    }
-    if (App.data.placeAttractionList == 0) {
-        console.log("placeAttractionList is empty");
-        return;
-    }
-
-    if (App.data.specialTourList == 0) {
-        console.log("specialTourList is empty");
-        return;
-    }
-
-    if (App.data.placeLocationList == 0) {
-        console.log("placeLocationList is empty");
-        return;
-    }
-
-    if (App.data.hotelClassList == 0) {
-        console.log("hotelClassList is empty");
-        return;
-    }
-
-    if (App.data.tourInclusionList == 0) {
-        console.log("tourInclusionList is empty");
-        return;
-    }
-    if (App.data.transportationServiceList == 0) {
-        console.log("transportationServiceList is empty");
-        return;
-    }
+    if (App.data.itineraryList === undefined || App.itineraryList == 0) { return; }
+    if (App.data.placeAttractionList == 0) { return; }
+    if (App.data.specialTourList == 0) { return; }
+    if (App.data.placeLocationList == 0) { return; }
+    if (App.data.hotelClassList == 0) { return; }
+    if (App.data.tourInclusionList == 0) { return; }
+    if (App.data.transportationServiceList == 0) { return; }
 
     console.log("calculating package rate .....");
     clearInterval(Timer);
     App.ctx.generateTourInclusion();
-    //App.ctx.generatePackageRate();
     App.ctx.generateAdvancePackageRate();
-    //App.ctx.updatePackage2();
 }
 
 function openSwitchItineraryDialog() {

@@ -22,7 +22,6 @@
     date_default_timezone_set("Asia/Manila");
 
     // ... rest of your code (include files, DB connection, query logic)
-
     include_once 'database/configuration.php';
     include_once 'database/connection.php';
     include_once 'utils/general_functions.php';

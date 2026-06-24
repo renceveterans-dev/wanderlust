@@ -26,7 +26,7 @@
         </span>
 
       </div>
-      <div class="booking-date">Booking date: <strong>04 Apr 2026</strong></div>
+      <div class="booking-date">Booking date: <strong> {{ displayDate(itineraryData.created) }} </strong></div>
     </section>
 
     <h1>Booking Confirmed</h1>
@@ -41,9 +41,10 @@
       <div class="box-body guest-grid">
         <div v-for="guest in itineraryGuestList" class="guest-name">
             {{ guest.guestName }} 
-            <span class="muted" v-if="Number(guest.age) >= 7">(Adult)</span>
-            <span class="muted" v-if="Number(guest.age) >= 3 && Number(guest.age) <= 6">(Child)</span>
-            <span class="muted" v-if="Number(guest.age) < 3">(Infant)</span>
+            <span class="muted" v-if="Number(guest.age) >= 7 || guest.label == 'Adult' ">(Adult)</span>
+            <span class="muted" v-else-if="(Number(guest.age) >= 3 &&
+               Number(guest.age) <= 6) || guest.label == 'Child'">(Child)</span>
+            <span class="muted" v-else="Number(guest.age) < 3">(Infant)</span>
         </div>
         
       </div>
@@ -118,20 +119,8 @@
       <div class="box-body">
         <div class="muted" style="margin-bottom: 14px;">Bacolod to Manila</div>
         <div class="baggage-grid">
-          <div class="baggage-item">
-            <div class="bag-name">April Grace Chua</div>
-            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
-          </div>
-          <div class="baggage-item">
-            <div class="bag-name">Atasha Rain Canon</div>
-            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
-          </div>
-          <div class="baggage-item">
-            <div class="bag-name">Angel Marie Canon</div>
-            <div class="bag-text">▣ 7 kg Carry-on baggage</div>
-          </div>
-          <div class="baggage-item">
-            <div class="bag-name">Khimmzy Athea Delmonte</div>
+          <div v-for="guest in itineraryGuestList" class="baggage-item">
+            <div class="bag-name"> {{ guest.guestName }} </div>
             <div class="bag-text">▣ 7 kg Carry-on baggage</div>
           </div>
         </div>
@@ -140,7 +129,11 @@
 
     <section class="terms">
       View terms and conditions for refunds and cancellations at
-      <a href="https://air.asia/KZsmP">https://air.asia/KZsmP</a>
+      <span v-for="itinerary in itineraryList">
+        <a v-if="itinerary.airline == 'Air Asia'"  href="https://air.asia/KZsmP">https://air.asia/KZsmP</a>
+        <a v-if="itinerary.airline == 'Cebu Pacific Air'" href="https://help.cebupacificair.com/article/passenger-rights-and-airline-policies-121583">https://help.cebupacificair.com/article/passenger-rights-and-airline-policies-121583</a>
+        <a v-if="itinerary.airline == 'Philippine Airlines'"  href="https://pal.my.site.com/s/">https://pal.my.site.com/s/</a>
+      </span>
     </section>
 
     <section class="app-box">
@@ -162,8 +155,8 @@
     window.jQuery || document.write('<script src="resources/src/js/vendor/jquery-3.3.1.min.js"><\/script>')
     </script>
     <script src="resources/plugins/moment/moment.js"></script>
-    <script src="resources/js/vue/itineraryModule.js"></script>
     <script src="resources/js/vue/constant.js"></script>
+    <script src="resources/js/vue/itineraryModule.js"></script>
     <script src="resources/js/vue/itinerary-ticket.js"></script>
     <script>
     app.mount('#app');

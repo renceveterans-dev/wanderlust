@@ -1249,7 +1249,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">No.Guest</div>
                                         </div>
-                                        <input v-model="duplicateGuestCount" type="number" class="form-control" placeholder="Enter guests count">
+                                        <input v-model="duplicateGuestCount" @input="onGuestCountChange($event)" type="number" class="form-control" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

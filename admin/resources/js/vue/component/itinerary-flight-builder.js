@@ -30,7 +30,7 @@ app.component('itinerary-flight-builder', {
                                 <i class="ik ik-refresh-cw"></i> Switch\
                             </button>\
                         </p>\
-                        <!-- Origin Airport -->\
+                        \
                         <div class="position-relative">\
                             <input\
                                 type="text"\
@@ -57,7 +57,7 @@ app.component('itinerary-flight-builder', {
                         <input type="hidden" v-model="originAirportId">\
                         <br>\
                         <p>Destination</p>\
-                        <!-- Destination Airport -->\
+                        \
                         <div class="position-relative">\
                             <input\
                                 type="text"\
@@ -90,7 +90,7 @@ app.component('itinerary-flight-builder', {
                         <input v-model="itinerary.arrivalDateTime" autocomplete="off" class="form-control" type="datetime-local" :id="`flight-` + itinerary.id + `-arrivalDateTime`" placeholder="Enter Arrival datetime">\
                         <br>\
                         <p>Airlines</p>\
-                        <!-- Airline Search -->\
+                        \
                         <div class="position-relative">\
                             <input\
                                 type="text"\
@@ -158,8 +158,6 @@ app.component('itinerary-flight-builder', {
     },
     mounted: function(){
         console.log("itinerary-flight-builder mounteed.");
-
-       
     },
     created: function(){
         console.log("itinerary-flight-builder created.");
@@ -174,7 +172,6 @@ app.component('itinerary-flight-builder', {
             this.itineraryList.forEach((itinerary, index) => {
                 this.initFlightDateTimePicker(itinerary);
             });
-
         }
     },
         
@@ -206,14 +203,12 @@ app.component('itinerary-flight-builder', {
             airlineList: [],
             selectedAirlineId: null,
             airlineSearchTimer: null
-           
         }
     },
     methods: {
         initiallize(){
             console.log("initiallize itinerary builder.")
-
-             this.airportList = app._instance.data.airportList;
+            this.airportList = app._instance.data.airportList;
         },
         getItineraryList(){
             return this.itineraryList;
@@ -227,7 +222,6 @@ app.component('itinerary-flight-builder', {
           
           activityList.splice(event.oldIndex, 1);
           activityList.splice(event.newIndex, 0, item);
-      
         },
         isTourTitleEditing(itinerary){
             return "title"+itinerary.id == this.isEditId  && this.isEdit;
@@ -251,7 +245,6 @@ app.component('itinerary-flight-builder', {
             this.$emit('on-change-itinerary-list', this.itineraryList);
         },
         addItinerary(index) {
-
             this.initiallize();
 
             let position = index + 1;
@@ -319,7 +312,6 @@ app.component('itinerary-flight-builder', {
                 }
             ],
 
-            //this.itineraryList.push(itinerary);
             this.itineraryList.splice(position, 0, itinerary);
             this.itineraryList.forEach((itinerary, index) => {
                 let id = index + 1;
@@ -332,8 +324,6 @@ app.component('itinerary-flight-builder', {
             this.initFlightDateTimePicker(itinerary);
 
             this.$emit('on-change-itinerary-list', this.itineraryList);
-
-           
         },
         removeItinerary(index) {
             console.log(index);
@@ -351,9 +341,7 @@ app.component('itinerary-flight-builder', {
             }
            
             this.updateMainItineraryList();
-            // this.$emit('on-change-itinerary', tempItineraryList);
             this.$emit('on-change-itinerary', this.itineraryList);
-            
         },
         setItineraryDate(index) {
             if (getTourStartDate() != "") {
@@ -366,7 +354,6 @@ app.component('itinerary-flight-builder', {
             return itineraryModule.getGuestCount();
         },
         convertStringToJson(value) {
-            //console.log(value);
             if(value){
                 return JSON.parse(value.replace("\\", ""));
             }else{
@@ -389,16 +376,10 @@ app.component('itinerary-flight-builder', {
             let dayCount = 1;
             let oldPosition = this.selectedItineraryId;
             let tempItinerary = this.convertStringToJson(JSON.stringify(this.itineraryList));
-            //NEW IMPLEMENTATIONS
+            
             var temp = tempItinerary[oldPosition];
             tempItinerary.splice(oldPosition, 1);
             tempItinerary.splice(newPosition, 0, temp);
-
-            //OLD IMPLEMENTATION
-            /* var temp = tempItinerary[oldPosition];
-            tempItinerary[oldPosition] = tempItinerary[newPosition];
-            tempItinerary[newPosition] = temp;
-            console.log(tempItinerary);*/
 
             tempItinerary.forEach((itinerary, index) => {
                 let id = index + 1;
@@ -411,7 +392,6 @@ app.component('itinerary-flight-builder', {
         },
         duplicateItinerary(currentPosition){
             let tempItinerary = this.convertStringToJson(JSON.stringify(this.itineraryList));
-            //CLEAN DATA
             let temp = this.convertStringToJson(JSON.stringify(tempItinerary[currentPosition]));
             let newPosition = currentPosition+1;
             tempItinerary.splice(newPosition, 0, temp);
@@ -424,7 +404,6 @@ app.component('itinerary-flight-builder', {
             this.itineraryList = tempItinerary;
             this.updateMainItineraryList();
             this.$emit('on-change-itinerary-list', this.itineraryList);
-
         },
         searchAirports(type, itinerary) {
             let searchText = type === 'origin'
@@ -447,39 +426,39 @@ app.component('itinerary-flight-builder', {
             }
 
             this[timerName] = setTimeout(() => {
-                fetch('rest/api_getall_airport_list.php?search=' + encodeURIComponent(searchText))
-                    .then(response => response.json())
-                    .then(result => {
-                        if (type === 'origin') {
-                            itinerary.originAirportList = result.data || [];
-                        } else {
-                            itinerary.destinationAirportList = result.data || [];
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Airport search error:', error);
-
-                        if (type === 'origin') {
-                            itinerary.originAirportList = [];
-                        } else {
-                            itinerary.destinationAirportList = [];
-                        }
-                    });
+                // Modified to use apiAgent and 'api_' path mapping
+                apiAgent.get('api_getall_airport_list.php', {
+                    params: { search: searchText },
+                    mode: 'no-cors'
+                })
+                .then(response => {
+                    let result = response.data;
+                    if (type === 'origin') {
+                        itinerary.originAirportList = result.data || [];
+                    } else {
+                        itinerary.destinationAirportList = result.data || [];
+                    }
+                })
+                .catch(error => {
+                    console.error('Airport search error:', error);
+                    if (type === 'origin') {
+                        itinerary.originAirportList = [];
+                    } else {
+                        itinerary.destinationAirportList = [];
+                    }
+                });
             }, 300);
-
         },
 
         selectAirport(type, airport, itinerary) {
             let airportText = `${airport.code} - ${airport.airport_name} - ${airport.city}`;
 
             if (type === 'origin') {
-                
                 itinerary.departureLocation = airport.city;
                 itinerary.departureAirport = airport.airport_name;
                 itinerary.departureAirportCode = airport.code;
                 itinerary.originAirportList = [];
             } else {
-
                 itinerary.arrivalLocation = airport.city;
                 itinerary.arrivalAirport = airport.airport_name;
                 itinerary.arrivalAirportCode = airport.code;
@@ -497,17 +476,20 @@ app.component('itinerary-flight-builder', {
             }
 
             this.airlineSearchTimer = setTimeout(() => {
-                fetch('rest/api_getall_airline_list.php?search=' + encodeURIComponent(itinerary.airline))
-                    .then(response => response.json())
-                    .then(result => {
-                        itinerary.airlineList = result.data || [];
-                    })
-                    .catch(error => {
-                        console.error('Airline search error:', error);
-                        itinerary.airlineList = [];
-                    });
+                // Modified to use apiAgent and 'api_' path mapping
+                apiAgent.get('api_getall_airline_list.php', {
+                    params: { search: itinerary.airline },
+                    mode: 'no-cors'
+                })
+                .then(response => {
+                    let result = response.data;
+                    itinerary.airlineList = result.data || [];
+                })
+                .catch(error => {
+                    console.error('Airline search error:', error);
+                    itinerary.airlineList = [];
+                });
             }, 300);
-
         },
 
         selectAirline(airline, itinerary) {
@@ -537,7 +519,6 @@ app.component('itinerary-flight-builder', {
                 }
 
                 $(`#flight-` + itinerary.id + `-departureDateTime`).on("input change", function () {
-
                     let value = $(this).val();
                     itinerary.departureDateTime = value;
 
@@ -545,12 +526,10 @@ app.component('itinerary-flight-builder', {
                     let departureDateTime = getFlightDepartureDateTime(itinerary);
 
                     const isArrivalInvalid = !moment(arrivalDateTime, "YYYY-MM-DDTHH:mm", true).isValid();
-
                     const isArrivalBeforeDeparture = moment(arrivalDateTime, "YYYY-MM-DDTHH:mm", true)
                         .isBefore(moment(departureDateTime, "YYYY-MM-DDTHH:mm", true));
 
                     if (isArrivalInvalid || isArrivalBeforeDeparture) {
-
                         // Add 45 minutes to departure time
                         let newArrivalDateTime = moment(
                             departureDateTime,
@@ -558,41 +537,33 @@ app.component('itinerary-flight-builder', {
                         ).add(45, "minutes").format("YYYY-MM-DDTHH:mm");
 
                         itinerary.arrivalDateTime = newArrivalDateTime;
-
-                        // Update input display
                         $(`#flight-` + itinerary.id + `-arrivalDateTime`).val(newArrivalDateTime);
                     }
                 });
 
-                $(`#flight-` + itinerary.id + `-arrivalDateTime`).on("input", function() { // or use "change" if you need
+                $(`#flight-` + itinerary.id + `-arrivalDateTime`).on("input", function() {
                     let value = $(this).val();
                     itinerary.arrivalDateTime = value;
                 }); 
             }, 1000);
         },
         switchRoute(itinerary){
-            // Store departure details temporarily
             const tempDepartureLocation = itinerary.departureLocation;
             const tempDepartureAirport = itinerary.departureAirport;
             const tempDepartureAirportCode = itinerary.departureAirportCode;
 
-            // Swap arrival -> departure
             itinerary.departureLocation = itinerary.arrivalLocation;
             itinerary.departureAirport = itinerary.arrivalAirport;
             itinerary.departureAirportCode = itinerary.arrivalAirportCode;
 
-            // Swap stored departure -> arrival
             itinerary.arrivalLocation = tempDepartureLocation;
             itinerary.arrivalAirport = tempDepartureAirport;
             itinerary.arrivalAirportCode = tempDepartureAirportCode;
 
             this.$emit('on-change-itinerary-list', this.itineraryList);
-
         }
-
     }
 });
-
 
 function getFlightDepartureDateTime(itinerary) {
     return $(`#flight-` + itinerary.id + `-departureDateTime`).val();
@@ -601,4 +572,3 @@ function getFlightDepartureDateTime(itinerary) {
 function getFlightArrivalDateTime(itinerary) {
     return $(`#flight-` + itinerary.id + `-arrivalDateTime`).val();
 }
-        
