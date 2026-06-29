@@ -1,0 +1,210 @@
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 20px;
+        background: #f4f6f8;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #111;
+    }
+
+    .controls {
+        max-width: 900px;
+        margin: 0 auto 20px;
+        background: #ffffff;
+        padding: 18px; 
+        border-radius: 8px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .controls label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #555;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .controls input,
+    .controls select {
+        width: 100%;
+        padding: 9px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .controls button {
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 700;
+    }
+
+    .btn-primary {
+        background: #0057a8;
+        color: #fff;
+    }
+
+    .btn-print {
+        background: #15805b;
+        color: #fff;
+    }
+
+    .document {
+        width: 210mm;
+        margin: auto;
+    }
+
+    .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;        /* Changed from min-height to exact height */
+        padding: 12mm 14mm;   /* Slightly reduced top/bottom padding to give breathing room */
+        background: #fff;
+        overflow: hidden;
+        break-after: page;    /* Modern equivalent to page-break-after */
+        page-break-after: always;
+    }
+
+    .watermark {
+        position: absolute;
+        right: 25mm;
+        top: 35mm;
+        /* bottom: 24mm; */
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 34px;
+        letter-spacing: 10px;
+        font-weight: 700;
+        color: rgba(0,0,0,0.10);
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+
+    .voucher-list {
+        position: relative;
+        z-index: 1;
+        width: 116mm;
+        display: flex;
+        flex-direction: column;
+        gap: 10mm;            /* Adjusted gap from 14mm to 10mm */
+    }
+
+    .voucher {
+        width: 100%;
+        height: 82mm;
+        display: grid;
+        grid-template-columns: 70% 30%;
+        border: 2.5px solid #0057a8;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .voucher-image {
+         width: 72mm;
+        background-image: url("../../img/Untitled design.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .voucher-stub {
+        right: 15px;
+        position: relative;
+        background: #fff;
+        /* border-left: 2px dashed #222; */
+    }
+
+    .qr {
+        position: absolute;
+        top: 8mm;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 32mm;
+        height: 32mm;
+    }
+
+    .rotated-ticket-info {
+        position: absolute;
+        left: 50%;
+        bottom: 25mm;
+        transform: translateX(-50%) rotate(-90deg);
+        display: flex;
+        align-items: center;
+        gap: 7mm;
+        white-space: nowrap;
+    }
+
+    .control-label {
+        font-size: 11pt;
+        font-weight: 900;
+    }
+
+    .control-number {
+        font-size: 26pt;
+        font-weight: 900;
+        color: #d13f3f;
+        letter-spacing: 1px;
+    }
+
+    .ticket-meta {
+        font-size: 9.5pt;
+        line-height: 1.35;
+        font-weight: 900;
+    }
+    
+
+    /* --- Modified Print Media Query --- */
+
+    @media print {
+        @page {
+            width: 210mm;
+            height: 297mm; 
+            margin: 0;
+        }
+
+        body {
+            padding: 0;
+            background: #fff;
+            /* Forces background graphics and colors to print accurately in Webkit/Blink browsers */
+            /* webkit-print-color-adjust: exact;  */
+            print-color-adjust: exact;
+        }
+
+        .controls {
+            display: none;
+        }
+
+        .document {
+            width: 210mm;
+        }
+
+        .voucher-list {
+            gap: 10mm;
+        }
+
+        .page {
+            box-shadow: none;
+            break-after: page;  /* Clean page splitting mechanism */
+            page-break-after: always;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .controls {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .document {
+            transform: scale(.95);
+            transform-origin: top center;
+        }
+    }
