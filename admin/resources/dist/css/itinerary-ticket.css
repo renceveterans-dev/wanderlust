@@ -41,7 +41,7 @@
       margin-bottom: 20px;
     }
     .label { color: #777; font-size: 14px; margin-bottom: 6px; }
-    .code { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+    .code { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
     .box {
       border: 1px solid #ddd;
       border-radius: 5px;
@@ -54,7 +54,7 @@
       font-weight: 700;
       border-bottom: 1px solid #ddd;
     }
-    .box-body { padding: 18px; }
+    .box-body { padding: 18px; margin-bottom: 10px; }
     .guest-grid, .baggage-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -66,7 +66,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 26px;
+      font-size: 22px;
       margin-bottom: 5px;
     }
     .plane { font-size: 24px; color: #777; }
@@ -183,9 +183,9 @@
       max-width: 850px;
       margin: auto;
       background: #fff;
-      padding: 35px;
+      padding: 20px;
       border-radius: 8px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.99);
     }
     .header {
       display: flex;
@@ -338,7 +338,7 @@
     }
 
     @media (max-width: 700px) {
-      .ticket { padding: 22px; }
+      .ticket { padding: 0; }
       .header, .app-box { flex-direction: column; }
       .guest-grid, .baggage-grid, .summary-row { grid-template-columns: 1fr; }
       .timeline { grid-template-columns: 70px 28px 1fr; }

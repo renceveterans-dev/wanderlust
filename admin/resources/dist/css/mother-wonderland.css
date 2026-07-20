@@ -135,7 +135,7 @@
     .rotated-ticket-info {
         position: absolute;
         left: 50%;
-        bottom: 25mm;
+        bottom: 18mm;
         transform: translateX(-50%) rotate(-90deg);
         display: flex;
         align-items: center;

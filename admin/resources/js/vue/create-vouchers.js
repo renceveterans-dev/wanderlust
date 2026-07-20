@@ -14,6 +14,9 @@ var app = createApp({
     methods: {
         generateDocument(){
             generateDocument();
+        },
+        printDocument(){
+            
         }
 
     },
@@ -22,7 +25,10 @@ var app = createApp({
             tourId: null,
             page: "Create Vouchers",
             pageTitle: "Create Vouchers",
-            
+            ticketsPerPage: 3,
+            seller: "WANDERLUSTPH-QUEPATTA",
+            prefix: "TO",
+            validUntil: '2027-06-30',
         }
     },
     components: {

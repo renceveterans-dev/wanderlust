@@ -1409,6 +1409,14 @@ var app = createApp({
                 year: 'numeric'
             });
         },
+        displayAbbreviatedtDate2(dateInput) {
+            const date = new Date(dateInput);
+
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: '2-digit'
+            });
+        },
         displayAbbreviatedtDate(dateInput) {
             const date = new Date(dateInput);
 

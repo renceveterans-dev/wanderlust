@@ -21,8 +21,10 @@
     
     <section class="header">
       <div class="logo">
-        <span v-for="itinerary in itineraryList">
-             <img :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:80px;width:80px;">
+        <span v-for="(itinerary,index) in itineraryList">
+            <div v-if="index == 0">
+                <img :src="'resources/img/'+itinerary.airlineLogo" alt="" style="height:80px;width:80px;">
+            </div>
         </span>
 
       </div>
@@ -53,7 +55,15 @@
     <section class="box">
       <div class="box-title">Flight summary</div>
       <div class="box-body" v-for="itinerary in itineraryList">
-        <div class="route-title"><span class="plane">✈</span> {{ itinerary.departureLocation }} ↔ {{ itinerary.arrivalLocation }}</div>
+        <div class="route-title">
+          <span class="plane">
+            <img src="resources/img/plane-upside-icon.png" alt="" style="height:35px;width:35px;">
+          </span> 
+          {{ itinerary.departureLocation }} 
+          <span class="reverse-arrow">
+            <img src="resources/img/arrow-reverse.png" alt="" style="height:25px;width:25px;">
+          </span> 
+          {{ itinerary.arrivalLocation }}</div>
         <div class="muted">Departure: {{ displayAbbreviatedtDate(itinerary.departureDateTime) }}</div>
         <p class="muted">Depart : {{ itinerary.airline }} </p>
 
@@ -82,9 +92,9 @@
         <div class="timeline">
           <div>
             <div class="timeline-time">{{ displayTime(itinerary.departureDateTime) }}</div>
-            <div class="date-small">08 Apr</div>
+            <div class="date-small">{{ displayAbbreviatedtDate2(itinerary.departureDateTime) }}</div>
           </div>
-          <div class="line"><span class="icon">✈</span></div>
+          <div class="line"><span class="icon"><i class="icon ion-md-pin"></i></span></div>
           <div>
             <div class="place-title">{{ itinerary.departureLocation }}</div>
             <div class="muted">{{ itinerary.departureAirport }}</div>
@@ -103,7 +113,7 @@
 
           <div>
             <div class="timeline-time">{{ displayTime(itinerary.arrivalDateTime) }}</div>
-            <div class="date-small">08 Apr</div>
+            <div class="date-small">{{ displayAbbreviatedtDate2(itinerary.arrivalDateTime) }}</div>
           </div>
           <div class="line last"><span class="icon"><i class="icon ion-md-pin"></i></span></div>
           <div>
@@ -116,8 +126,11 @@
 
     <section class="box">
       <div class="box-title">Add-ons</div>
-      <div class="box-body">
-        <div class="muted" style="margin-bottom: 14px;">Bacolod to Manila</div>
+      <div class="box-body" v-for="itinerary in itineraryList">
+        <div class="muted" style="margin-bottom: 14px;">
+          
+          {{ itinerary.departureLocation }} to {{ itinerary.arrivalLocation }}
+        </div>
         <div class="baggage-grid">
           <div v-for="guest in itineraryGuestList" class="baggage-item">
             <div class="bag-name"> {{ guest.guestName }} </div>
@@ -129,10 +142,13 @@
 
     <section class="terms">
       View terms and conditions for refunds and cancellations at
-      <span v-for="itinerary in itineraryList">
-        <a v-if="itinerary.airline == 'Air Asia'"  href="https://air.asia/KZsmP">https://air.asia/KZsmP</a>
-        <a v-if="itinerary.airline == 'Cebu Pacific Air'" href="https://help.cebupacificair.com/article/passenger-rights-and-airline-policies-121583">https://help.cebupacificair.com/article/passenger-rights-and-airline-policies-121583</a>
-        <a v-if="itinerary.airline == 'Philippine Airlines'"  href="https://pal.my.site.com/s/">https://pal.my.site.com/s/</a>
+      <span v-for="(itinerary, index) in itineraryList" :key="index">
+        <div v-if="index == 0">
+            <a v-if="itinerary.airline == 'Air Asia'"  href="https://air.asia/KZsmP">https://air.asia/KZsmP</a>
+            <a v-if="itinerary.airline == 'Cebu Pacific Air'" href="https://help.cebupacificair.com/article">https://help.cebupacificair.com/article</a>
+            <a v-if="itinerary.airline == 'Philippine Airlines'"  href="https://pal.my.site.com/s/">https://pal.my.site.com/s/</a>
+        </div>
+        
       </span>
     </section>
 

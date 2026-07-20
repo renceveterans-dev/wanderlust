@@ -27,6 +27,8 @@
     <!-- SortableJS -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <script src="https://unpkg.com/vue3-sortablejs/dist/vue3-sortablejs.global.js"></script>
+    <!-- Google GSI CLient -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body>
@@ -369,6 +371,9 @@
                                             <li class="nav-item">
                                                 <a class="nav-link" id="pills-setting-tab" data-toggle="pill" href="#reports-tab" role="tab" aria-controls="pills-setting" aria-selected="false">Reports</a>
                                             </li>
+                                             <li class="nav-item">
+                                                <a class="nav-link" id="pills-setting-tab" data-toggle="pill" href="#file-tab" role="tab" aria-controls="pills-setting" aria-selected="false">File</a>
+                                            </li>
                                         </ul>
                                         <div class="tab-content" id="pills-tabContent">
                                             <div class="tab-pane fade show active" id="itinerary-tab" role="tabpanel" aria-labelledby="pills-timeline-tab">
@@ -660,6 +665,134 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="tab-pane fade" id="file-tab" role="tabpanel" aria-labelledby="pills-setting-tab">
+                                                <div id="google-drive-upload" class="body card-body">
+                                                    <div class="mb-2">
+                                                        <div class=""><label>File</label></div>
+                                                    </div>
+
+                                                    <h4>Upload to Google Drive</h4>
+                                                    <p>Authenticate with your Google account to upload files directly to your Drive.</p>
+
+                                                    <!-- Step 1: Authentication Button -->
+                                                    <button id="authBtn" class="btn" onclick="authenticate()">1. Connect to Google Drive</button>
+                                                    
+                                                    <!-- Step 2: Upload Controls (Initially Hidden) -->
+                                                    <div id="uploadSection" class="hidden">
+                                                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                                                        <input type="file" id="fileInput">
+                                                        <br>
+                                                        <button id="uploadBtn" class="btn" onclick="handleUpload()">2. Upload File</button>
+                                                    </div>
+
+                                                    <div id="status"></div>
+                                                    <div id="linkContainer" class="hidden">
+                                                        <strong>Success! Your Viewable Link:</strong><br>
+                                                        <a id="shareableLink" href="#" target="_blank"></a>
+                                                    </div>
+
+                                                    <script>
+                                                        const CLIENT_ID = '986440709641-pk2k024isp40voplfpp5pjbj9qkvucmd.apps.googleusercontent.com';
+                                                        const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+                                                        
+                                                        // 📁 REPLACE THIS WITH YOUR ACTUAL GOOGLE DRIVE FOLDER ID
+                                                        const TARGET_FOLDER_ID = '1-ack-DHtwRczggSuwwqQtSuXllocegEy'; 
+                                                        
+                                                        let tokenClient;
+                                                        let accessToken = null;
+
+                                                        // Initialize Google Auth Client on page load
+                                                        window.onload = function () {
+                                                        tokenClient = google.accounts.oauth2.initTokenClient({
+                                                            client_id: CLIENT_ID,
+                                                            scope: SCOPES,
+                                                            callback: (tokenResponse) => {
+                                                            if (tokenResponse.error !== undefined) {
+                                                                updateStatus("Authentication failed: " + tokenResponse.error);
+                                                                throw (tokenResponse);
+                                                            }
+                                                            
+                                                            accessToken = tokenResponse.access_token;
+                                                            updateStatus("Connected successfully! Now select a file.");
+                                                            
+                                                            document.getElementById('uploadSection').classList.remove('hidden');
+                                                            document.getElementById('authBtn').classList.add('hidden');
+                                                            },
+                                                        });
+                                                        };
+
+                                                        function authenticate() {
+                                                        tokenClient.requestAccessToken({prompt: 'consent'});
+                                                        }
+
+                                                        async function handleUpload() {
+                                                        const fileInput = document.getElementById('fileInput');
+                                                        if (fileInput.files.length === 0) {
+                                                            alert('Please choose a file first!');
+                                                            return;
+                                                        }
+
+                                                        if (TARGET_FOLDER_ID === 'YOUR_GOOGLE_DRIVE_FOLDER_ID_HERE') {
+                                                            alert('Please define your TARGET_FOLDER_ID inside the script before running.');
+                                                            return;
+                                                        }
+
+                                                        const file = fileInput.files[0];
+                                                        const uploadBtn = document.getElementById('uploadBtn');
+                                                        
+                                                        updateStatus("Uploading... please wait.");
+                                                        uploadBtn.disabled = true;
+                                                        document.getElementById('linkContainer').classList.add('hidden');
+
+                                                        // Modifying the file metadata to target your specific folder
+                                                        const metadata = {
+                                                            name: file.name,
+                                                            mimeType: file.type,
+                                                            parents: [TARGET_FOLDER_ID] // Tells Google Drive exactly where to drop the file
+                                                        };
+
+                                                        const form = new FormData();
+                                                        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+                                                        form.append('file', file);
+
+                                                        try {
+                                                            const response = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink', {
+                                                            method: 'POST',
+                                                            headers: new Headers({ 'Authorization': 'Bearer ' + accessToken }),
+                                                            body: form
+                                                            });
+
+                                                            const result = await response.json();
+
+                                                            if (response.ok) {
+                                                            updateStatus("File uploaded successfully to your target folder!");
+                                                            
+                                                            const linkContainer = document.getElementById('linkContainer');
+                                                            const shareableLink = document.getElementById('shareableLink');
+                                                            
+                                                            shareableLink.href = result.webViewLink;
+                                                            shareableLink.innerText = result.webViewLink;
+                                                            linkContainer.classList.remove('hidden');
+                                                            } else {
+                                                            updateStatus("Upload Error: " + (result.error ? result.error.message : 'Unknown error'));
+                                                            console.error(result);
+                                                            }
+                                                        } catch (error) {
+                                                            updateStatus("Network/Connection Error.");
+                                                            console.error('Fetch error:', error);
+                                                        } finally {
+                                                            uploadBtn.disabled = false;
+                                                        }
+                                                        }
+
+                                                        function updateStatus(msg) {
+                                                        document.getElementById('status').innerText = msg;
+                                                        }
+                                                    </script>
+                                                    
                                                 </div>
                                             </div>
                                         </div>
