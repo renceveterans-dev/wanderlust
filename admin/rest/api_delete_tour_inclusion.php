@@ -2,8 +2,12 @@
  	set_time_limit(0);
     ini_set('allow_url_fopen',1);
     ini_set('display_errors',1);
+
     header('Content-Type: application/json');
     header('Access-Control-Allow-Origin:*');
+    header("Access-Control-Allow-Headers: Content-Type");
+    header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+
     date_default_timezone_set("Asia/Manila");
 
     include_once 'database/configuration.php';

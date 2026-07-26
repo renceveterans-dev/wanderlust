@@ -3,10 +3,8 @@
     ini_set('allow_url_fopen', 1);
     ini_set('display_errors', 1);
 
-    // 1. Allow the origin
-    header('Access-Control-Allow-Origin: *');
-
-    // 2. FIXED: Allow the Content-Type header and standard HTTP methods
+    header('Content-Type: application/json');
+    header('Access-Control-Allow-Origin:*');
     header('Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With');
     header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
 

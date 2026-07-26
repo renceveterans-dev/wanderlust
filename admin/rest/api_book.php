@@ -5,7 +5,11 @@
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
+    header('Content-Type: application/json');
     header('Access-Control-Allow-Origin:*');
+    header("Access-Control-Allow-Headers: Content-Type");
+    header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+    
     date_default_timezone_set("Asia/Manila");
 
     include_once 'database/configuration.php';
