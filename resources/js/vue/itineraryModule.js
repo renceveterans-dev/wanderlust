@@ -1,7 +1,7 @@
 // =========================================================================
 // 1. GLOBAL MULTI-SERVER ENVIRONMENT DETECTOR (Place outside/above the module)
 // =========================================================================
-const IS_LOCAL_ENV = window.location.hostname === 'localhost' || window.location.hostname === '3.27.244.2';
+const IS_LOCAL_ENV = window.location.hostname === 'localhost' || window.location.hostname === '58.69.216.163';
 
 // Base directory layout configuration selector
 const apiAgent = axios.create({

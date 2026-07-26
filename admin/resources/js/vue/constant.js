@@ -1,7 +1,9 @@
 
 const IS_PRODUCTION = false;
-const HOME_PATH_PROD = 'http://3.27.244.2/admin/rest/'; // Change to your live production domain
+const HOME_PATH_PROD = 'http://58.69.216.163/wanderlust/admin/rest/'; // Change to your live production domain
 const HOME_PATH_LOCAL= "http://localhost/wanderlust/admin/rest/";      
+
+//i3.i27.i244.i2
 
 var MAX_GUEST_COUNT = 22;
 var GUIDE_FEE_RATE = 800;

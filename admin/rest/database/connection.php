@@ -12,7 +12,7 @@
 
         private $server = "mysql:host=localhost;dbname=wlph";
         private $user = "root";
-        private $pass = "";
+        private $pass = "T-GQEd]9rlUog_Bu";
      
         
         private $options  = array(
