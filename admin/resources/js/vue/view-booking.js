@@ -26,10 +26,10 @@ var app = createApp({
             itineraryModule.getAllPlaceAttractions();
             itineraryModule.getAllPlaceLocation();
             itineraryModule.getAllTransportationServices();
-            itineraryModule.getAllTourInclusions();
             itineraryModule.getAllHotelClass();
             itineraryModule.getAllSpecialTour();
             itineraryModule.getBooking();
+            itineraryModule.getAllTourInclusions();
 
             initPackageItems();
             initializeDatePickers();
@@ -37,9 +37,6 @@ var app = createApp({
         },
         getGuestCount() {
             return parseInt(this.itineraryGuestCount.adult) + parseInt(this.itineraryGuestCount.child) + parseInt(this.itineraryGuestCount.infant);
-        },
-        getDuplicateGuestCount() {
-            return parseInt(this.duplicateGuestCount.adult) + parseInt(this.duplicateGuestCount.child) + parseInt(this.duplicateGuestCount.infant);
         },
         getFilteredHotelClassList(){
             let filteredHotelClassList = this.itineraryHotelClassList;
@@ -84,15 +81,24 @@ var app = createApp({
                 });
             return filteredByGuestsCountList;
         },
-        filteredByTourCategory(transportationList){
-            let filteredByTourCategoryList = transportationList.filter(item => {
-                    if (this.itineraryCategoryId == 3) {
-                        return item.tourCategoryId == "1" || item.tourCategoryId == "2";
-                    } else {
-                        return item.tourCategoryId == this.itineraryCategoryId+"";
-                    }
-                });
-            return filteredByTourCategoryList;
+        filteredByTourCategory(itemList) {
+
+            if (!Array.isArray(itemList)) {
+                return [];
+            }
+
+            const categoryId = Number(this.itineraryCategoryId);
+
+            return itemList.filter(item => {
+                const tourCategoryId = Number(item.tourCategoryId);
+
+                if (categoryId === 3) {
+                    return tourCategoryId === 1 || tourCategoryId === 2;
+                }
+
+                return tourCategoryId === categoryId;
+            });
+
         },
         onChangeItineraryList(data) {
             this.itineraryList = data;
@@ -146,6 +152,10 @@ var app = createApp({
                 itinerary.guestCount = this.getGuestCount();
             });
             initPackageRate();
+        },
+        onDuplicateDataChange(event) {
+           setDuplicateStartDate(this.duplicateStartDate);
+           setDuplicateEndDate(this.duplicateEndDate);
         },
         confirmedHotel() {
 
@@ -1064,6 +1074,7 @@ var app = createApp({
             this.duplicateTitle = "";
             this.duplicateStartDate = this.itineraryStartDate;
             this.duplicateEndDate = this.itineraryEndDate;
+            this.duplicateGuestCount = this.getGuestCount();
             setTimeout( ()=>{
                 setDuplicateStartDate(this.duplicateStartDate);
                 setDuplicateEndDate(this.duplicateEndDate);
@@ -1080,7 +1091,7 @@ var app = createApp({
                 return alert("Please enter title.");
             }
 
-            if (this.getDuplicateGuestCount() == 0) {
+            if (this.duplicateGuestCount == 0) {
                 return alert("Please enter guest count.");
             }
 
@@ -1088,10 +1099,10 @@ var app = createApp({
             save.title = this.duplicateTitle
             save.startDate = getDuplicateStartDate();
             save.endDate = getDuplicateEndDate();
-            save.guestCount = this.getDuplicateGuestCount();
-            save.adult = this.duplicateGuestCount.adult;
-            save.child = this.duplicateGuestCount.child;
-            save.infant = this.duplicateGuestCount.infant;
+            save.guestCount = this.duplicateGuestCount;
+            save.adult = this.duplicateGuestCount;
+            save.child = 0;
+            save.infant = 0;
             save.itineraryList = this.itineraryList;
             save.packageNetRate = this.packageNetRate;
             save.packagePerPersonRate = this.packagePerPersonRate;
@@ -1963,6 +1974,20 @@ function openDuplicateQuotatationDialog() {
         format: 'MMMM D, YYYY'
     });
 
+     $('#duplicateTourStartDate').on("input", function() { // or use "change" if you need
+        // DO SOMETHING
+        let value = $(this).val();
+
+        if (getDuplicateStartDate() == "" || getDuplicateEndDate() == null) {
+            $('#duplicateTourEndDate').val(value);
+        } else {
+            if (moment(getDuplicateEndDate()).isBefore(getDuplicateStartDate())) {
+                $('#duplicateTourEndDate').val(value);
+            }
+        }
+
+    });
+
 }
 
 function setTourCategoryId(value) {
@@ -2142,8 +2167,8 @@ function setupStatementOfAccountBalance(){
     let full_payment_2 = 0;
 
     if(balances.length == 3){
-        full_payment = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - partial_payment - reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
-        full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ?  (packageRateAmount-reservation) : parseFloat(balances[2].amount.replace(/,/g, ''));
+        full_payment = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ? (packageRateAmount - partial_payment - reservation) : parseFloat(String(balances[2].amount).replace(/,/g, ''));
+        full_payment_2 = balances[2].status == "Pending" && (balances[2].amount == 0 || balances[2].amount == "0") ?  (packageRateAmount-reservation) : parseFloat(String(balances[2].amount).replace(/,/g, ''));
     }
     
     switch(balances.length){

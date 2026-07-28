@@ -27,50 +27,68 @@
 
         $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
         $limit = isset($_GET['limit']) ? (int) $_GET['limit'] : 10;
+        $all = isset($_GET['all']) && $_GET['all'] == '1';
 
-        if ($page < 1) {
-            $page = 1;
-        }
+        if ($all) {
 
-        if ($limit < 1) {
-            $limit = 10;
-        }
-
-        $offset = ($page - 1) * $limit;
-
-        // Count total records
-        $countSql = "SELECT COUNT(*) as total
+            $sql = "SELECT *
                     FROM tour_inclusion
-                    WHERE deleted = 0";
+                    WHERE deleted = 0
+                    ORDER BY orderBy ASC";
 
-        $countStatement = $db->prepare($countSql);
-        $countStatement->execute();
+            $statement = $db->prepare($sql);
+            $statement->execute();
 
-        $totalRows = $countStatement->fetch(PDO::FETCH_ASSOC)['total'];
-        $totalPages = ceil($totalRows / $limit);
+            $messageArr['success'] = true;
+            $messageArr['data'] = $statement->fetchAll(PDO::FETCH_ASSOC);
 
-        // Get paginated records
-        $sql = "SELECT *
-                FROM tour_inclusion
-                WHERE deleted = 0
-                ORDER BY orderBy ASC
-                LIMIT :limit OFFSET :offset";
+        } else {
 
-        $statement = $db->prepare($sql);
-        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
-        $statement->execute();
+            if ($page < 1) {
+                $page = 1;
+            }
 
-        $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+            if ($limit < 1) {
+                $limit = 10;
+            }
 
-        $messageArr['success'] = true;
-        $messageArr['data'] = $result;
-        $messageArr['pagination'] = array(
-            'current_page' => $page,
-            'limit' => $limit,
-            'total_rows' => (int) $totalRows,
-            'total_pages' => (int) $totalPages
-        );
+            $offset = ($page - 1) * $limit;
+
+            // Count total records
+            $countSql = "SELECT COUNT(*) as total
+                        FROM tour_inclusion
+                        WHERE deleted = 0";
+
+            $countStatement = $db->prepare($countSql);
+            $countStatement->execute();
+
+            $totalRows = $countStatement->fetch(PDO::FETCH_ASSOC)['total'];
+            $totalPages = ceil($totalRows / $limit);
+
+            // Get paginated records
+            $sql = "SELECT *
+                    FROM tour_inclusion
+                    WHERE deleted = 0
+                    ORDER BY orderBy ASC
+                    LIMIT :limit OFFSET :offset";
+
+            $statement = $db->prepare($sql);
+            $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+            $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+            $statement->execute();
+
+            $result = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+            $messageArr['success'] = true;
+            $messageArr['data'] = $result;
+            $messageArr['pagination'] = array(
+                'current_page' => $page,
+                'limit' => $limit,
+                'total_rows' => (int) $totalRows,
+                'total_pages' => (int) $totalPages
+            );
+        
+        }
 
         echo safe_json_encode($messageArr);
 

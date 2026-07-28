@@ -66,7 +66,7 @@ const itineraryModule = (() => {
         }
 
         async function getAllTourInclusions() {
-            await apiAgent.get('api_getall_tour_inclusion.php')
+            await apiAgent.get(`api_getall_tour_inclusion_details.php?all=true`)
             .then((response) => {
                 var App = app._instance;
                 App.data.tourInclusionList = response.data.data;
@@ -191,14 +191,16 @@ const itineraryModule = (() => {
                     App.data.itineraryGuestList = [];
                 }
                 App.data.itineraryRemarks = itinerary.remarks;
-               
-                setTourCategoryId(itinerary.tourCategoryId);
-                setTourStartDate(itinerary.startDate);
-                setTourEndDate(itinerary.endDate);
-                setFlightArrivalDateTime(itinerary.flightArrival);
-                setFlightDepartureDateTime(itinerary.flightDeparture);
-                setPickupTime(itinerary.pickupTime);
-                setDropoffTime(itinerary.dropoffTime);
+                 
+                setTimeout( ()=>{
+                    setTourCategoryId(itinerary.tourCategoryId);
+                    setTourStartDate(itinerary.startDate);
+                    setTourEndDate(itinerary.endDate);
+                    setFlightArrivalDateTime(itinerary.flightArrival);
+                    setFlightDepartureDateTime(itinerary.flightDeparture);
+                    setPickupTime(itinerary.pickupTime);
+                    setDropoffTime(itinerary.dropoffTime);
+                }, 500);
 
                 App.data.packageItemList = App.ctx.convertStringToJson(itinerary.packageItemList);
                 App.data.packageRateTotalAmount = Number(App.ctx.packageItemList.packageRateTotalAmount.toFixed(2));

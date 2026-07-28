@@ -1354,7 +1354,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">Title</div>
                                         </div>
-                                        <input v-model="duplicateTitle" type="text" class="form-control" placeholder="Enter new itinerary title">
+                                        <input v-model="duplicateTitle" type="text" @input="onDuplicateDataChange" class="form-control" placeholder="Enter new itinerary title">
                                     </div>
                                 </div>
                             </div>
@@ -1382,7 +1382,7 @@
                                         <div class="input-group-prepend">
                                             <div class="input-group-text">No.Guest</div>
                                         </div>
-                                        <input v-model="duplicateGuestCount" @input="onGuestCountChange($event)" type="number" class="form-control" placeholder="Enter guests count">
+                                        <input v-model="duplicateGuestCount" id="duplicateGuestCount" @input="onDuplicateDataChange" type="number" class="form-control" placeholder="Enter guests count">
                                     </div>
                                 </div>
                             </div>

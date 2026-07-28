@@ -1010,11 +1010,18 @@ var app = createApp({
             openDuplicateQuotatationDialog();
 
             this.duplicateTitle = this.itineraryTitle+'- Copy';
-            this.duplicateStartDate = getTourStartDate();
-            this.duplicateEndDate = getTourEndDate();
-            setDuplicateStartDate(this.duplicateStartDate);
-            setDuplicateEndDate(this.duplicateEndDate);
-            this.duplicateGuestCount = this.itineraryGuestCount;
+            this.duplicateStartDate =  getTourStartDate();
+            this.duplicateEndDate =  getTourEndDate();
+
+            this.duplicateGuestCount.adult = this.itineraryGuestCount.adult;
+            this.duplicateGuestCount.child = this.itineraryGuestCount.child;
+            this.duplicateGuestCount.infant = this.itineraryGuestCount.infant;
+
+            setTimeout( ()=>{
+                setDuplicateStartDate(this.duplicateStartDate);
+                setDuplicateEndDate(this.duplicateEndDate);
+
+            }, 300);
         },
         closeDuplicateQuotatationDialog() {
             closeDuplicateQuotatationDialog();
@@ -1507,6 +1514,20 @@ function openDuplicateQuotatationDialog() {
 
     $('#duplicateEndDate').datetimepicker({
         format: 'MMMM D, YYYY'
+    });
+
+     $('#duplicateTourStartDate').on("input", function() { // or use "change" if you need
+        // DO SOMETHING
+        let value = $(this).val();
+
+        if (getDuplicateStartDate() == "" || getDuplicateEndDate() == null) {
+            $('#duplicateTourEndDate').val(value);
+        } else {
+            if (moment(getDuplicateEndDate()).isBefore(getDuplicateStartDate())) {
+                $('#duplicateTourEndDate').val(value);
+            }
+        }
+
     });
 }
 

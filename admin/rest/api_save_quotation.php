@@ -38,8 +38,8 @@
     $title  = isset($_REQUEST['title']) ? trim($_REQUEST['title']) : "title";
     $description = isset($_REQUEST['description']) ? trim($_REQUEST['description']) : 'description';
     $label = isset($_REQUEST['label']) ? trim($_REQUEST['label']) : 'label';
-    $startDate = isset($_REQUEST['startDate']) ? $_REQUEST['startDate'] : 5;
-    $endDate = isset($_REQUEST['endDate']) ? $_REQUEST['endDate'] : 4;
+    $startDate = isset($_REQUEST['startDate']) ? $_REQUEST['startDate'] : '';
+    $endDate = isset($_REQUEST['endDate']) ? $_REQUEST['endDate'] : '';
     $guestCount = isset($_REQUEST['guestCount']) ? $_REQUEST['guestCount'] : 0;
     $adult = isset($_REQUEST['adult']) ? $_REQUEST['adult'] : 0;
     $child = isset($_REQUEST['child']) ? $_REQUEST['child'] : 0;
